@@ -1,0 +1,100 @@
+# Adaptive Apex → AMOS — Claude Code orientation
+
+Sharia-constrained crypto trading system being brought up to the ARCH-06 v1.6
+architecture. **82 tests currently pass** (`python -m pytest tests/ -q`) — that
+number is the baseline for every change.
+
+---
+
+## Reference vault
+
+Governing architecture, scenarios, decisions and the milestone plan live in a
+separate Obsidian vault, granted to this session via `--add-dir`:
+
+```
+~/Documents/AMOS-vault/
+```
+
+| Need | Path in vault |
+|---|---|
+| Milestone plan (what to build, in order) | `05-build/milestone-plan.md` |
+| What's blocking / not my call to decide | `05-build/open-items.md` |
+| Governing architecture, by section | `01-architecture/S{NN}-*.md` |
+| The 176 scenarios by domain | `02-scenarios/` |
+| Why a rule exists (DR/FIX records) | `03-decisions/` |
+| Known defects | `04-findings/00-findings-register.md` |
+| Terminology | `06-reference/glossary.md` |
+
+**The vault is reference. This repo is code and evidence.** Never write the
+ledger, strategy history or artifacts into the vault — duplicating a source of
+truth is the exact defect (R-002) this programme exists to fix.
+
+---
+
+## How work proceeds
+
+**One milestone at a time. Stop and report after each.** Full protocol and the
+verification report template are in `05-build/milestone-plan.md` under "How
+this plan is executed". Summary:
+
+1. Re-read the milestone's spec from the plan — don't work from memory.
+2. Run `python -m pytest tests/ -q` and record the baseline count.
+3. Work the build steps in order, running the **full suite after each file
+   changed** — not batched.
+4. Write the tests named in that milestone's Definition of Done.
+5. Final full-suite run; the only delta should be the new passing tests.
+6. Fill the verification report and append it to `MILESTONE_LEDGER.md`.
+7. **Stop.** Wait for confirmation before the next milestone.
+
+Resuming a session: run the suite, report the count, then read
+`MILESTONE_LEDGER.md` bottom-up for the last `READY FOR NEXT MILESTONE` entry.
+If the last entry is `BLOCKED`, resolve it with me before writing code.
+
+---
+
+## Standing rules
+
+- **Never regress a passing test.** Breaking one stops the milestone — fix or
+  revert before continuing. Never ship a known regression "to fix later."
+- **Never touch `legend/`.** Archived, verified dead, not a reference.
+- **`artifacts/`, `MILESTONE_LEDGER.md` and `STRATEGY_HISTORY.md` are
+  append-only.** Correct in place if wrong; never rewrite wholesale.
+- **Determinism:** never read the wall clock inside a decision path — thread it
+  as a parameter. Never introduce unseeded randomness.
+- **No strategy work before Milestone 13.** `alpha/`, `strategy/` and
+  `strategy_testing/`'s active-strategy path stay closed until then, even where
+  it would make an earlier test easier to write.
+- **Governance decisions aren't yours.** Where the plan flags something as an
+  operator or governance call, implement the stated default, mark it provisional
+  in the report, and surface it — don't resolve it and move on.
+- **Never log credentials.** Related: `execution/live_factory.py` currently
+  prints API key/secret length and prefix; Milestone 1 removes it.
+
+---
+
+## Known live defect — read before touching cost
+
+`execution/cost_model.py` and `execution/fees.py` default
+`liquidity_role="maker_like"`, resolving Kraken to 25bps/side — **50bps round
+trip against a measured 80bps taker.** Call sites in `runtime/pipeline.py`,
+`features/execution.py`, `run_paper_bot.py` and the Binance/IBKR live adapters
+hardcode or default the same value; the Kraken connector never sets it at all.
+
+Meanwhile `config/system.yaml`'s canonical `round_trip_cost_bps: 80.0` is
+consumed only by the research/backtest path. **Two disconnected cost sources
+exist right now** — this is R-002, and it is what Milestone 1 closes.
+
+Until it is closed, any decision the system produces is plumbing proof, not
+edge evidence.
+
+---
+
+## Architecture-first
+
+**ARCH-06 v1.6 governs. Where the code and the architecture disagree, the code
+changes.** Where the architecture is silent, existing behaviour stands.
+
+Caveat that has already bitten once: several pack documents describe a *target*
+state, not the current one. Before treating a document claim as fact about the
+code, check the code. The gap analysis in the vault's `06-reference/` exists
+because the packs and the code disagreed in several places.

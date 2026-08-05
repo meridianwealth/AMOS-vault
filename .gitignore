@@ -1,0 +1,16 @@
+# Obsidian per-machine UI state. Workspace layout, open panes, window
+# geometry — changes constantly, means nothing to anyone else, and would
+# make every diff noise.
+.obsidian/workspace
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Obsidian caches and plugin data.
+.obsidian/cache
+.obsidian/plugins/*/data.json
+.trash/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
