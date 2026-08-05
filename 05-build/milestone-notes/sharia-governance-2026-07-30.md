@@ -10,7 +10,7 @@ status: complete
 Not a milestone. A ratified ARCH-06 amendment plus the four changes that
 followed from building it.
 
-Architecture: [[S43-G1-redefinition-and-G1-CERT]] · Framework: [[Interim Sharia Screening Framework]]
+Architecture: [[S43-G1-redefinition-and-G1-CERT]] · Framework: [[DR02-interim-sharia-screening-framework|Interim Sharia Screening Framework]]
 Blockers: [[open-items]] · Evidence: [[AMOS-approval-pack-v1.0-ported]]
 
 > **Status lives in `MILESTONE_LEDGER.md`, not here** — governance addenda 1–5,

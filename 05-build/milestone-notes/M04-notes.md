@@ -209,7 +209,7 @@ questions), `as_of_timestamp ← as_of_date(market_event["ts"])`.
   screened long-only spot positions, and if so on what basis is the rate
   computed and at what frequency? Until answered, any instrument with
   `purification_required=True` carries the exclusion line and contributes no
-  number to the total. See [[Interim Sharia Screening Framework]].
+  number to the total. See [[DR02-interim-sharia-screening-framework|Interim Sharia Screening Framework]].
 - **The resolved 80.0 bps is a floor, not a central estimate.** The schedule
   prices exchange commission only. `config/system.yaml`'s own measurement
   note estimates all-in market-order cost at ~85–95bps once the spread

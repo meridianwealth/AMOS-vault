@@ -14,7 +14,7 @@ status: ratified
 > 2026-07-30 cover everything below. A vault note describing a decision is not
 > confirmation the decision took effect; see the amendment's §8.
 
-Canonical text: [[S43-governance-gates]] · Framework: [[Interim Sharia Screening Framework]]
+Canonical text: [[S43-governance-gates]] · Framework: [[DR02-interim-sharia-screening-framework|Interim Sharia Screening Framework]]
 Source amendment: [[ARCH06-Amendment-Sharia-Screened-Compliant-Split]]
 Evidence: [[AMOS-approval-pack-v1.0-ported]] · Build notes: [[sharia-governance-2026-07-30]]
 

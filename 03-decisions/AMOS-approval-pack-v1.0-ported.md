@@ -170,4 +170,4 @@ screened/compliant split exists to correct.
 
 ## Related
 
-[[Interim Sharia Screening Framework]] · [[ARCH06-Amendment-Sharia-Screened-Compliant-Split]]
+[[DR02-interim-sharia-screening-framework|Interim Sharia Screening Framework]] · [[ARCH06-Amendment-Sharia-Screened-Compliant-Split]]

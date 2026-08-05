@@ -144,7 +144,7 @@ Spec: [[milestone-plan]] · Blockers: [[open-items]]
   tradability levels are a placeholder screening verdict, not a ruling.**
   Set to CONDITIONAL / S4 (house determination) / all five levels passing,
   chosen specifically to preserve Apex's current behaviour rather than as an
-  actual assessment. [[Interim Sharia Screening Framework]] item 5 ("ratify the
+  actual assessment. [[DR02-interim-sharia-screening-framework|Interim Sharia Screening Framework]] item 5 ("ratify the
   screening basis... which standard, which ratios, which thresholds") and
   item 3 (possession/custody questions specific to crypto, which is exactly
   what the reference fixture's failing `possession_rule` gestures at) are

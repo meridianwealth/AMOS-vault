@@ -14,6 +14,22 @@ the title to the content; it does not change the framework itself. See
 ARCH-06 Amendment — Sharia-Screened/Compliant Claim Split (ratified
 2026-07-30).
 
+**FILENAME RESTORED, 2026-08-05. This changes no ruling and no text above.**
+The 2026-07-30 retitle also renamed the file, and the rename dropped the
+`DR02-` prefix — leaving the document's own heading saying "Decision Record 02"
+while its filename said nothing of the kind. The consequence was concrete: a
+search of `03-decisions/` by filename on 2026-08-05 concluded DR02 did not
+exist and logged it as a missing governing document, when it was sitting in
+that directory the whole time. A reconstruction was very nearly assembled from
+citations, which would have put a second copy of this framework into the vault
+— the duplicated-source-of-truth defect this programme exists to fix.
+
+Now `DR02-interim-sharia-screening-framework.md`. The **title** stays exactly
+as the amendment ratified it; only the filename regains its prefix, so the DR
+series reads DR01 / DR02 / DR03 / DR04 in order and is findable by name.
+Inbound Obsidian links were updated to the aliased form so their display text
+is unchanged.
+
 ---
 
 ## Context
