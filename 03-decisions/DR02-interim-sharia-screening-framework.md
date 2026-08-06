@@ -147,5 +147,25 @@ A2-4, where trading on unknown eligibility is a gate-fatal breach.
 
 ## Ratification
 
-Ruled by: Hussain
-Date:
+Ruled by: Hussain — named governance authority for AMOS
+Date: 2026-08-06
+Signature/record: countersigned 2026-08-06. Recorded in `MILESTONE_LEDGER.md`
+by pointer to this record rather than by restatement, so the two cannot drift.
+
+**WHAT THIS COUNTERSIGNATURE DOES AND DOES NOT DO.** It ratifies this
+framework as written — R1, R2, R3, safeguards S1 and S2, and the G5
+enforcement clause — as the **interim** basis it declares itself to be. It
+does **not** resolve any of the five items carried to the Sharia authority
+above; those remain carried, and item 2 (maximum unverified-hold period)
+continues to gate G5 in `governance/authority.py` exactly as before. It does
+**not** convert AMOS from Sharia-**screened** to Sharia-**compliant**: no
+appointed authority exists (open item #1, formally deferred with disclosure),
+and this document was never intended to substitute for one.
+
+**Why it was countersigned now.** Open item #46 found this block blank while
+the clause it carries governs live refusal behaviour. A document that gates
+production while carrying an unsigned ruling block is one nobody can cite
+safely — and this programme's own rule is that an unsigned draft is not
+governing, however complete it reads. The block is now signed so that the rule
+and the document agree.
+

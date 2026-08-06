@@ -1,6 +1,6 @@
 # DR03 — Value Function for Value-Weighted Recall (§46.7)
 
-**Ratified:** 2026-07-29
+**Ratified:** 2026-07-29. **Countersigned 2026-08-06 — see the Ratification block at the end of this document.**
 
 ## Formula
 
@@ -85,3 +85,28 @@ post-fix trade data exists yet. The question #30 raises — whether those 110 ro
 are one trade re-logged or distinct trades stamped alike — is still open. A
 trade-level pointer waits on real post-#30 trade data, not merely on the fix
 having landed.
+
+---
+
+## Ratification
+
+Ruled by: Hussain — named governance authority for AMOS
+Date: 2026-07-29, countersigned 2026-08-06
+Signature/record: recorded in `MILESTONE_LEDGER.md` by pointer to this record
+rather than by restatement, so the two cannot drift.
+
+**Why a ratification block was added on 2026-08-06 to a document ratified on
+2026-07-29.** Open item #5's disposition found that this document's only
+evidence of ratification was its own header line — self-declared, with no
+ruling authority named and no dated entry anywhere outside the file. That is
+the same shape open item #46 found in DR02, and finding it twice made it a
+pattern rather than an oversight. **The ratification date is unchanged at
+2026-07-29**; what changed is that the record of it now exists in two places
+that can be checked against each other.
+
+**The §46.7 sequencing this document exists to protect is intact, and by the
+strongest available margin.** The value function had to be ratified *before*
+the ground-truth set was built, or it would be post-hoc rationalisation. The
+set has never been built — M14 records its construction NOT DONE, blocked on
+labels (n=16 against a 300 floor). A function cannot be fitted to a set that
+does not exist.
