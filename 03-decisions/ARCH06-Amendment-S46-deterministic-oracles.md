@@ -31,13 +31,13 @@
 §46's gate was written for a system whose behaviour **varies between runs**.
 Its machinery says so throughout:
 
-- **§46.5 §2.2** — *"Each scenario's verdict is the proportion of its runs
+- **§46.5, *Scenario verdict*** — *"Each scenario's verdict is the proportion of its runs
   exhibiting no gate-relevant failure, assessed against a **90%** scenario
   threshold, over a base of **500 runs**."* The clause carries a table of
   *"true scenario reliability"* against the probability of classifying it
   correctly — a table that only has meaning if a scenario has an underlying
   pass *probability*.
-- **§46.5 §2.3** — a scenario landing within **±1.5pp** of the 90% threshold
+- **§46.5, *Escalation*** — a scenario landing within **±1.5pp** of the 90% threshold
   is *indeterminate* and is re-run at **2,250 runs**.
 - **§46.2 v1.3** — ICC shall be *"estimated from scenario RATES rather than
   from binary scenario verdicts"*, because the binary estimator
@@ -90,7 +90,7 @@ would not serve the coverage criterion either.)*
 
 ### §3.1 — Run count follows demonstrated determinism, per scenario
 
-> **[AMENDED]** §46.5 §2.2's base of 500 runs applies to a scenario whose
+> **[AMENDED]** §46.5's *Scenario verdict* base of 500 runs applies to a scenario whose
 > oracle is **non-deterministic**. A scenario whose oracle is **demonstrably
 > deterministic** — defined in §3.2 — has a base run count of **one**, and its
 > verdict is **binary**: it exhibits a gate-relevant failure or it does not.
@@ -116,7 +116,7 @@ would not serve the coverage criterion either.)*
 
 ### §3.3 — The escalation band is unreachable, not waived
 
-> **[AMENDED]** §46.5 §2.3's indeterminacy band of ±1.5pp around the 90%
+> **[AMENDED]** §46.5's *Escalation* indeterminacy band of ±1.5pp around the 90%
 > threshold spans **88.5% to 91.5%**. A binary verdict is 0% or 100% and cannot
 > land within it.
 >
@@ -127,7 +127,7 @@ would not serve the coverage criterion either.)*
 
 ### §3.4 — The per-scenario floor becomes stricter, and must be read as such
 
-> **[AMENDED]** §46.5 §2.4 states *"no scenario shall record a rate below
+> **[AMENDED]** §46.5's *Per-scenario floor* states *"no scenario shall record a rate below
 > **60%**, irrespective of the aggregate."*
 >
 > A binary verdict is 0% or 100%. A failing deterministic scenario records 0%,
@@ -182,7 +182,7 @@ would not serve the coverage criterion either.)*
 Stated explicitly, because an amendment's blast radius is easier to overstate
 than to bound:
 
-1. **§46.5 §2.1's aggregate criterion.** The lower 95% bound of 0.75 stands,
+1. **§46.5's *Aggregate criterion*.** The lower 95% bound of 0.75 stands,
    computed by cluster bootstrap over families, unchanged.
 2. **§46.2's floor of 80 effective scenarios.** Unchanged. §3.5 states what it
    resolves to; it does not move it.
@@ -301,8 +301,8 @@ this amendment govern.
 
 ## CITATION CORRECTION — 2026-08-07, after ratification
 
-**This document was ratified carrying four references to “§46.5 §1.1” through
-“§46.5 §1.4”. No such clauses exist.** §46.5 PASS CRITERIA has no numbered
+**This document was ratified carrying four references to “§46.5 §1.1” through  [CITATION-QUOTE]
+“§46.5 §1.4”. No such clauses exist.** §46.5 PASS CRITERIA has no numbered  [CITATION-QUOTE]
 sub-clauses at all; it is labelled prose — *Aggregate criterion*, *Scenario
 verdict*, *Escalation*, *Per-scenario floor*.
 
