@@ -1,6 +1,11 @@
-# ⚠ UNSIGNED DRAFT — ARCH-06 §46 Amendment: Deterministic Oracles
+# ARCH-06 §46 Amendment: Deterministic Oracles — RATIFIED 2026-08-07
 
-> **THIS DOCUMENT IS NOT IN FORCE AND CONFERS NOTHING.**
+> **RATIFIED by Hussain, 2026-08-07. IN FORCE.**
+> Ratifying record: `MILESTONE_LEDGER.md` — Milestone 14 addendum 26.
+> Renamed from `DRAFT-` on ratification so an in-force amendment cannot be
+> mistaken for a draft.
+>
+> ~~THIS DOCUMENT IS NOT IN FORCE AND CONFERS NOTHING.~~
 >
 > It is a draft prepared for the architecture owner's decision on **open item
 > #50**. Until a dated entry appears in `MILESTONE_LEDGER.md` recording its
@@ -17,7 +22,7 @@
 **Drafted by:** Engineering, at the architecture owner's request
 **Amends:** ARCH-06 §46.2 (scenario set), §46.5 (pass criteria)
 **Raised by:** Open item **#50**
-**Status:** ☐ **AWAITING RULING**
+**Status:** ☑ **RATIFIED 2026-08-07.** See the Engineering note on §3.5 at the foot of this document.
 
 ---
 
@@ -279,10 +284,54 @@ not a ruling.
 The ratifying record is a **dated entry in `MILESTONE_LEDGER.md`**, not this
 document and not any vault note.
 
-    Ruled by:            ______________________________
-    Date:                ______________________________
-    Disposition:         ☐ RATIFIED   ☐ RATIFIED WITH CONDITIONS   ☐ DECLINED
-    Conditions (if any): ______________________________
-    Ledger entry:        ______________________________
 
-**☐ AWAITING RULING — nothing in this document is in force.**
+| Field                  | Entry                                                         |
+| ---------------------- | ------------------------------------------------------------- |
+| Name                   | Hussain                                                       |
+| Role                   | Chief Technology Officer, named governance authority for AMOS |
+| Decision               | APPROVED                                                      |
+| Conditions or comments | None stated                                                   |
+| Date                   | 2026-08-07                                                    |
+
+**Ledger entry:** `MILESTONE_LEDGER.md` — Milestone 14 addendum 26, dated
+2026-08-07. Per the standing rule that entry, not this document, is what makes
+this amendment govern.
+
+---
+
+## ENGINEERING NOTE — §3.5's stated consequence is SUPERSEDED
+
+**Added 2026-08-07 on ratification. Flagged for the architecture owner rather
+than decided.**
+
+§3.5 states that where a deterministic suite has zero failing scenarios *"ICC is
+0 by construction, the design effect is 1.0, and effective N equals nominal N"*,
+and concludes that §46.2's floor resolves to **"score at least 80 scenarios and
+pass every one of them."**
+
+**That arithmetic is no longer correct.** The §46.2 amendment ratified earlier
+the same day — open item **#58**,
+`ARCH06-Amendment-S46-2-effective-n-basis.md`, ledger addendum 23 — computes
+effective N on the **planning ICC of 0.40** at a fixed design effect of 2.20,
+and **bars the measured ICC from the criterion entirely**. §3.5 reasons from the
+measured ICC, which is precisely the quantity #58 removed.
+
+Under #58 the floor resolves instead to: **score 176 scenarios and pass every
+one of them.**
+
+**Both amendments were ratified on 2026-08-07 and they give different answers —
+80 scenarios against 176.** Engineering has taken **#58 as governing**, on three
+grounds: it is the later and more specific ruling on this exact question; it
+carries its own ledger entry and implementation; and §3.5 presents itself as a
+*"stated consequence ... recorded here so it is not discovered later"* rather
+than as an operative clause — a description of a consequence whose basis has
+since changed.
+
+**Everything else in this amendment stands unaffected**: §3.1's run counts,
+§3.2's standing demonstration, §3.3, §3.4's stricter floor, §3.6, and all of §4
+and §5.
+
+**This reading is Engineering's and is reversible.** If the intent was that
+§3.5 governs and #58 yields, the effective-N basis returns to the measured
+estimator — which reopens everything #58 was raised to fix, including a figure
+that moves 23.00 to 76.00 at constant coverage depending on where failures sit.
