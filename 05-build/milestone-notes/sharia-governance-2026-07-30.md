@@ -1,9 +1,10 @@
-Last substantive edit: 2026-07-30
-
 ---
 tags: [build, sharia, governance]
 status: complete
 ---
+
+Last substantive edit: 2026-07-30
+
 
 # Sharia governance work, 2026-07-30 — working notes
 

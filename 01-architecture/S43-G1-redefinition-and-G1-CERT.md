@@ -1,10 +1,11 @@
-Last substantive edit: 2026-07-30
-
 ---
 tags: [architecture, arch-06, sharia, gates]
 section: 43
 status: ratified
 ---
+---
+
+Last substantive edit: 2026-07-30
 
 # §43 companion — G1 redefined, G1-CERT added, G5's precondition wired
 
