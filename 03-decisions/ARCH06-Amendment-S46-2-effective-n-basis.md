@@ -1,12 +1,17 @@
-# DRAFT — ARCH-06 §46.2 amendment: the basis of effective N, and the clustering review
+# ARCH-06 §46.2 amendment: the basis of effective N, and the clustering review
 
-**Status: DRAFT. UNSIGNED. NOT GOVERNING.**
+**Status: RATIFIED 2026-08-07 by Hussain. IN FORCE.**
 Raised under open item **#58**. Root cause is open item **#50**.
 
-> This is a draft. It is not a ratified decision, and nothing in it governs
-> until the ratification block at the foot of this document is completed and a
-> dated entry appears in `MILESTONE_LEDGER.md`. Per the standing rule, **the
-> ledger entry is the record of ratification — not this file.**
+> ~~This is a draft. It is not a ratified decision, and nothing in it governs
+> until the ratification block at the foot of this document is completed...~~
+> **Ratified 2026-08-07. The ratification block below is complete and the
+> corresponding entry is `MILESTONE_LEDGER.md` addendum 23.**
+>
+> Per the standing rule, **that ledger entry — not this file — is the record of
+> ratification.** This document carries the reasoning; the ledger carries the
+> decision. Renamed from `DRAFT-...` on ratification so that a reader cannot
+> mistake an in-force amendment for a draft.
 
 ---
 
@@ -125,13 +130,25 @@ amendment is sourced. *(Ruled by Hussain, 2026-08-07: structural trigger only.)*
   restored deliberately**, not left superseded by default.
 - **Not a route to passing the gate.** It makes the gate harder today.
 
-## 5. What is already built, provisionally
+## 5. What is built — IN FORCE as of 2026-08-07
 
-`adaptive_apex/scenarios/gate_review.py` and 19 tests; the review and the
-planning-basis figure are reported by `scripts/m14_gate_score.py` **alongside**
-the ratified figures and explicitly marked provisional. **`evaluate_gate`'s
-criterion is unchanged** — amending it before ratification would be taking this
-decision by writing it.
+`adaptive_apex/scenarios/gate_review.py` (19 tests) and
+`adaptive_apex/scenarios/apex_gate.py` (15 tests). `scripts/m14_gate_score.py`
+now reports the amended basis as the governing figure, with the superseded
+measured-basis figure printed beside it and labelled superseded.
+
+**The ported scorer was NOT edited.** Applying the amendment inside
+`scenarios/gate_scorer.py` was attempted and three fidelity tests refused it —
+that file is pinned byte-for-byte against `meridian-reference/`, and
+`test_gate_scorer_was_not_rewritten_at_all` fails the moment its body mentions
+`adaptive_apex`. The guard was right: the port's value is being verifiably
+unchanged, and an amendment is Apex policy rather than a defect in the port. The
+edit was reverted and `apex_gate.py` wraps the port instead, substituting only
+effective N and the design effect and adding the review.
+
+**Effective N is now 34.55 against the previous 44.36**, and the gate fails on
+it. `m` is fixed at the register's family size of 4 rather than the scored
+subset's mean of 3.45, so the design effect cannot drift with harvest progress.
 
 `scripts/extract_milestone_dependencies.py` derives the milestone-to-family
 declaration from the plan into `artifacts/`, so the blocking rule reads a
@@ -147,14 +164,19 @@ block" when no declaration is supplied.
 
 ## Ratification
 
-**Decision:** [ ]
+**Decision:** [ ratified]
 
-**Ruled by:** [ ]
+**Ruled by:** [Hussain ]
 
-**Date:** [ ]
+**Date:** [ 07/08/2026]
 
-**Ledger entry:** [ ]
+**Ledger entry:** [`MILESTONE_LEDGER.md` — Milestone 14 addendum 23, dated 2026-08-07]
 
-> A blank bracket means HALT. This amendment does not govern until every
-> bracket above is completed and the corresponding dated entry exists in
-> `MILESTONE_LEDGER.md`.
+> ~~A blank bracket means HALT.~~ **No bracket is blank. Every one is
+> completed and the dated entry exists in `MILESTONE_LEDGER.md` (addendum 23,
+> 2026-08-07), so this amendment GOVERNS.**
+>
+> **It is interim.** If open item #50 is resolved and the oracles gain genuine
+> run-to-run variation, the measured estimator becomes meetable and shall be
+> restored **deliberately**, by a further amendment — not left superseded by
+> default.
