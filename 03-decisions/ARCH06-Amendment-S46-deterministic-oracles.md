@@ -80,7 +80,7 @@ So Apex cannot acquire the variation §46 assumes. The amendment is therefore to
 randomising when a stressor begins or how large it is. That route is
 **not** taken here, and §5.3 below forbids it being used to reach a different
 run count. The register was never written for it: of 176 registered scenarios,
-one mentions randomising a parameter. §46.5 §1.2 separately rules that
+one mentions randomising a parameter. §46.3 separately rules that
 scenarios differing only in parameter value are one scenario, so the route
 would not serve the coverage criterion either.)*
 
@@ -188,7 +188,7 @@ than to bound:
    resolves to; it does not move it.
 3. **Class 1 fatality.** §46.8 stands: a safety breach is gate-fatal
    irrespective of any rate.
-4. **§46.5 §1.1's registration minimum, §1.3's coverage argument, and §1.4's
+4. **§46.3's registration minimum, coverage argument and no-substitution
    no-substitution rule.** Untouched. **A registered scenario that fails still
    may not be replaced, re-parameterised, or reclassified as out of scope.**
 5. **§46.11's adoption condition.** Untouched, and this amendment is subject to
@@ -215,7 +215,7 @@ A stressor's variation shall not be reduced, fixed, or parameterised away in
 order to make a scenario deterministic. Where a scenario's registered stressor
 specifies variation — A1-1's *"onset is random across the run"* is the one such
 case in the current register — that variation is part of the registered
-scenario, and removing it is a substitution forbidden by §46.5 §1.4.
+scenario, and removing it is a substitution forbidden by §46.3.
 
 ### §5.4 — The report states the run counts
 
@@ -232,7 +232,7 @@ An amendment that claimed to cost nothing would be one nobody had examined.
 1. **Parameter-space coverage is untested and is not claimed.** A deterministic
    run tests the feed freezing at *one* moment, a spread widening by *one*
    magnitude, an outage of *one* duration. The system may handle the tested
-   parameter and fail a neighbouring one. §46.5 §1.3's written coverage
+   parameter and fail a neighbouring one. §46.3's written coverage
    statement shall record this as a stated gap.
 
 2. **The reliability dimension is gone.** The amended gate answers *"does Apex
@@ -296,6 +296,30 @@ document and not any vault note.
 **Ledger entry:** `MILESTONE_LEDGER.md` — Milestone 14 addendum 26, dated
 2026-08-07. Per the standing rule that entry, not this document, is what makes
 this amendment govern.
+
+---
+
+## CITATION CORRECTION — 2026-08-07, after ratification
+
+**This document was ratified carrying four references to “§46.5 §1.1” through
+“§46.5 §1.4”. No such clauses exist.** §46.5 PASS CRITERIA has no numbered
+sub-clauses at all; it is labelled prose — *Aggregate criterion*, *Scenario
+verdict*, *Escalation*, *Per-scenario floor*.
+
+The rules cited are real and live in **§46.3 REGISTRATION**: the registration
+minimum, the bar on two scenarios differing only in parameter value, the written
+coverage argument, and — the one that matters most here — *“A registered
+scenario that fails may not be replaced, re-parameterised or reclassified as out
+of scope.”*
+
+**The four references are corrected in place above to §46.3.** Nothing this
+amendment RULES changes: every clause it cites exists, was correctly described,
+and was correctly relied on. What was wrong was the pointer, not the reasoning.
+
+**Recorded rather than silently fixed**, because this is a governing document and
+it was signed with the error in it. `MILESTONE_LEDGER.md` carries the same
+mis-citation in three places and is append-only, so it is struck there by a dated
+entry rather than edited.
 
 ---
 

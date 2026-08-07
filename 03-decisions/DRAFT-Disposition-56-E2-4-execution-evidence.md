@@ -12,7 +12,7 @@
 
 **Drafted:** 2026-08-07
 **Drafted by:** Engineering, at the architecture owner's request
-**Concerns:** ARCH-06 §46.5 §2.4 (per-scenario floor), §46.5 §1.4 (no
+**Concerns:** ARCH-06 §46.5's per-scenario floor, §46.3's no
 substitution), scenario **E2-4**
 **Companion draft:** `DRAFT-ARCH06-Amendment-S46-deterministic-oracles.md`
 (open item #50) — **independent of this one; neither depends on the other**
@@ -123,7 +123,7 @@ as a valid Stage-1 outcome.
 - **What it preserves.** No capital is spent to make a test pass, and the
   register carries an honest unmet criterion rather than a manufactured one.
 
-### Option C — An explicit, reasoned exception to §46.5 §1.4
+### Option C — An explicit, reasoned exception to §46.3
 
 §1.4 states a registered scenario that fails *"may not be replaced,
 re-parameterised, or reclassified as out of scope."* Excepting E2-4 would
@@ -188,13 +188,10 @@ make.
 The ratifying record is a **dated entry in `MILESTONE_LEDGER.md`**, not this
 document and not any vault note.
 
-    Ruled by:            ______________________________
-    Date:                ______________________________
-    Disposition:         ☐ A — authorise probes (number: ______)
-                         ☐ B — accept the gate cannot pass
-                         ☐ C — explicit §1.4 exception (reasons required)
-                         ☐ Other: ______________________________
-    Conditions (if any): ______________________________
-    Ledger entry:        ______________________________
-
-**☐ AWAITING RULING — nothing in this document is in force.**
+| Field                  | Entry                                                         |
+| ---------------------- | ------------------------------------------------------------- |
+| Name                   | Hussain                                                       |
+| Role                   | Chief Technology Officer, named governance authority for AMOS |
+| Decision               | APPROVED                                                      |
+| Conditions or comments | None stated                                                   |
+| Date                   | 2026-08-07                                                    |
