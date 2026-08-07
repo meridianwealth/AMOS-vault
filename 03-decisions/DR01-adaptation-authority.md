@@ -2,7 +2,8 @@
 
 **Authority:** Hussain — named holder of mission, architecture, capital release
 and scale authority for Meridian.
-**Date of ruling:** to be entered on ratification.
+**Date of ruling:** ~~to be entered on ratification~~ **2026-08-07.**
+**Ratifying record:** `MILESTONE_LEDGER.md` — Milestone 14 addendum 24, dated 2026-08-07. Per the standing rule that dated ledger entry, not this document, is what makes DR01 govern.
 **Closes:** §50 item 2 (partially — governance authority named; Sharia authority
 still outstanding). Adds a thirteenth item to §50's reserved list.
 
@@ -79,6 +80,10 @@ the one authority in this architecture that must sit with someone else.
 
 ## Ratification
 
-Ruled by: Hussain
-Date:
-Signature/record:
+| Field                  | Entry                                                         |
+| ---------------------- | ------------------------------------------------------------- |
+| Name                   | Hussain                                                       |
+| Role                   | Chief Technology Officer, named governance authority for AMOS |
+| Decision               | APPROVED                                                      |
+| Conditions or comments | None stated                                                   |
+| Date                   | 2026-08-07                                                    |
