@@ -299,10 +299,11 @@ this amendment govern.
 
 ---
 
-## ENGINEERING NOTE — §3.5's stated consequence is SUPERSEDED
+## §3.5's stated consequence is SUPERSEDED — RULED 2026-08-07
 
-**Added 2026-08-07 on ratification. Flagged for the architecture owner rather
-than decided.**
+**RULED by Hussain, 2026-08-07: *"#58 governs"*.** Recorded in
+`MILESTONE_LEDGER.md` addendum 27. This section was raised by Engineering as a
+flag and has been ruled; it is no longer a reading.
 
 §3.5 states that where a deterministic suite has zero failing scenarios *"ICC is
 0 by construction, the design effect is 1.0, and effective N equals nominal N"*,
@@ -320,18 +321,21 @@ Under #58 the floor resolves instead to: **score 176 scenarios and pass every
 one of them.**
 
 **Both amendments were ratified on 2026-08-07 and they give different answers —
-80 scenarios against 176.** Engineering has taken **#58 as governing**, on three
-grounds: it is the later and more specific ruling on this exact question; it
-carries its own ledger entry and implementation; and §3.5 presents itself as a
-*"stated consequence ... recorded here so it is not discovered later"* rather
-than as an operative clause — a description of a consequence whose basis has
-since changed.
+80 scenarios against 176. RULED: #58 governs.**
+
+Engineering's grounds, now adopted: #58 is the later and more specific ruling on
+this exact question; it carries its own ledger entry and implementation; and
+§3.5 presents itself as a *"stated consequence ... recorded here so it is not
+discovered later"* rather than as an operative clause — a description of a
+consequence whose basis has since changed.
+
+**§46.2's floor therefore resolves to: score 176 scenarios and pass every one.**
 
 **Everything else in this amendment stands unaffected**: §3.1's run counts,
 §3.2's standing demonstration, §3.3, §3.4's stricter floor, §3.6, and all of §4
 and §5.
 
-**This reading is Engineering's and is reversible.** If the intent was that
-§3.5 governs and #58 yields, the effective-N basis returns to the measured
-estimator — which reopens everything #58 was raised to fix, including a figure
-that moves 23.00 to 76.00 at constant coverage depending on where failures sit.
+~~**This reading is Engineering's and is reversible.**~~ **Ruled 2026-08-07 and
+no longer open.** The effective-N basis stays on the planning ICC; the measured
+estimator does not return, and with it neither does the figure that moves 23.00
+to 76.00 at constant coverage depending only on where failures sit.
