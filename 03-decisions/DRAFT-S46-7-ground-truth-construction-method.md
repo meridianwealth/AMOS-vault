@@ -144,20 +144,64 @@ point registered — so that the number is a study design and not a result.
 
 ## Ratification
 
-    Ruled by:            ______________________________
-    Date:                ______________________________
-    Method:              ☐ A — multi-asset historical labelling
+    Ruled by:            Hussain
+    Date:                2026-08-07
+    Method:              ☑ A — multi-asset historical labelling
                          ☐ B — lower operating point on existing data
                          ☐ C — record clauses NOT SATISFIED
                          ☐ B with C as interim
                          ☐ Other: ______________________________
-    Universe:            ______________________________
-    Operating point:     ______________________________
-    Labelling rule:      ______________________________
-    Horizon:             ______________________________
-    Ledger entry:        ______________________________
+    Universe:            [ NOT YET REGISTERED — see §8 ]
+    Operating point:     [ NOT YET REGISTERED — must follow sizing on the
+                           real universe, §8 ]
+    Labelling rule:      [ NOT YET REGISTERED ]
+    Horizon:             [ NOT YET REGISTERED ]
+    Ledger entry:        MILESTONE_LEDGER.md — Milestone 14 addendum 38
 
-**☐ AWAITING RULING — nothing in this document is in force.**
+~~**☐ AWAITING RULING — nothing in this document is in force.**~~
+**☑ METHOD RULED 2026-08-07 — Option A. FOUR OF THE FIVE PARAMETERS REMAIN
+UNREGISTERED, so no run may be executed.** §46.7 requires all five registered
+before any run; ruling the source satisfies one of them.
+
+---
+
+## 8. What ruling A settles, and what it does not
+
+**SETTLED — the source.** Ground truth is built by multi-asset historical
+labelling: run the detector across an equity universe over history, label each
+flagged opportunity against its realised forward outcome, weight by DR03.
+
+**NOT SETTLED — the universe, the operating point, the labelling rule and the
+horizon.** All four remain blank and **no run may be executed until they are
+registered.** The operating point in particular must follow a sizing pass on the
+real universe, in that order, for the reason §7 has already demonstrated once:
+sizing on one instrument eliminated Option B, and sizing on 503 will fix what
+threshold is even reachable.
+
+**BLOCKED — the first step needs a credential Engineering does not have.**
+
+`EODHD_API_KEY` is **not set** in this environment. *(Checked for existence
+only; no value read or printed.)* The adapter exists
+(`adaptive_apex/data_vendors/eodhd_adapter.py`), the pull has succeeded before
+at 503/503, and nothing about the method is in doubt — but the re-pull cannot
+run without the key. This is the same class of blocker as #56's Kraken and IBKR
+credentials: an operator act, not an engineering one.
+
+**Order of work once the key is available:**
+
+  1. Re-pull the 503 constituent histories through the existing adapter.
+  2. **Size** the detector across the real universe — recorded, before any
+     threshold is chosen.
+  3. **Register** all four remaining parameters, dated, together.
+  4. Only then build and label the set.
+
+**Disclosed limitation, carried into whatever is built:** the constituent list
+is the current (2026) membership applied retroactively, not point-in-time. A
+survivorship-bias-style approximation; `point_in_time_constituents` is confirmed
+unavailable from both EODHD and IBKR.
+
+**Option C remains in force meanwhile.** Until the set exists, §46.7's clauses
+are NOT SATISFIED and no point estimate may be cited as partial evidence.
 
 ---
 
