@@ -246,13 +246,13 @@ regardless of how complete it reads.
 
 ## Ratification
 
-| Field | Entry |
-|---|---|
-| Name | Hussain |
-| Role | Chief Technology Officer, named governance authority for AMOS |
-| Decision | APPROVED |
-| Conditions or comments | None stated |
-| Date | 2026-07-30 |
+| Field                  | Entry                                                         |
+| ---------------------- | ------------------------------------------------------------- |
+| Name                   | Hussain                                                       |
+| Role                   | Chief Technology Officer, named governance authority for AMOS |
+| Decision               | APPROVED                                                      |
+| Conditions or comments | None stated                                                   |
+| Date                   | 2026-07-30                                                    |
 
 **This amendment is now in force.** G1's redefinition, the `CertificationLevel`
 schema (§4), the DR02 retitle (§5), and the G1-CERT no-blocker guarantee (§7)

@@ -1,10 +1,16 @@
-# ⚠ UNSIGNED DRAFT — Joint disposition of open items #56 and #57 (E2-4 and E2-3)
+# Joint disposition of #56 and #57 (E2-4 and E2-3) — OPTION B RULED 2026-08-07
 
-> **THIS DOCUMENT IS NOT IN FORCE AND CONFERS NOTHING.**
+> **OPTION B RULED by Hussain, 2026-08-07. IN FORCE.**
+> Ratifying record: `MILESTONE_LEDGER.md` — Milestone 14 addendum 36.
+> Renamed from `DRAFT-` on ruling, so an in-force disposition cannot be
+> mistaken for a draft.
 >
-> The ratification block at the end is **deliberately blank**. A blank ruling
-> bracket means HALT. The ratifying record is a dated entry in
-> `MILESTONE_LEDGER.md`, not this document and not any vault note.
+> ~~THIS DOCUMENT IS NOT IN FORCE AND CONFERS NOTHING.~~
+>
+> **The ratification table below records APPROVED without naming an option.**
+> The option is **B**, given directly by the architecture owner in the working
+> session (*"go with B"*) and recorded in addendum 36, which is the ratifying
+> record. **§46.3 is NOT amended and the gate is NOT opened** — see §7.
 
 **Drafted:** 2026-08-07
 **Drafted by:** Engineering, at the architecture owner's request
@@ -144,14 +150,41 @@ Neither passes on the evidence available.
 
 ## Ratification
 
-    Ruled by:            ______________________________
-    Date:                ______________________________
-    Disposition:         ☐ A — wait
-                         ☐ B — rule the registry question, then wait
-                         ☐ C — amend §46.3
-                         ☐ B + A together
-                         ☐ Other: ______________________________
-    Conditions (if any): ______________________________
-    Ledger entry:        ______________________________
+| Field                  | Entry                                                         |
+| ---------------------- | ------------------------------------------------------------- |
+| Name                   | Hussain                                                       |
+| Role                   | Chief Technology Officer, named governance authority for AMOS |
+| Decision               | APPROVED                                                      |
+| Conditions or comments | None stated                                                   |
+| Date                   | 2026-08-07                                                    |
 
-**☐ AWAITING RULING — nothing in this document is in force.**
+---
+
+## 7. What Option B decided, and what it deliberately did not
+
+**DECIDED — the registry may express a phase-conditioned schedule.** A registered
+cost schedule whose spread component varies by session phase is permitted, on
+the same terms as any other: dated, measured, single-source, reading no live
+value at decision time.
+
+**RE-AFFIRMED AS FORBIDDEN — live override.** An observation may not change the
+cost used for the decision being made now. That is R-002's shape, and
+`spread_monitor.py`'s `KNOWN_GAPS` called it a governance act before this ruling
+existed. **It is now enforced by a standing test rather than only written down.**
+
+**NOTED AS ALREADY PERMITTED — measurement into a new dated schedule version.**
+Kraken v1→v2 exercised it on observed fill records; §32's ISUS measurement was
+deliberately refused as n=1. No ruling was needed and none was given.
+
+**NOT DECIDED — anything about the gate.** §46.3 stands unamended. E2-3 and E2-4
+remain failing scenarios, §46.5's per-scenario floor still admits none, and **the
+Stage-1 gate is still shut on them.** Option B was chosen precisely because it
+takes no position on that.
+
+**Nothing is built against this permission yet, and that is correct.** A
+phase-conditioned schedule with no measured phases would ship empty and add
+registry surface to satisfy a scenario rather than a need. What E2-3 still needs
+is matched-venue intraday observations, which `spread_monitor.py` now
+accumulates per phase from the next paper or live run — elapsed time, not work.
+What E2-4 still needs is the three authorised probes, which need operator
+configuration and a venue choice.

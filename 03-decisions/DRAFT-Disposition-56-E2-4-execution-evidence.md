@@ -192,6 +192,6 @@ document and not any vault note.
 | ---------------------- | ------------------------------------------------------------- |
 | Name                   | Hussain                                                       |
 | Role                   | Chief Technology Officer, named governance authority for AMOS |
-| Decision               | APPROVED                                                      |
+| Decision               | UNAPPROVED                                                    |
 | Conditions or comments | None stated                                                   |
 | Date                   | 2026-08-07                                                    |
