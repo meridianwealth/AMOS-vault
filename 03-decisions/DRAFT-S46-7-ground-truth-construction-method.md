@@ -6,7 +6,7 @@
 > bracket means HALT. The ratifying record is a dated entry in
 > `MILESTONE_LEDGER.md`, not this document and not any vault note.
 
-**Drafted:** 2026-08-07
+**Drafted:** 2026-08-07 · **SIZED 2026-08-07 — see §7. Option B is eliminated.**
 **Drafted by:** Engineering, at the architecture owner's request
 **Concerns:** ARCH-06 §46.7 (precision and recall), Milestone 14 build step 2
 **Related:** DR03 value function (ratified 2026-07-29) — **already satisfied**
@@ -69,7 +69,7 @@ the signal applies to.
 
 ## 4. The options
 
-### Option A — Multi-asset historical labelling
+### Option A — Multi-asset historical labelling  **← RECOMMENDED after sizing; §7 corrects the cost stated below**
 
 Define an equity universe, run the detector across it over history, label each
 flagged opportunity against its realised forward outcome, weight by DR03.
@@ -81,7 +81,7 @@ the same asset R-001 edge validation requires."*
 holds one applicable instrument and needs on the order of twenty. That is
 procurement, licensing and validation before any labelling starts.
 
-### Option B — Register a lower operating point on existing data
+### ~~Option B — Register a lower operating point on existing data~~  **FALSIFIED BY SIZING, §7**
 
 §46.7 leaves the operating point free and requires only that it be **registered
 before testing**. A detector threshold below the executed-trade level yields
@@ -158,3 +158,53 @@ point registered — so that the number is a study design and not a result.
     Ledger entry:        ______________________________
 
 **☐ AWAITING RULING — nothing in this document is in force.**
+
+---
+
+## 7. SIZING RESULT, 2026-08-07 — Option B is eliminated
+
+Ruled: **B, sized before registering.** The sizing was run and **B fails its own
+precondition.**
+
+Detector: S023's Zweig Breadth Thrust over 2,911 bars, 2015-01-05 to 2026-08-03.
+Non-overlapping firings, so one move is one prediction.
+
+| lower | upper | window | positives |
+|---|---|---|---|
+| **0.40** | **0.615** | **10** | **12** — the registered point (§28) |
+| 0.45 | 0.500 | 10 | 134 |
+| 0.50 | 0.520 | 10 | 219 |
+| **0.50** | **0.500** | **10** | **276 — grid maximum** |
+
+**276 against §46.7's floor of 300**, and that maximum is `lower = upper = 0.50`
+— a plain midline crossing, no longer a breadth thrust. **No honest operating
+point on one instrument reaches 300.**
+
+No precision or recall was computed and none may be until a point is registered.
+
+**The precondition did its job.** Registering first would have fixed an
+operating point that could not deliver 300, and the shortfall would have
+appeared only after the labelling work.
+
+### Engineering's cost estimate for Option A was wrong
+
+§4 above says A *"needs a data acquisition programme ... procurement, licensing
+and validation."* `data/backtests/s023/README.md` contradicts it: the breadth
+series was *"computed from all **503 tickers** ... **each pulled live from
+EODHD**"*, with `breadth_build_summary.json` recording **503/503 succeeded**.
+
+**The licence exists and the fetch has already run across 503 instruments.** The
+per-ticker series were aggregated and not retained; re-pulling them re-runs a
+job that worked. Against the ~19 instrument-histories needed to reach 300
+positives at S023's observed rate, **503 clears the floor with wide margin.**
+
+**One limitation carries over and must be disclosed in any set built this way:**
+the constituent list is the current (2026) one applied retroactively, not
+point-in-time membership — a survivorship-bias-style approximation.
+`point_in_time_constituents` is confirmed unavailable from both EODHD and IBKR.
+
+### Where this leaves the five parameters
+
+Still blank, all of them. **B is eliminated on evidence**, C stands as the
+honest interim, and A is now recommended on a corrected assessment. The sizing
+above is the only new input.
