@@ -1,3 +1,5 @@
+> **SUPERSEDED 2026-08-07 by Disposition-56-57-E2-3-and-E2-4.md, which covers E2-3 and E2-4 together and corrects a citation to a clause that does not exist. This document is UNAPPROVED and confers nothing. Retained so the superseded reasoning stays diagnosable.**
+
 # ⚠ UNSIGNED DRAFT — Disposition of Open Item #56 (E2-4)
 
 > **THIS DOCUMENT IS NOT IN FORCE AND CONFERS NOTHING.**
