@@ -76,6 +76,26 @@ BLOCKED, NOT REMOVED. A scenario that is sound but cannot presently be exercised
 
 REVERSAL. A removed scenario returns to scoring if it is later established not to be defective. Removal records a judgement about the scenario, not a permanent exclusion.
 
+REGISTER SIZE. Removals are counted. The register is sized at 176 scenarios in 44 families, and the gate's effective count is computed from it; a register that falls below that size cannot satisfy 46.5 whatever the verdicts.
+
+Each removal is judged on its own merits under this section, and no removal is refused for arithmetic. But the cumulative effect is not absorbed silently: where removals take the register below its registered size, the shortfall is raised as a finding and the register is restored by registering additional families, never by relaxing what removal requires.
+
+NOT APPLICABLE. A scenario is NOT APPLICABLE only where the condition it injects could not arise for this system under ANY amendment to this architecture. The test is not what the system is built to today, nor what it is specified as today, but whether any specification this system could adopt would make the condition possible.
+
+Where an amendment to this architecture would make the condition possible, the scenario is BLOCKED and names that amendment as what would unblock it. A scenario blocked on a specification that does not yet exist is still blocked; it is not inapplicable. Difficulty, cost, remoteness and absence of present intent are not grounds - a condition the architecture could specify is a condition this system could face.
+
+A scenario marked NOT APPLICABLE states what makes the condition impossible, and that statement rests on a property of the domain rather than on a property of the design. A design can be amended; that is what section 51 is for.
+
+NOT APPLICABLE is expected to be rare and may be empty. The register is sized on the assumption that every registered scenario is applicable, so a scenario declared inapplicable reduces what the suite can demonstrate and is counted under REGISTER SIZE above.
+
+REPAIR. Where a scenario is defective under (a) or (c) above and the defect lies in what the scenario builder supplies rather than in the oracle itself, the scenario is REPAIRED rather than removed. Repair corrects the builder so that the oracle receives what the system produces and reaches the check it was written to make. The oracle is never altered; an oracle adjusted to suit the system it judges has stopped being a test.
+
+Repair is permitted only where the verdict is PREDICTED BEFORE the change and is UNCHANGED after it. The prediction is recorded before the repair is made. Where the verdict moves, the change is not a repair: it alters what the scenario reports and therefore what the gate measures, and it is not engineering's to make. It is raised for ruling under section 51 and the scenario is left as it stands until that ruling is given.
+
+A repair is recorded as a repair, distinctly from a build. A build closes a gap in the system; a repair closes a gap in the scenario, and the two are not interchangeable in the record. A repair that is recorded as a build leaves the scenario's defect undocumented and the system credited with a fix it did not receive.
+
+Removal under (a) or (c) is available only where no repair can make the scenario produce a true verdict. A scenario whose oracle can be made to reach its substantive check is not defective; it is unrepaired.
+
 46.4 FAILURE TAXONOMY
 
 Class | Scope | Tolerance
