@@ -83,3 +83,4 @@ milestone plan:
 | §48 | [[S48-reference-implementation-plan\|Reference Implementation Plan]] |
 | §49 | [[S49-immediate-next-actions\|Immediate Next Actions]] |
 | §50 | [[S50-open-questions-and-board-decisions\|Open Questions And Board Decisions]] |
+| §51 | [[S51-amendment-of-this-architecture\|Amendment Of This Architecture]] |

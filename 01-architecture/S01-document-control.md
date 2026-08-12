@@ -10,6 +10,11 @@ tags: [architecture, arch-06]
 > Source of truth: ARCH-06 v1.6. This governs. Where Apex code and this
 > section disagree, **the code changes.**
 
+> Section 51 governs whether an amendment is permitted, on what grounds, with
+> what evidence, and who rules. This section records what was changed. A change
+> recorded here without a ruling under §51 is a description of an edit, not an
+> amendment in force.
+
 ```
 1. DOCUMENT CONTROL
 ARCH-06 v1.6 is the final target architecture baseline produced from the five source architectures and the subsequent comparative, stress-test and learning-loop refinements. It supersedes ARCH-06 v0.1, v0.2, v0.3, v1.0, v1.1, v1.2, v1.3, v1.4 and v1.5 as the controlling design document.
