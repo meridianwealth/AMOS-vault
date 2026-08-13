@@ -46,4 +46,5 @@ EVT-030 | VarianceAttributed
 EVT-031 | LearningApproved
 EVT-032 | ImprovementVerified
 EVT-033 | ArchitectureVersionReleased
+EVT-013, RegimeStateChanged, is likewise specified in prose. It fires ON A CHANGE IN THE DISTRIBUTION, per §21: a transition is a change in the distribution, not a switch between labels. It carries BOTH the new regime object and the prior one, because a change is a relation between two calls and an event carrying only the new one states that something changed without stating from what. IT MUST NOT FIRE ON A LABEL SWITCH THE DISTRIBUTION DOES NOT SUBSTANTIATE: where the declared-regime projection changes because two states have swapped a hair either side of a tie, the distribution has not meaningfully moved, and an event fired there reports a transition that did not happen. The converse also holds - a distribution that moves materially without changing its dominant state has still changed, and the event fires.
 ```
