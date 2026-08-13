@@ -67,6 +67,7 @@ code and READMEs.
 | 2 | **Effective-N false failures, roughly 1%** | Three fixes available, all design choices rather than bugs. Flagged rather than picked |
 | 3 | **Code collision** — D1–D5, E1–E3, G1–G4 clash with design decisions, escalation gaps and gates | Awaiting a decision on the rename. Cheaper at 27 families than at 44 |
 | 4 | **Nine families unspecified** | Implied by the v1.3 resize to 44 families; never written down |
+| 5 | **R-BV-1: replay/backtest paths fabricate a second resolution** — the `_d` and `_4h` field families are computed from ONE series, values equal by construction. Results from runs whose strategy read both are INVALID (not removed). First applications: `trend_breakout_v1` INVALID, `mean_reversion_v2` INVALID, S023/`breadth_thrust_v1` unaffected | Ruled 2026-08-13; recorded in `MILESTONE_LEDGER.md` addendum 44 item 9. **The truth lives in the code**: dated R-BV-1 warning blocks at eight sites in the repo — `replay/replay_feature_enricher.py` (`enrich`), `replay/replay_runner.py` and `strategy_testing/t1_strategy_tester.py` and `replay/breadth_replay_adapter.py` (`_event_to_market_event`), and the tops of `run_replay.py`, `run_strategy_tester.py`, `scripts/s023_backtest.py`, `scripts/s023_kill_criteria.py`. Open until the R3 build removes the duplication; the blocks are retired only by that build |
 
 ---
 
