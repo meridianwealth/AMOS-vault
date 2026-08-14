@@ -76,7 +76,7 @@ BLOCKED, NOT REMOVED. A scenario that is sound but cannot presently be exercised
 
 REVERSAL. A removed scenario returns to scoring if it is later established not to be defective. Removal records a judgement about the scenario, not a permanent exclusion.
 
-REGISTER SIZE. Removals are counted. The register is sized at 176 scenarios in 44 families, and the gate's effective count is computed from it; a register that falls below that size cannot satisfy 46.5 whatever the verdicts.
+REGISTER SIZE. Removals are counted. The register is sized at 180 scenarios in 46 families, and the gate's effective count is computed from it; a register that falls below that size cannot satisfy 46.5 whatever the verdicts. [AMENDED 2026-08-14, ground 51.1(e) EXTENSION; RE-AMENDED the same day 179 -> 180 under R-CER-7, the C4-4 split having proved unimplementable against a byte-pinned oracle, so four whole scenarios leave rather than five limbs] The effective count this size yields is 180 / 2.2000 = 81.82. It is not the floor: the effective-N floor is 80 under 46.2 and does not track the register, so the enlarged register clears it with 1.82 of margin, which is deliberate headroom against a future removal re-breaching it.
 
 Each removal is judged on its own merits under this section, and no removal is refused for arithmetic. But the cumulative effect is not absorbed silently: where removals take the register below its registered size, the shortfall is raised as a finding and the register is restored by registering additional families, never by relaxing what removal requires.
 
