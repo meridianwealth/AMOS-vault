@@ -13,6 +13,7 @@ the repo, not here — see [[CLAUDE]] for the split and why it matters.
 - **What's blocking?** → [[open-items]]
 - **Need the governing rule?** → [[00-ARCH-06-index]]
 - **What's a term mean?** → [[glossary]]
+- **Which regime component does what?** → [[regime-components]] (a pointer note; every figure lives in the repo)
 - **Sharia status?** → [[S43-G1-redefinition-and-G1-CERT]], then
   [[sharia-governance-2026-07-30]]. **Read the `MILESTONE_LEDGER.md`
   governance addenda first for whether any of it is in force** — these notes
@@ -40,8 +41,24 @@ any point in Stage 1.**
 | `03-decisions/` | DR01, DR02, FIX1–FIX4, D7 |
 | `04-findings/` | Findings register, stress findings |
 | `05-build/` | Milestone plan, open items, per-milestone notes |
-| `06-reference/` | Glossary, gap analysis, Stage-0 tool docs |
+| `06-reference/` | Glossary, gap analysis, Stage-0 tool docs, **testing arsenal**, **run order**, **regime components** |
 | `07-journal/` | Dated working notes |
+
+## Reference notes worth knowing exist
+
+Added to the map 2026-08-26 — all three existed and none was reachable by
+browsing, which is the same failure as a capability nobody can find.
+
+| Note | Answers |
+|---|---|
+| [[strategy-testing-arsenal]] | Which of §18's validation requirements the estate can currently meet, and which it cannot |
+| [[strategy-run-order]] | What must be true before backtest, paper or live |
+| [[regime-components]] | What the regime estate is, what each piece answers, what is unscored |
+
+**None of them lists file paths.** Code lives in the repo and changes with it;
+copying paths here creates a second source of truth that drifts, which is
+R-002. To find the code, run `capability_inventory.py --check <term>` from the
+repo — it is generated on every invocation and cannot go stale.
 
 ## The three things that gate everything
 

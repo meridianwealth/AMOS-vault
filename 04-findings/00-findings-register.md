@@ -69,6 +69,7 @@ code and READMEs.
 | 4 | **Nine families unspecified** | Implied by the v1.3 resize to 44 families; never written down |
 | 5 | **R-BV-1: replay/backtest paths fabricate a second resolution** — the `_d` and `_4h` field families are computed from ONE series, values equal by construction. Results from runs whose strategy read both are INVALID (not removed). First applications: `trend_breakout_v1` INVALID, `mean_reversion_v2` INVALID, S023/`breadth_thrust_v1` unaffected | Ruled 2026-08-13; recorded in `MILESTONE_LEDGER.md` addendum 44 item 9. **The truth lives in the code**: dated R-BV-1 warning blocks at eight sites in the repo — `replay/replay_feature_enricher.py` (`enrich`), `replay/replay_runner.py` and `strategy_testing/t1_strategy_tester.py` and `replay/breadth_replay_adapter.py` (`_event_to_market_event`), and the tops of `run_replay.py`, `run_strategy_tester.py`, `scripts/s023_backtest.py`, `scripts/s023_kill_criteria.py`. Open until the R3 build removes the duplication; the blocks are retired only by that build. **SCOPED BY D-1, ratified 2026-08-13**: invalidity attaches where the FABRICATION MECHANISM OPERATED — both families computed from one series — not merely wherever a strategy read both families. The two replay-path runs remain INVALID; the 2026-05-22 calibration run (commit 87724ee, two genuinely distinct series, no cross-assignment) is OUTSIDE the ruling and stands as valid evidence, so `trend_breakout_v1`'s null is sourced and valid and the v1 kill is well-supported. Consistent with the built-but-unread scoping (addendum 44 item 10): a criterion is bounded by its stated ground |
 | 6 | **EQS retirement carries two dates for one act** — `runtime/kernel.py`'s docstring says "RETIRED 2026-07-31 (Hussain)"; §26 and `MILESTONE_LEDGER.md` addendum 8 both date the same retirement 2026-08-05 | Flagged 2026-08-13 as a RECORD DISCREPANCY, unresolved. Neither date is asserted correct here and nothing was edited: the kernel docstring and the historical ledger entry are both left exactly as they stand, because correcting one before knowing which is right would destroy the evidence that they disagree. The flag is the deliverable; the disposition is the owner's |
+| 7 | **A guard's mechanism outlived its intent — `test_the_batch_rows_are_all_retracted` blocks all further recording for 73 strategies.** The check asserts the LAST row of each `post_test.jsonl` is a retraction. The retraction IS in force and correctly placed; the failure is that any new row appends after it, and the file is append-only. Found 2026-08-25, when a corrected library runner wrote its first records. Full diagnosis in **Part 5** | Awaiting a ruling. The repair is a §46.3 act with its own evidence, and R3 forbids taking it in the same act as the build that exposed it. **The suite is RED until this is ruled on** — 3,006 passed, 1 failed, 7 skipped |
 
 ---
 
@@ -93,3 +94,116 @@ five times, it constrains the implementation directly, and nothing in the
 architecture describes it. If you start building the pipeline against the current
 version without it being in the document, the document stops being the source of
 truth for the thing it is meant to specify.
+
+---
+
+## Part 5 — Diagnosis: the retraction guard blocks the record it protects
+
+*Found 2026-08-25. Nothing was changed in response. This section is the
+deliverable; the disposition is the owner's.*
+
+### The one-line version
+
+The guard asks *"is the retraction the last line in the file?"* when what it
+means is *"is the retraction still in force?"* Those were the same question
+for exactly as long as nobody recorded anything new.
+
+### What the check does
+
+`tests/test_no_shared_backtest_results.py::test_the_batch_rows_are_all_retracted`
+
+```python
+ids = [r.get("run_id") or "" for r in rows]
+if not any("-runnable-2026-08-25" in i for i in ids):
+    continue                      # not a batch strategy, skip
+if not RETRACTED.search(ids[-1]): # <- the LAST row must be a retraction
+    revived.append(path.parent.name)
+```
+
+### What it exists to prevent
+
+Its own docstring: *"The 72 that already happened stay retracted. If a later
+act **revives** one without giving it its own mechanism, this fails."*
+
+The defect behind it is the 74-collapse: one runner mapped every strategy to a
+family label and ran one rule on one basket, so 74 strategies produced 19
+distinct results and 63 shared an answer. All 72 records were retracted under
+MAF05's ruling — *a strategy tested as something else is not a weak result; it
+is not a result.*
+
+**The intent is sound and is not in question here.**
+
+### Why the mechanism and the intent have diverged
+
+The file is append-only. So the state of `S132` today reads:
+
+```
+2026-08-25 | S132-runnable-2026-08-25          <- the collapsed batch run
+2026-08-25 | S132-runnable-2026-08-25
+2026-08-25 | S132-BATCH-RETRACTION-2026-08-25  <- retracts the two above it
+2026-08-25 | spec-5a8ac006e33b                 <- a NEW run, own mechanism
+```
+
+The retraction is present, correctly dated, and sits directly after the rows
+it retracts. **Nothing has been revived.** The fourth row is a different run
+with a different `run_id`, produced by a runner that reads each strategy's own
+Section E specification instead of inferring a family — which is precisely the
+mechanism the retraction demanded before anything could be recorded again.
+
+The check fails anyway, because the retraction is no longer the last line.
+
+### What this costs, measured
+
+- **73 strategies** carry a `-runnable-2026-08-25` row.
+- **75 specifications are currently runnable**, and they overlap almost
+  entirely with those 73.
+- As written, the check makes it impossible for any of those 73 to receive
+  another post-test row **ever** — not just today, and not just from this
+  runner. Satisfying it and recording a result are mutually exclusive.
+
+That is a stronger claim than the ruling it enforces. The ruling retracted a
+set of *results*; the check now embargoes a set of *strategies*.
+
+### Why nothing was changed
+
+**R3, verbatim:** *"Nothing about the check may be changed to accommodate the
+build. Not the scenario, not the threshold, not the criterion. Where the check
+appears wrong, that is §46.3's repair route or §51's amendment route, each
+with its own evidence and its own ruling, and never taken in the same act as a
+build."*
+
+The build that exposed this — wiring the library runner to the measurement
+suite it had been importing without calling — is exactly the act R3 forbids
+bundling a check repair into. So the run was stopped and this was written
+instead.
+
+### The candidate repair, for evaluation only — NOT APPLIED
+
+```python
+last_batch = max(i for i, x in enumerate(ids)
+                 if "-runnable-2026-08-25" in x)
+if not any(RETRACTED.search(x) for x in ids[last_batch + 1:]):
+    revived.append(path.parent.name)
+```
+
+Reads as: *every batch row must be followed by a retraction.* It still fails if
+a batch row is appended after a retraction — an actual revival — and stops
+failing when an unrelated later run is appended.
+
+**What it would stop catching:** nothing that the current check catches on
+purpose. **What it weakens:** the current version incidentally guarantees that
+no batch strategy has ANY post-retraction row, which is a stronger property
+than the docstring claims and than the ruling requires. If that stronger
+property is wanted, it needs stating as its own rule rather than arriving as a
+side effect of a `[-1]`.
+
+### State left behind
+
+- **The suite is RED**: 3,006 passed, 1 failed, 7 skipped.
+- 15 `spec-` rows exist across 6 strategies (S127, S132, S143, S148, S192,
+  S206) from a partial run stopped when the failure was found. **Kept, on the
+  owner's instruction** — they are real measurements from the corrected runner,
+  and post_test.jsonl is append-only.
+- **No re-run was performed.** The 75-strategy backtest is not done.
+- No check, threshold or criterion was edited.
+

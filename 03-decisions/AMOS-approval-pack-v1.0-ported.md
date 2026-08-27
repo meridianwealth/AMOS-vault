@@ -144,12 +144,12 @@ delegation, lending, Earn, wrapping and derivatives**; approve exact custody,
 venue and possession route; re-screen following material protocol or
 governance change.
 
-| Asset group | Interim treatment |
-|---|---|
+| Asset group                                         | Interim treatment                                                                                                                 |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | BTC, ETH, XRP, SOL, ADA, LINK, AVAX, DOT, ATOM, XLM | Eligible for **S3 CONDITIONAL** spot-route registration **where the recognised national ruling and exact venue route are stored** |
-| ICP, SUI, RENDER, DOGE | Research and SHADOW_ELIGIBLE only, pending asset-specific determination |
-| Staking, delegation, lending, Earn | Not covered by spot approval; disabled pending separate ruling |
-| Futures, perpetuals, leveraged or synthetic tokens | Outside the initial ring fence |
+| ICP, SUI, RENDER, DOGE                              | Research and SHADOW_ELIGIBLE only, pending asset-specific determination                                                           |
+| Staking, delegation, lending, Earn                  | Not covered by spot approval; disabled pending separate ruling                                                                    |
+| perpetuals, leveraged or synthetic tokens           | Outside the initial ring fence                                                                                                    |
 
 **Why the BTC-USD record stays S4 and not §8's S3.** The S3 tier is
 conditional on the recognised national ruling *and* the exact venue route
