@@ -134,3 +134,18 @@ here by mistake and is now item 10.
 | **Three calls left open by the build above, each implemented at the stated default and not resolved in code.** (a) ~~`g1_ready()` still requires `ruling_authority`~~ — **RESOLVED 2026-07-30 at the architecture owner's direction: rewired.** `g1_ready()` now implements redefined-G1 (screening record, evidence S1–S4, no `ruling_authority`), M5's `test_e9` and `test_production_registry_g1_is_unpassable` were rewritten in the same commit, and G1's registry evidence is now **complete** against the shipped register. Conferral remains a governance act — `gates_passed` is still `[]` — but see the correction appended to item #10, whose dormancy rationale this invalidates. (b) Whether **outside capital alone** triggers G1-CERT — §7 says yes, §2 read alone says no; §7's default is implemented as the conservative one. (c) `SCREENED` is unreachable at evidence tier **S1** under §4's "S2 or above", read numerically because the strength reading would exclude the S4 record the amendment itself cites; no S1 record exists today | The 2026-07-30 build of the amendment | As stated in each case | ☐ Open — (a) resolved 2026-07-30; (b) and (c) still awaiting the architecture owner |
 | **DR02's G5 unverified-hold condition is now enforced, and unblocked to 2026-11-30 by an interim governance acceptance.** The clause (*"G5 shall not pass while the maximum unverified-hold period is unset — a condition on the gate, not a reminder"*) existed only in the decision record until 2026-07-30; nothing checked it. Wiring it put open item #1 on the critical path to **Stage 2**, so the governance authority accepted an **interim hold policy** — 30 days (sourced from Approval Pack §6), own-capital-only, **expiring 2026-11-30**. It records `accepted_by`, never `ruling_authority`, and every G5 pass under it carries `G5_PASSED_ON_INTERIM_OVERRIDE … NOT a Sharia ruling`. DR02 is unedited. See [[S43-G1-redefinition-and-G1-CERT]], [[sharia-governance-2026-07-30]] | The 2026-07-30 Sharia governance work | Interim override, per the governance authority's choice of three options put to him | ☑ **Accepted 2026-07-30 — but DATED: reverts 2026-11-30.** Not a resolution of DR02 carried item 2, which is still unruled |
 | **ACTION, 2026-11-30 — the interim hold policy lapses.** On that date G5 refuses again (`GATE_PRECONDITION_EXPIRED_G5`) unless a Sharia authority has ruled the period or the acceptance is renewed. This is the expiry working, not a fault. The same date is the interim BTC-USD/Kraken eligibility record's own expiry, so **both lapse together** — a Stage 2 position running that day loses its screening record and its capital gate at once. Nothing auto-renews, by design | The 2026-07-30 override | Let it lapse; re-decide with whatever is known then | ☐ Open — dated action, 2026-11-30 |
+
+---
+
+*Dated sync note, 2026-09-01 (session closing; ruled records live in
+the repo ledger, this note only points):* item **#56**'s blocker text
+"§21 ... gives Micro, Controlled and Scaled no figure at all" is now
+PARTLY stale: **Micro received its figure on 2026-09-01 — 2% of
+account equity, ledger addendum 160** (envelope-v1-micro-dynamic).
+Controlled and Scaled remain figure-less. The same session's addenda:
+157 (regime estimator scored), 158 (16 spawn families + failure
+evidence), 159 (semi-empirical envelope campaign), 161 (intraday
+refused by the toll arithmetic; revisit trigger recorded), 162
+(timeframe-agnostic hunt + toll gate). Sharia sign-off now covers
+spot_equity, spot_crypto, physical_metal; currency-pair forex has NO
+dossier (gap recorded in authority_signoff.json).
