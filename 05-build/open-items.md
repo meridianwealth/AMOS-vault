@@ -139,7 +139,7 @@ and several are explicitly *"not the developer's to resolve"*.
 
 | id | Item | Owner | Status | Blocked on | Readiness | Workstream | Milestone | Pinned by | Verified by | Source |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 38 | Environment authority ceiling is a mapping with no enforcement: `authority.py` treats environment as membership, so Stage 1 in LOCAL grants A2 where the oracle caps A1 | Architecture — Hussain | BLOCKED | ruling: adopt the suite's nine-environment ENV_MAX table (build route) or rule FIX3 correct and amend the suite (§51 route) | BLOCKED | m14-stage-1 | M14 / Stage-1 exit (§41) | Stage-1-in-LOCAL resolves A1 not A2; RECOVERY's override still wins; Stage-0/LOCAL still A1 so F1-3's pass does not move | — | 392, 397 |
+| ~~38~~ | ~~Environment authority ceiling~~ **STRUCK 2026-09-24, same day: this id COLLIDED with legacy #38 (the IBKR market-data subscription) — the exact hazard REG-40 names, hit inside the hour by the row that named it. Superseded by `M14-38` below.** | — | STRUCK | — | — | — | — | — | — | 392 |
 
 ---
 
