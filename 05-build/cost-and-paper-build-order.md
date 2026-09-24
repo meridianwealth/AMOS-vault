@@ -72,6 +72,80 @@ ledger is right and this file is stale.
 ---
 
 
+## 🥇 THE ORDERING RULE — RULED BY HUSSAIN 2026-09-24, THREE TIERS
+
+*I proposed demoting the process items below milestone work. Hussain
+corrected it:* **"no this is where youre wrong. so if there is something that
+can materially improve how we build on things should be done first so the
+build is more stronger and robust"** — and earlier, **"milestone related
+unsolved detection gets higher priority than anything else."**
+
+**Both hold. They are different tiers, and I collapsed them into one.**
+
+      TIER 1  MULTIPLIERS — change HOW we build
+              Everything below inherits the improvement, so a multiplier
+              paid once is paid for every item after it.
+              TEST: does it change the reliability of ALL future work,
+              rather than the outcome of one milestone?
+
+      TIER 2  MILESTONE-AFFECTING — on the current milestone's path
+              Boils on the NEXT check (39e), regardless of severity.
+              Outranks everything that is not a multiplier.
+
+      TIER 3  EVERYTHING ELSE — climbs on persistence (39b)
+
+### WHY TIER 1 IS NOT A DETOUR — THIS SESSION IS THE EVIDENCE
+
+**2026-09-24 cost a full day to the absence of tier 1**, measured on its own
+record: six false alarms, five of which the routing would have caught; four
+stale registers read as fact (the build order's four rulings, open-items'
+header, #20/#22/#41); a ruling worked as open that had been closed hours
+earlier; and a build marked done in the wrong section so it read as unbuilt.
+**Every one of those costs recurs on every item below it until tier 1 lands.**
+
+  **So a multiplier is not competing with the milestone — it is the interest
+  rate on all remaining work.** A day spent making the build robust is repaid
+  by items 1–34; a day spent on one milestone item is repaid once.
+
+### TIER 1 TODAY — the multipliers, in dependency order
+
+      35    the routing: what to read before claiming anything is broken.
+            Addresses 5 of 6 measured false alarms. Zero per-session cost.
+      36a   the generated DONE index, verified against git. Stops work
+            being rebuilt (32a was built and read as unbuilt the same day).
+      39a   the finding id drops the run date. PREREQUISITE — without it
+            nothing persists, nothing ages, and 39b/39e cannot function
+            at all.
+      37c   the eleven-field register schema, so findings and build items
+            land in ONE place with an owner column.
+
+### TIER 2 TODAY — milestone-affecting, current milestone M14 / Stage-1 exit
+
+      the 22 opportunity findings   candidate generation IS the plan's
+                                    stated bottleneck (line 1018). 15
+                                    nights open. Boil at next check.
+      32b, 32c, 32d                 intraday cells into the paper book —
+                                    this file's own words: "the
+                                    highest-value unblocked work... needs
+                                    no ruling and no login"
+      1–10                          the cost surface: edge is NET Sharpe
+                                    after registry costs (§43 G6-2), so
+                                    it is upstream of candidate
+                                    generation (addendum 397)
+      38                            gates Stage-1 EXIT itself, though it
+                                    does not block progress toward it
+
+### TIER 3 — the remainder, on persistence
+
+Items 16, 25–31, 33, 34, and the legacy open-items rows awaiting the
+governance audit.
+
+  **AND THE RULE APPLIES TO ITSELF:** this ordering section is tier 1, which
+  is why it is written before any of the work below it is started.
+
+---
+
+
 ## 🥇 FIRST — items 35 AND 36 go above everything, and here is the argument
 
 *Moved to the head of the order 2026-09-24 on Hussain's instruction:*
