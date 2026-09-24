@@ -1,0 +1,796 @@
+# Cost and Paper-Engine Build Order
+
+**Opened 2026-09-23.** The consolidated, readable form of a build order that
+had scattered across ledger addenda 288, 333, 356, 363, 366, 369, 371 and
+376. **The ledger remains the record**; this file is a VIEW of it, kept in
+the vault because CLAUDE.md's own map puts "what to build, in what order,
+to what Definition of Done" here. Every claim below traces to a dated
+addendum named beside it. Nothing here is evidence; the evidence is in the
+ledger.
+
+Grouped by READINESS, not by number, because the numbers are historical
+and the readiness is what decides what to do next.
+
+---
+
+## 🧷 IF YOU HAVE NO CONTEXT, START HERE
+
+*Added 2026-09-24 on Hussain's question — **"is the build order cleanly put
+and accessible by new sessions in case I need to clear the context and we do
+the build order in batches?"*** Checked, three gaps found and closed; this
+section is the answer.
+
+**FOUR STEPS, IN THIS ORDER.**
+
+  1. `python -m pytest tests/ -q` — **report COLLECTED and PASSED**, both.
+     A pass count alone cannot detect a deleted test (CLAUDE.md standing
+     rule).
+  2. `MILESTONE_LEDGER.md`, **read bottom-up** to the last
+     `READY FOR NEXT MILESTONE`. If the last entry is `BLOCKED`, resolve it
+     with Hussain before writing code.
+  3. **This file, top-down.** It is grouped by READINESS; the first section
+     below is what to do first and why.
+  4. `tools/capability_inventory.py --check <term>` before building
+     anything, every time.
+
+**WHERE TO START: item 35, the section immediately below.** Its buildable
+parts are **35c** and **35e-1** — no ruling, no login, nothing upstream.
+
+**WHAT IS ALREADY BUILT: one thing.** The AMD fixture repair (see ✅ DONE at
+the foot of this file). **Assume items 1-34 are UNBUILT unless the ledger
+says otherwise** — and the ledger, not this file, is the authority on that.
+
+**HOW A BATCH ENDS — the boundary, so two sessions never collide.** One item
+at a time. Full suite after **each file changed**, not batched. Write the
+tests named in that item's pins. Append a dated addendum to
+`MILESTONE_LEDGER.md`. Commit **by explicit path list**. **Then stop and
+report.** Do not start the next item without Hussain's confirmation.
+
+### IF THE VAULT IS NOT MOUNTED — this file is unreachable, and that is survivable
+
+CLAUDE.md line 56: *"The vault is granted to the session via `--add-dir` at
+`~/Documents/AMOS-vault/`"*. **A session started without that flag cannot
+read this file at all.**
+
+  **Verified 2026-09-24: item 35 is fully recoverable from the repo ledger
+  alone.** Every sub-part (35a-35e) is named there, and the seven routing
+  steps are carried in prose in addendum 390 (`MILESTONE_LEDGER.md` around
+  line 44155, *"Seven steps, each catching a specific alarm from today"*).
+  **So the correct fallback is: read addenda 390 and 391 and their dated
+  notes, bottom-up. Do not reconstruct item 35 from memory, and do not
+  rebuild it.**
+
+  *(This check nearly produced a false absence claim of its own: a grep for
+  the vault file's uppercase step headings returned 0 and I was one step from
+  reporting "the seven steps live only in the vault." They are there in
+  prose. Recorded because it is the same over-literal reading item 35
+  exists to stop, caught by looking at the passage instead of the count.)*
+
+**THIS FILE IS A VIEW. THE LEDGER IS THE RECORD.** Where they disagree, the
+ledger is right and this file is stale.
+
+---
+
+
+## 🥇 FIRST — item 35 goes above everything, and here is the argument
+
+*Moved to the head of the order 2026-09-24 on Hussain's instruction:*
+**"can we do it so the session routing goes to the top of the list so the
+build items which will follow will get done most optimally?"**
+
+**Consistent with this file's own opening rule** — *"Grouped by READINESS,
+not by number, because the numbers are historical and the readiness is what
+decides what to do next."* Item 35 is not the oldest item; it is the one
+that changes the cost of every item below it.
+
+**THE ARGUMENT, MEASURED.** Five of today's six false alarms would have died
+at 35's entry gate rather than after the work. **Items 1-34 worked without
+35 is the same failure available 34 more times.** That is the whole case for
+sequencing it first, and it is an argument about WASTED WORK, not about
+correctness.
+
+**WHAT CAN START NOW, WITH NO RULING:**
+
+      35c    the provenance back-propagation check - a figure whose
+             provenance names a since-refuted estimator is FLAGGED.
+             Ordinary build work. Scope measured: 3 of 7.
+      35e-1  the suite check, QUOTE-VERIFIED (never keyword-based - the
+             keyword design was break-tested to 0 of 6 and discarded).
+
+**WHAT WAITS ON HUSSAIN, AND DOES NOT BLOCK THE ABOVE:**
+
+      35a + 35b + 35d   the routing and its enforcement form, appended to
+                        CLAUDE.md's Standing rules. **A governance act.**
+
+  Per the standing ruling of 2026-09-19 — build, wire, prove with a planted
+  sample pass; **only a ruling blocks** — 35c and 35e-1 proceed while the
+  CLAUDE.md append waits. **I apply 35d-1's inline form to items 1-34 from
+  now regardless of whether it is ratified**, because nothing stops me
+  citing my own sources, and 35e-4 is discipline-only until a test reads
+  this file (break-tested: none does).
+
+---
+
+## 🧭 ROUTING — item 35, so a session stops "fixing" what was never broken
+
+Hussain, 2026-09-24: *"add item 35 which is proper routing for
+documentations and references so the session doesn't make these mistakes
+again. half the time you kept trying to fix things which werent broken in
+the first place."*
+
+**The explanations were never missing.** Measured in this estate today:
+
+      test docstrings (a test explaining itself):      339
+      of those, saying STRUCK or SUPERSEDED:            26
+      registry provenance lines:                        68
+      stated_gaps / exclusions declarations:            16
+      modules with a SELF-DECLARED PLACEHOLDER/SEAM:    10
+      ledger addenda (dispositions on record):         326
+
+So item 35 is not "write more documentation". **It is routing: for each
+kind of "this looks broken", where the answer already lives, and in what
+order.**
+
+### THE GAP IN THE STANDING RULES, PRECISELY
+
+CLAUDE.md carries four before-you-act rules. Each covers a different
+claim, and **none covers the claim I made six times today:**
+
+      "CHECK WHAT EXISTS BEFORE YOU BUILD"        -> a BUILD claim
+      "Before claiming anything is MISSING"       -> an ABSENCE claim
+      "Before treating a document claim as fact"  -> a DOCUMENT claim
+      R2 "check the record for an existing
+          disposition before raising a ruling"    -> a RULING claim
+
+  **There is no rule for a DEFECT claim — "this is wrong".** Four of
+  today's six false alarms were defect claims, and the rules were silent
+  on all four.
+
+### 35a. THE ROUTING, IN ORDER — VALIDATED ON TODAY'S SIX FALSE ALARMS
+
+Each step is the one that would have caught the alarm beside it. **Six of
+six, no step redundant:**
+
+      0  OUR OWN DATA / INVENTORY. Do we already hold a series or a
+         measurement that answers this?
+         CAUGHT: "the cross-vs-legs direction is contested in the
+         literature" — 140,000 rows of all three crosses AND all four legs
+         sat in the cache. I went to external research FIRST and burned
+         agents on a question one command answered.
+
+      1  THE FAILING THING'S OWN DOCSTRING, at its definition site.
+         CAUGHT: "E1-2 tripped a SAFETY GUARD" — the same test's docstring,
+         30 lines above the assertion I read, is headed "vacuity caveat"
+         and asks for exactly what happened.
+
+      2  THE PROVENANCE ATTACHED TO THE FIGURE — AND ITS SCOPE, not just
+         its conclusion.
+         CAUGHT: "AMD's band is unstable" — the registry states the point
+         IS the one-tick spread and Roll-15m IS the band.
+         CAUGHT: "Corwin-Schultz is 46x refuted, discard its fx figures" —
+         the refutation states its own conditions, DAILY frequency and 3%
+         daily vol on equities. I read the conclusion without the scope.
+
+      3  WHO CONSUMES IT. A broken output nobody reads is not the defect
+         the symptom suggests.
+         CAUGHT: "five strategies unscoreable forever" — the score IS in
+         631 telemetry rows and the scorecard column has no readers.
+
+      4  THE STORE THAT RECORDS WHAT HAPPENED.
+         CAUGHT: "intraday has not reached the paper book" — the creation
+         progress ledger records 23,058 intraday cells, 17.4% of output. I
+         reasoned instead of reading.
+
+      5  THE LEDGER, grepped for the identifier. The backstop.
+
+      6  ONLY THEN external research.
+
+### 35b. THE THREE FALSE-NEGATIVE CLAUSES — found by break-testing 35a
+
+A routing rule that always finds an explanation becomes a rule that
+explains away real bugs. **35a was run against today's REAL defects. It
+would have kept two and lost one, so these three clauses are load-bearing:**
+
+  **CLAUSE 1 — A DECLARED GAP EXPLAINS THE ABSENCE OF A MEASUREMENT,
+  NEVER THE VALUE OF ONE.** The fx spreads are declared *"interim,
+  UNMEASURED"*. Step 2 returns that, and it reads as "known, not broken".
+  **The figures were 5x too wide.** "Interim" says no measurement exists;
+  it places no bound on the error. *This is the clause that would have
+  failed, and it is the one that matters most.*
+
+  **CLAUSE 2 — TWO OWNERS THAT CONTRADICT IS ITSELF THE FINDING.** The
+  registry assigns the FULL spread per side; the runtime spread monitor
+  states that the same field is what crossing costs ONE side, which is
+  half that width. Step 2 returns two authorities that cannot both be
+  right. **The routing would have found defect 12 FASTER than I did**, not
+  hidden it.
+
+  **CLAUSE 3 — SILENCE IS NOT AN EXPLANATION.** The T1 paper engine
+  hardcodes a unit quantity at both fill sites with no comment at either.
+  Steps 1 and 2 return nothing. **An unexplained literal in a decision
+  path is a defect claim that stands.**
+
+### 35c. THE BUILDABLE PART — PROVENANCE DOES NOT BACK-PROPAGATE
+
+**One file holds both the refuted method and a live figure derived by it,
+ninety lines apart, and nothing connects them:**
+
+      line 743   DERIVED FROM DATA: Corwin-Schultz (2012) high-low
+                 estimator over each cross's own daily OHLC
+                 ... CHFSGD 11.51, CHFZAR 20.37, MXNZAR 29.25
+      line 833   at DAILY frequency Corwin-Schultz read a planted 2-bps
+                 spread as 93 bps at 3% daily vol ... both refuted
+
+  **Both blocks are fully R1-compliant and every word of each is true.**
+  R1 requires the basis in the same breath as the figure. **It does not
+  require the basis to still be VALID.** The refutation was written into
+  the NEW provenance block on 2026-09-22 and never travelled back to the
+  figures the same file derived by that method on 2026-09-11 — eleven days
+  and ninety lines.
+
+  **This is why step 2 read as compliant and I had to measure my way out
+  of it.** Cost: three live schedules 5x wrong, carrying four paper
+  strategies.
+
+  **THE CHECK:** every registered figure whose provenance names an
+  estimator, cross-referenced against that estimator's own recorded grade.
+  A figure derived by a method the estate has since refuted is FLAGGED,
+  never silently kept. Scope measured: seven figures name an estimator
+  (3 fx, 4 US equity); **three of the seven were derived by the refuted
+  one.** Pinned by: a planted figure citing a refuted estimator goes RED;
+  a figure citing the validated one does not.
+
+### 35d. ENFORCEMENT — because an unobservable rule is not governance
+
+Hussain, 2026-09-24: *"but what if you forget and you dont read the estate?
+bec mid sessions, i wont know if you are reading and ill assume while you
+dont read the estate... we definitely have to make sure we make sure you
+read the estate."*
+
+**He is right, and 35a does not survive without this.** 35a as written is a
+rule I am trusted to follow, and its compliance is invisible to him
+mid-session. **That is R1's own argument**: a basis that arrives later is a
+basis nobody can check at the moment it is used to decide something. A
+routing rule nobody can audit is the same defect one level up.
+
+  **THE MECHANISM IS NOT HIM VERIFYING I READ. IT IS THE CLAIM BEING
+  MALFORMED WHEN I DID NOT.**
+
+**35d-1. A DEFECT CLAIM CARRIES ITS BASIS INLINE, IN THE SAME BREATH — R1
+EXTENDED FROM FIGURES TO DEFECT CLAIMS.** Today's six false alarms were all
+of the form *"X is broken"* with nothing attached. The required form names
+the owner and quotes it:
+
+      REFUSED:  "the AMD spread band is unstable"
+      REQUIRED: "the AMD band moves 1.26x across windows; cost_registry.py
+                 line 833 says the POINT is the one-tick spread and Roll-15m
+                 IS the band -- so the movement is the declared design, not
+                 a defect"
+
+  **Why this is the primary mechanism and not a nicety:** it costs Hussain
+  nothing and needs no tooling. **He does not audit my reading — he reads
+  the shape of the sentence.** A defect claim with no cited owner and no
+  quote is visibly incomplete on its face, mid-session, to a reader who has
+  not opened a single file. **It converts a silent assumption into a loud
+  gap**, and every failure today was silent.
+
+**35d-2. THE MECHANICAL BACKSTOP, OVER THE LEDGER.** A test asserting that
+every defect claim in an addendum carries a cited source. Statically
+checkable on the text, no transcript needed, and the estate already has this
+exact shape working in `tests/test_claude_md_makes_no_stale_claims.py`,
+which reads backticked spans as paths and refuses ones that do not exist.
+Pinned by: a planted addendum asserting a defect with no cited owner fails;
+one carrying file, line and quote passes.
+
+**35d-3. WHAT WAS CONSIDERED AND REJECTED, MEASURED.** A check proving from
+the session transcript that I opened the file before claiming about it. **It
+does not work here:** this session recorded **1 structured `Read` call
+against 640 `Bash` calls**, because reads go through `cat` / `sed` / `grep`
+whose targets sit inside command strings behind shell variables (`"$F"`,
+`"$SP/..."`). A checker would see the variable, not the path. **Fragile and
+trivially gameable — proposing it would have been the stronger-sounding and
+weaker mechanism.** Recorded so nobody rebuilds it.
+
+  **THE HONEST LIMIT, STATED BECAUSE IT IS THE PART THAT STILL DEPENDS ON
+  HIM.** 35d-2 covers claims that reach an addendum. **A claim made only in
+  chat is covered by 35d-1 alone, and 35d-1 works only if he notices a
+  missing quote.** That is a real residual gap and it is not closable by a
+  test. What reduces it is that the required form is short and its absence
+  is conspicuous — not that the gap is closed.
+
+
+### 35e. GUARDRAILS THAT FIRE WITH HUSSAIN ABSENT — four, in order of independence
+
+Hussain, 2026-09-24: *"any other guardrails that helps us walk an extra
+mile to make sure you read the estate even if i miss anything?"*
+
+**35d-1 depends on him noticing. These do not.** Ordered by how little they
+need him:
+
+  **35e-1. THE SUITE.** The addendum-citation check lives in `tests/`, so it
+  runs under the standing rule *"run the full suite after each file
+  changed"*. An uncited defect claim turns the suite RED at the next run,
+  with nobody present.
+
+  **35e-2. A PRE-COMMIT HOOK.** Measured: `.git/hooks/` is empty of
+  non-sample hooks and there is no `.pre-commit-config.yaml` — **so this is
+  a new mechanism, not a second one.** It refuses a commit touching
+  `MILESTONE_LEDGER.md` whose new addendum text carries a defect claim with
+  no named owner and no quote. **This is the only guardrail that fires
+  BEFORE the claim enters the record**, which matters because the ledger is
+  append-only: a bad claim committed is a bad claim forever, correctable but
+  never removable.
+
+  **35e-3. THE NIGHTLY BACKSTOP, ON AN EXISTING SEAM.** `adaptive_apex/
+  health/spec_scope.py` line 121 already opens `MILESTONE_LEDGER.md`, so the
+  nightly assurance run already reads the file this check needs — the
+  work-order route via `adaptive_apex/health/receipt_findings.py` is
+  established (RED files at once, AMBER on persistence). **Nothing new is
+  built; one more question is asked of a file already being read.**
+  *(Correction on record: a `grep -l` first pointed at
+  `adaptive_apex/health/ledger.py`, which only MENTIONS the ledger in a
+  docstring comparison and does not read it. Reading the owner's own words
+  found that. The rule catching its own author is the point.)*
+
+  **35e-4. THE ENTRY GATE ON THIS BUILD ORDER.** No item enters carrying a
+  defect claim without its cited owner. **This is the cheapest of the four
+  by a wide margin**: it catches a false alarm before it becomes a build
+  item, which is where the time actually goes. Five of today's six false
+  alarms would have been stopped here rather than after the work.
+
+**WHY THIS IS NOT A NEW PRINCIPLE — THE ESTATE ALREADY RULED IT.**
+`adaptive_apex/health/ledger.py`'s own docstring states the gap it closed:
+*"before this, a health claim ("checked", "green", "alive") had no receipt...
+A check that leaves no receipt is an assertion; this ledger is where checks
+become evidence."* **Item 35 is that same ruling applied to MY claims
+instead of the checkers'.** A defect claim with no cited owner is an
+assertion; the quote is where it becomes evidence.
+
+  **THE LIMIT, RESTATED HONESTLY.** All four cover claims that reach a file.
+  **None covers a claim made only in chat** — that remains 35d-1 and his
+  attention, and no test closes it. What these four do is guarantee that a
+  false alarm cannot become a COMMIT, a BUILD ITEM, or a silent overnight
+  pass.
+
+
+#### DATED CORRECTION, 2026-09-24, same day — 35e WAS NOT BREAK-TESTED AND IS DEFEATED AS WRITTEN
+
+Hussain: *"did you break test these guard rails before putting into the
+build order?"* **No. I verified existence facts and never tried to defeat
+them** — the exact lapse this item exists to prevent, committed on the item
+itself. Break-tested on being asked. Four attacks, three landed.
+
+  **ATTACK 1 LANDED, AND IT IS FATAL TO THE DESIGN. A keyword gate catches
+  0 of 6 of today's actual false alarms.** Tested against
+  broken/defect/bug/wrong/fails/missing/absent/regression/incorrect/error:
+
+        SILENT  "E1-2 tripped a safety guard"
+        SILENT  "AMD's registered band is unstable"
+        SILENT  "five strategies are unscoreable forever"
+        SILENT  "Corwin-Schultz is 46x refuted"
+        SILENT  "intraday has not reached the paper book"
+        SILENT  "the cross-vs-legs direction is contested"
+
+  **Not one contains a trigger word.** Real false alarms are phrased as
+  findings — *unstable, unscoreable, refuted, has not reached, contested.*
+  **The guardrail would have been 100% blind to the population it was built
+  for.** Same error named three times in addendum 383 and again in 389:
+  **the MECHANISM specified, the TRIGGER not.**
+
+  **ATTACK 2 LANDED.** `.git/hooks/` has **0 tracked files** — a hook is not
+  version-controlled, so it does not exist on another clone or machine, and
+  it is bypassable with `--no-verify` by the entity it constrains. **35e-2 is
+  downgraded from a guarantee to a convenience.**
+
+  **ATTACK 3 LANDED.** **No test reads `cost-and-paper-build-order.md`.**
+  Three tests touch `~/Documents/AMOS-vault` but only as a directory path
+  (`test_capability_inventory.py:57`, `test_claude_md_makes_no_stale_claims
+  .py:83`, `test_register_row_reconciliation.py:57`). **So 35e-4 — the one I
+  called "cheapest by a wide margin" — has no enforcement whatsoever.** I
+  conflated cheap with effective.
+
+  **ATTACK 4 did not land, and the estate had already warned me.**
+  `tests/test_claude_md_makes_no_stale_claims.py`'s own docstring: *"This
+  test is the mechanical half of the fix. It cannot be the whole fix."* It
+  also records that CLAUDE.md produced **a fifth wrong claim during the work
+  to fix the first four** — which is precisely what I just did.
+
+**THE CORRECTED DESIGN: DO NOT DETECT THE CLAIM. VERIFY THE CITATION.**
+
+The lesson of attack 1 is that a defect claim cannot be recognised by its
+words. **So the check never tries.** It asks a question with no language
+judgement in it:
+
+      does every citation in this addendum resolve to a real file and
+      line, and does every quoted span actually APPEAR there?
+
+  **Feasibility proven, self-demonstrating:** the citation made above
+  (`spec_scope.py` line 121) verifies True by quote match; a planted quote
+  against the same line verifies False. **This survives attack 1** (no
+  keyword detection), **and it defeats the fake-citation attack** a keyword
+  gate could not — a plausible-looking reference fails because the quote must
+  literally match the file. **It would also have caught the research
+  report's wrong paper title** (addendum 391, 2 of 5 citations defective).
+
+  **And it locks to 35d-1:** the required inline form (owner + quote) is what
+  gives this check something to verify. Neither half works alone.
+
+  **THE GATE, RESTATED:** an addendum asserting anything about the code
+  carries **at least one quote-verified citation**, and zero is a fail —
+  checkable without reading the claim's language at all.
+
+**35e, CORRECTED ORDER OF STRENGTH:**
+
+      35e-1  THE SUITE, with quote-verification    the real gate: tracked,
+                                                   run under a standing rule
+      35e-2  pre-commit hook                       convenience only; not
+                                                   tracked, bypassable
+      35e-3  nightly backstop                      detector, fires AFTER the
+                                                   append-only commit
+      35e-4  build-order entry gate                DISCIPLINE ONLY - no test
+                                                   reads that file today
+
+  ~~35e-4 ... cheapest by a wide margin~~ is struck: cheap, and currently
+  unenforced.
+
+
+### DEFINITION OF DONE, and 35a's HOME
+
+  **35a + 35b are a STANDING RULE, and a standing rule in the vault is a
+  rule nobody routes to at the moment of diagnosis.** Their home is
+  CLAUDE.md's Standing rules, appended per that file's append-only
+  discipline. **That is a governance act and it is NOT mine** — it is
+  proposed here and needs Hussain's ratification before it is written.
+
+  **35c is ordinary build work**, no ruling, and it is small: it reads
+  provenance text already in the file against grades already recorded.
+
+  **The honest limit on all of it:** 35a is validated against six alarms I
+  already know the answers to. **A routing rule cannot be proven on the
+  cases that produced it.** Its real test is the next false alarm, and the
+  measure is whether the addendum for it can name which step was skipped.
+
+---
+
+
+## ▶ READY NOW — no ruling, no login, nothing upstream
+
+These can start immediately. Each names what pins it.
+
+| # | Build | Pinned by | From |
+|---|---|---|---|
+| **16** | `scripts/venue_fee_measure.py` loads `.env` before reading the process environment | the daily fee arm produces a FEE row, not just a public-quote row, and the nightly `COST DRIFT` line stops reading SKIPPED | 360 |
+| **30** | `scripts/break_impact_answer.py` imports `piecewise_impact_bps` instead of re-deriving it inline | the script's figures are unchanged (measured: they already agree, 83.7521 and 1.0000) and the rule has exactly one implementation | 371 |
+| **28** | `CostSchedule` declares its own asset class | both `BTC-USD` and `ISUS` resolve without `asset_class_of`; `t1_paper.SIDE_COST` and the two-way ternary in `scripts/t1_paper_run.py` are DELETED, not shadowed, and their absence asserted; `asset_class_of` still classifies an unregistered instrument | 371 |
+| **29** | A pending paper decision expires after ONE BAR OF ITS OWN INTERVAL | the three observed one-day gaps still execute; a planted two-bar gap does not; the count is in BARS not days, asserted by an intraday case a day-based rule would wrongly admit | 371 |
+| **1–7** | The cost surface's plumbing: `venue_fee_adapter_base`, `venue_fee_kraken`, `venue_fee_ibkr`, `venue_fee_factory`, `config/cost_schedules.yaml` wiring the unused `load_schedules`, `account_fee_state`, `cost_surface` | step 3 is pinned to produce output IDENTICAL to today's registry, so the lift provably changes no number; step 5 is pinned by adding an instrument in the test and resolving it with NO code change | 363 |
+
+**Two seams already exist and are unused**, which is why 1–7 is smaller
+than it looks: `cost_registry.load_schedules(config)` has zero callers and
+already builds a registry from config rows; `execution/live_factory.
+build_live_adapter` beside `LiveAdapterBase` is the venue-adapter pattern
+the estate already uses for orders.
+
+---
+
+## ⛔ BLOCKED ON A RULING — the ruling is named, the build is not the problem
+
+| # | Build | Waiting on | From |
+|---|---|---|---|
+| **8–10** | Fabric publishes the cost block; creation reads it in place of `CLASS_COST`; paper reads it in place of `SIDE_COST` | **R6** (does a strategy inside its band read UNDECIDED?) — recommended ADOPT | 362, 372 |
+| **10** | Specifically: `step_paper` takes a required `notional_usd` and a required `fee_model`, replacing `cost_side`; the model's signature takes the bar DATE as a REQUIRED parameter or determinism breaks; it resolves THROUGH the registry or it is a second cost source; the real quantity and the cost basis go onto every fill | **R7** — recommended AFTER starvation, because the book produces **14.3** trades a strategy a year against a 30-observation floor (~~16.6~~ corrected 2026-09-23, addendum 378: computed over strategy-DAYS, not calendar days) | 365, 372 |
+| **26** | The Kraken AoP-conditional tier schedule | **R3** (park USD 20,000 as PLAIN FIAT — not staked, which §8 screens) — recommended YES if the counterparty risk is acceptable | 369, 372 |
+| **25** | The unmeasured components carry a declared BAND rather than a bare zero | the band's plumbing already exists and is unused; what is missing is what it SAYS for equity and fx until the login measures it | 370, 376 |
+
+---
+
+## 🔑 BLOCKED ON THE BROKER GATEWAY LOGIN — deferred to the END of the build order by Hussain, 2026-09-23
+
+One interactive authentication only Hussain can perform. All four are
+otherwise built or trivial.
+
+| # | Build | What the login unlocks | From |
+|---|---|---|---|
+| **20** | Forex spreads re-derived from quotes | the sampler EXISTS (`scripts/ibkr_quote_spread.py`, fields 31/84/86). **This is the measurement that made ruling R1 a deferral rather than a decision** — the registered fx spreads rest on daily-bar Corwin-Schultz, which this estate measured reading a planted 2-bps spread as 93 bps and refused to use for equities | 372, 376 |
+| **21** | Bid and ask SIZE on the snapshot, fields 85 and 88 | two fields the sampler does not yet request, on a call that already works. Gives the quantity AT THE TOUCH — the one input the piecewise impact rule needs, and the only reason equity impact is unmeasurable. Risen on six independent grounds | 376 |
+| **24** | The impact slot carries the measured beyond-touch figure — **`impact_beyond_touch_bps`, NOT `piecewise_impact_bps`**, which is measured against the mid and would TRIPLE-count the spread | lands crypto-first from the live book; the EQUITY half waits on item 21 and reads ABSENT until then, which is honest and not the same as zero | 366, 370 |
+| **20b** | **NEW 2026-09-24:** is CHF.ZAR's 15-minute series OBSERVED or DERIVED, and are MXN.ZAR and CHF.SGD tradeable instruments at all? | one `ibkr_quote_spread.py` sample on CHF.ZAR (conid 208558349) settles BOTH: a quoted spread near our Roll-15m 3.58 means observed, near the 6.69 leg sum means derived. **Four of fourteen paper strategies sit on these three crosses with no `trade_via` route.** Deferred to the end of the order with the login (Hussain, 2026-09-24) | 387, 388 |
+| **27** | The post-only fill measurement — post at the touch on BTC-USD at our own cadence, logging fill/cancel/timeout, time-to-fill and markout at our holding period | the only thing that can settle maker pricing. Every published crypto figure is at 100ms–5s on perpetuals at minimum size; **nobody has published the fill rate for a retail-size resting order over a 4-hour bar on Kraken spot** | 369 |
+
+---
+
+## 🔁 BLOCKED ON A RE-SCORING STAGE — bigger than it looks, and this is the lesson
+
+| # | Build | Why it is blocked | From |
+|---|---|---|---|
+| **R2's build** | `CostSchedule.price()` charges the HALF spread per side | **ATTEMPTED AND REVERTED.** The one-line change broke 16 tests across 9 files where the blast-radius map predicted 7 assertions across 4. One of them is a SAFETY GUARD: halving the cost moved scenario **E1-2** from never reaching execution to **PLACING AN ORDER**. Under R3, re-scoring gates the STAGE — the 15 behavioural checks must each be re-scored on their own evidence, and E1-2's authority question answered, before anything ships | **375** |
+
+**The finding worth carrying forward:** cost is a GATE. A more accurate,
+lower cost lets runs past gates that cost was previously closing. The
+figure had been doing double duty — pricing a trade, and incidentally
+holding scenarios short of execution.
+
+---
+
+## 💱 CURRENCY SPREADS — item 33, MEASURED on our own data, one cross per step
+
+The registered figures came from Corwin-Schultz on DAILY bars, the exact
+combination this estate refuted (a planted 2-bps spread read as 93). We hold
+15-minute series for all three crosses AND all four dollar legs, 140,000+
+rows each, and Roll-15m is the estimator the same break-test VALIDATED
+(planted spreads recovered within 0.3 bps). **No literature figure is
+borrowed: we measure.**
+
+**EACH CROSS IS AN INDEPENDENT STEP. Do them one at a time, in this order,
+suite after each.**
+
+| Step | Cross | From | To | Grade | Why this order |
+|---|---|---|---|---|---|
+
+**CORROBORATED EXTERNALLY (addendum 388).** Our measured cross/leg ratios —
+0.537, 0.535, 0.748 — land inside the 0.47–0.82x range from **five
+independent datasets sharing no source with ours** (1992 Reuters, EBS
+2007–09, EBS 2007–12, EBS 2008–15, Olsen 2011–22, Olsen Apr 2013). The
+registered figures sit **3.0x–3.7x above even the leg-sum ceiling**.
+
+**ONE SHARED CAVEAT, applying to all three equally and NOT a per-cross
+matter.** A sub-1.0 Roll ratio does not distinguish a genuinely tighter
+direct market from a series the vendor DERIVED as a ratio of two dollar
+mids, because the legs' bounce partially cancels and produces sub-1.0
+mechanically. The diagnostic cuts one way only: a synthesised *quote* feed
+reads ~1.01x (dead on the leg sum), and ours reads 0.54x, so it is not a
+naive synthesised quote — but a ratio-of-mids series would also read
+sub-1.0. **UNRESOLVED, and one authenticated `ibkr_quote_spread.py` sample
+on CHF.ZAR (conid 208558349, the one cross IBKR lists) settles it.**
+
+⚠️ **AND A GOVERNANCE ITEM THAT OUTRANKS THE SPREADS.** IBKR's public
+contract search returns "No symbol found" for MXN.ZAR and CHF.SGD in both
+orderings. **Four of the fourteen paper strategies sit on these three
+crosses, and none of the three carries a `trade_via` route** — the field
+the hand universe uses for exactly this case (`XAUUSD.FOREX` carries
+*trade_via: GLD.US / SGLN.L / PHYS.US*). Screening ratified WHETHER we may
+trade them and never established WHERE. Needs the authenticated gateway;
+the public negative is weaker than a positive.
+
+| **33a** | MXNZAR.FOREX | 29.25 | **6.00** | **A** | swings 1.03x across five one-year windows; leg ratio firm at 0.75–0.87. The only figure to register without hesitation, so it goes first and its blast radius is measured alone |
+| **33b** | CHFZAR.FOREX | 20.37 | **3.58** ± 0.8 | **A−** | swings 1.22x; leg ratio always below 1.0 but drifting toward it |
+| **33c** | CHFSGD.FOREX | 11.51 | **1.76** ± 1.5 | **B** | swings 1.82x and its leg USDCHF swings **5.97x**, bottoming at an implausible 0.32 bps. Roll reads near-zero when the bounce is too small for 15-minute closes — the CHRW failure mode — so **the true figure is probably HIGHER than 1.76 and the band must say so** |
+| **33d** | `asset_access.SIDE_COST_BY_CLASS` fx | 29.45 | the widest registered cross | — | it is defined as the widest cross, so it follows 33a–c mechanically |
+| **33e** | the judge's flat 4.00 bps | removed | per-cross resolution | — | **the only step that needs the re-scoring stage** |
+
+### THE RE-SCORING GATE — 33e ONLY
+
+Steps 33a–33d change registered figures. **33e changes what the creation
+judge charges, which changes which cells clear the toll.** That is the same
+class of change that broke 16 tests across 9 files on the spread
+convention, where the blast-radius map predicted 7 across 4.
+
+**MANDATORY FIRST STEP, and its absence caused a revert:** make the change,
+run the FULL suite, and READ the failures **before touching any assertion**.
+Then each moved check carries one of three verdicts, as item 34:
+MOVED AND CORRECT (naming what its old pass depended on), MOVED AND WRONG
+(the change has a defect and does not ship), or UNCHANGED.
+
+**Direction note, corrected:** this change LOWERS forex costs by 4.9x–6.5x.
+It will ADMIT cells, not kill them. A cost reduction is exactly what moved
+scenario E1-2 into placing an order, so the reduction is the risk here, not
+the safety.
+
+### WHAT THE MEASUREMENT ALSO SETTLED, for free
+
+The literature could not agree whether a direct cross trades tighter or
+wider than its dollar legs — Somogyi says tighter, Filippou et al. say
+wider, and it is data-source dependent. **Measured on our own instruments:
+0.54x, 0.54x and 0.75x. Tighter, consistently.** So the leg sum is an UPPER
+BOUND, and any figure matching it is at a ceiling rather than corroborated.
+That is what made the old CHFZAR figure look right when it was five times
+too wide.
+
+**Superseded by item 20** the moment the broker login lets us read real
+quotes — which will also settle the one thing Roll cannot, namely the true
+spread of the pairs too tight for 15-minute bars to resolve.
+
+From addenda 384, 385.
+
+---
+
+## ⚡ INTRADAY — item 32, RE-ORDERED so its risky part is gated
+
+Creation already produces 23,058 intraday cells a cycle, 17.4% of output.
+**98.1% die on data and ZERO have ever reached a gate.** The crypto majors
+— BTC, ETH, SOL, XRP, ADA, LINK — have **never been tried at intraday at
+all**, while 287 long-tail coins burned 18,047 attempts. A targeting
+defect, not a data defect.
+
+**ORDER MATTERS HERE. Do not skip to 32d.**
+
+| # | Step | State | Why this order |
+|---|---|---|---|
+| **32a** | Stop discarding the exception message in `loop_background.py`'s generic handler | ✅ **BUILT 2026-09-24** | one line, no risk. The status code was being thrown away one line below a handler that keeps it, so 18,047 refusals read "no data: HTTPError" and carried nothing actionable |
+| **32b** | READ them — count the 18,047 by HTTP status | measurement, not a build | **THE GATE.** 404 means no data at that interval and a probe is justified. 429 means we asked too fast, and a probe would have deleted 287 good instruments permanently. We cannot currently tell which |
+| **32c** | Carry the bar count and date range through `instrument_universe_synced.yaml` | ready, independent of 32b | the hand file carries `bars: 3272` and `from: 2017-09-14`; the fabric-derived file carries a screening verdict and no data profile at all, so creation cannot know what history exists |
+| **32d** | The availability probe — **ONLY IF 32b JUSTIFIES IT** | gated | extends `prospecting/sentinel.py`, which already computes `bars_used` and already refuses short or stale series but **takes no interval parameter**. Pinned: a transient status never produces a permanent verdict; verdicts are re-openable; the majors are probed by name |
+
+**Why the gate exists:** "never targeted again" is a permanent verdict, and
+a permanent verdict recorded from a transient failure is the same one-way
+ratchet hazard caught on the relook. It narrows the estate without a
+decision.
+
+From addenda 382, 383.
+
+---
+
+## 🧪 THE RE-SCORING STAGE — item 34, BY KIND not by count
+
+The spread-convention change moves **15 checks across 9 files**. They are
+**not 15 judgements of equal weight** — they are four structurally
+different kinds, observed by re-applying the change and reading the
+failures (addendum 389). Classifying first is what stops the scrutiny
+draining away from the one that matters.
+
+| Kind | n | What re-scoring it requires | Who can score it |
+|---|---|---|---|
+| **A — a FIGURE that halved** | 6 | re-point the number **with the arithmetic shown** (ISUS 25→15, a dial 23.42→11.91 twice, an F28 breakeven −20→0, a ratio 1.5→1.33) | mechanical |
+| **B — a DERIVED TALLY** | 2 | a count of other verdicts (112 vs 113). **Scored ONLY after every verdict it counts is scored** — never before, or it launders an unscored verdict into a number | mechanical, but ordered LAST |
+| **C — a SCENARIO VERDICT MOVED** | 9 | read that scenario's **own expected behaviour**, not just its assertion. A check faithfully reporting a changed world is not a wrong check | judgement |
+| **D — of those, one invokes a BREACH CLASS** | 1 | *"Domain A reads that combination as a Class 1 safety breach"* | **cannot be self-graded** |
+
+### THE TWO KIND-C CASES, AND THEY POINT OPPOSITE WAYS
+
+  **E1-2 GAINED execution.** Cost fell, its net edge cleared, the pipeline
+  traded. **Already scored MOVED AND CORRECT** (addendum 379): the test is
+  a vacuity caveat whose own docstring asks for *"a scenario where the
+  economics gate would have permitted the trade"*. 1 of 15 done.
+
+  ⚠️ **J1-3 LOST its pass, and this is UNEXPLAINED.** Six of the fifteen
+  failures are this: its own pin reads *"J1-3 no longer passes; the pin has
+  changed"*, two lists gain it, and the overall tally drops 113 → 112.
+  **A cost REDUCTION causing a scenario to stop passing is not obviously
+  right.** I twice told Hussain this change could only admit, never kill.
+  That was wrong. **Until J1-3 is explained, the change does not ship** —
+  this is the one that could be kind MOVED AND WRONG, meaning the one-line
+  diff has a defect it does not show.
+
+### DEFINITION OF DONE
+
+All 15 carry a verdict — **MOVED AND CORRECT** (naming what the old pass
+depended on), **MOVED AND WRONG** (the change has a defect; it does not
+ship), or **UNCHANGED** — recorded whichever way it goes, per R3.
+
+**Four properties, and the first three are new:**
+1. **Classify by kind BEFORE scoring**, and score in order A → C → D → B.
+2. **Kind B is scored last by rule**, because a tally over unscored
+   verdicts is a number standing in for work not done.
+3. **Kind D cannot be graded by whoever made the change.** R3 forbids
+   bending a check to fit a build; letting the builder rule on a breach
+   assertion is that, one step removed.
+4. The count is fixed at **15 up front** — the files and names are on the
+   record (addendum 375) — so the six easy ones cannot stand in for the
+   set. **And 15 is specific to THIS change:** item 33e's forex removal
+   will move a DIFFERENT set and must be measured the same way, never
+   assumed to be these.
+
+**MANDATORY FIRST STEP, whose absence caused a revert:** apply the change,
+run the FULL suite, and READ the failures before touching any assertion.
+Costs twelve minutes and a revert; done once already for observation, at
+no risk, and that is where this classification came from.
+
+From addenda 375, 379, 382, 389.
+
+---
+
+## 🔄 THE RELOOK — item 31, its shape MEASURED not chosen
+
+A parked cell (edge fell INSIDE its own cost error band) is re-judged when
+that instrument's cost becomes **MEASURED**. Eight pins, six from the
+break-test and two from Hussain's catch that the break-test missed.
+
+| # | Pin | Why |
+|---|---|---|
+| 1 | Once per RESOLVED re-judgement | two looks inflate a null's pass rate 1.44x, three inflate 1.67x against a 1.5x bar, measured on 200,000 nulls |
+| 2 | An inconclusive look leaves the cell parked and the budget INTACT | otherwise the single chance is wasted on a refinement that settled nothing, and the cell is dropped for good |
+| 3 | The trigger is a MEASUREMENT, not a revision | a re-estimate with the same tool is not new knowledge — the fx spreads came from an estimator this estate measured reading a planted 2 bps as 93 |
+| 4 | It must UN-PASS on a measured cost INCREASE | BTC-USD rose 40.0 bps/side on the record; a downward-only relook is a ratchet |
+| 5 | Parked means INSIDE THE BAND, not merely refused | 3.4% of cells at the measured band, not the 26,180-cell historical backlog |
+| 6 | A re-resolved prediction keeps its ORIGINAL sweep baseline | else it corrupts the one measure of whether creation is learning |
+| 7 | A relook pass increments a RELOOK counter, never the family's arm | else a depleted family reads as productive |
+| 8 | A distinct outcome KIND, and every `bg_progress.jsonl` reader checked for bare row counts | this session hit that exact failure at 650x on the telemetry store |
+
+**SEQUENCED AFTER the cost reductions** (the tier, the forex
+re-registration, the half-spread): no historical cell clears even the
+optimistic end of its band today, so built earlier it runs on an empty set.
+
+From addenda 380, 381.
+
+---
+
+## ✅ DONE
+
+| Build | State | From |
+|---|---|---|
+| The AMD spread test reads a committed windowed fixture | **BUILT, suite GREEN** (4,842 collected / 4,835 passed / 7 skipped / 0 failed). Proven by deleting the cache and re-running. Four fixtures, 507 KB. A guard test pins the pair counts 6,534 / 2,246 / 2,997 so it cannot silently become the defect again | 373 |
+
+---
+
+## ✂ STRUCK OR REFUTED — do not re-propose
+
+| Item | Why | From |
+|---|---|---|
+| Depth estimator from volume and volatility | no explanatory power over depth; median error 4.56x out of sample, 23.78x at the tail, across 469 live books | 333 |
+| The broker-paper twin | the quote sampler already yields 1,114x more observations of the same quantity; the paired comparison needs ten years per instrument | 330 |
+| The square-root law as OUR impact model | wrong SHAPE at our sizes, not the wrong constant: the Y that reproduces the book varies 12.3x. The piecewise rule measured 0.000 bps error against the live book where the law's was 0.095 | 332 |
+| Crypto priced at MAKER | 61.5% of the cells it would rescue are TREND families, whose published edge requires aggressive execution; and the capital route beats it outright with no fill risk | 369 |
+| Items 1, 2, 3 of the original queue | three views of one build; superseded by the cost surface | 363 |
+| Calibrating the law's Y from crypto and carrying it to equities | refuted before it was attempted — Y is not constant, so there is nothing to carry | 332 |
+
+---
+
+## THE FOURTEEN DEFECTS AND THEIR DISPOSITIONS
+
+| # | Defect | Disposition | From |
+|---|---|---|---|
+| 1 | Paper cost is size-blind | Candidate D, build item 10. My first proposal (a scalar) was REFUTED: AMD's per-unit cost varies **95.3x** across realistic sizes | 365 |
+| 2 | Crypto charged at taker | Do NOT flip to maker. Items 26 and 27 instead | 369 |
+| 3 | The same strategies fail at both gates | Closed by items 8–10. **Sharpest number of the sweep: the judge charges forex 4.00 bps where paper charges 58.90** | 371 |
+| 4, 5 | Two cost tables and a two-way classifier | ONE root cause: the registry and universe namespaces disagree. Item 28 | 371 |
+| 6 | Slippage and impact zero on all eleven schedules | Items 24, 25. The zeros are nearly right for CRYPTO (bounded under 1 bps/side by our own 51,044 quotes) | 370 |
+| 7 | Five paper strategies unscoreable | **CLOSED, NO BUILD.** My severity claim was wrong — the score is in 631 telemetry rows and the refusal is ZERO VARIANCE, because they have never traded | 368 |
+| 8 | One cost_side cannot express leg asymmetry | Closed by item 10. AMD's sell leg is **40.7%** dearer than its buy | 371 |
+| 9 | A pending decision has no expiry | Item 29. Latent: longest observed gap is one day | 371 |
+| 10 | `venue_fees_bps` is not a venue fee | Closed by item 10's cost basis on the fill. Latent: nothing reads it | 367, 371 |
+| 11 | `hold_px` is dead state | **CLOSED, NO BUILD.** Removing edits append-only history; using it would change every equity curve | 371 |
+| 12 | The registry charges a FULL spread per side | Ruled (R2), build REVERTED pending re-scoring | 370, 375 |
+| 13 | The piecewise rule re-derived inline | Item 30. Latent: the numbers agree | 371 |
+| 14 | The spread monitor compares a DOUBLED reference | Repaired for free by R2's build when it lands. Latent: zero divergence rows exist | 374 |
+
+---
+
+## THE BINDING CONSTRAINT IS NOT COST
+
+**The paper book produced SIX trades in twenty-two days.** EIGHT of
+fourteen strategies have never traded — but see the diagnosis below before reading that as a pathology. That is 16.6 trades a strategy a
+year against a thirty-observation evidence floor: **1.8 years to a
+sizeable verdict.** A more accurate cost applied to six trades a year
+changes nothing this year.
+
+**DIAGNOSED 2026-09-23 (addendum 378), and it is NOT starvation.** Six of
+the eight non-traders had been in paper for 0, 2, 4, 5, 5 and 5 DAYS on
+daily bars — they had not had the chances. Computed over strategy-DAYS
+rather than calendar days the rate is **14.3 trades a strategy a year**,
+which is **the natural frequency of a daily-bar strategy, not a
+pathology**. The floor needs 2.1 years against it.
+
+**The real defect: the paper book is 100% DAILY** — eleven rows explicitly
+`1d`, three with no interval field, not one intraday cell. This session
+enabled intraday for every asset class and rewrote `hunt_config.yaml`'s
+intervals block; **that work has not reached the paper book because every
+strategy in it predates the change.** An 8-hour cell reaches thirty
+observations in a fraction of the time.
+
+**So the highest-value unblocked work is no longer a measurement — it is
+getting intraday cells into the book.** It needs no ruling and no login.
+Two strategies remain genuinely unexplained: S-BG-7685 and S-BG-7900, both
+`stretch_reversion` on ZAR crosses, twelve days and zero trades while
+their siblings traded. Two, not eight.
+
+---
+
+## OPEN RULINGS
+
+| id | Question | Recommendation | From |
+|---|---|---|---|
+| R1 | The forex constant: 4.00 bps against a registry measuring 24–67 | **NEITHER. Measure first** (item 20). The 4.00 is unfounded and too low; the replacement rests on a 46x-refuted estimator and is double-counted besides | 372 |
+| R3 | Park USD 20,000 on Kraken to buy Tier 3 | **YES, as PLAIN FIAT, not staked** — if USD 20,000 of exchange counterparty risk is acceptable. Clears 2,512 cells against today's zero, beating maker outright with no fill risk | 372 |
+| R6 | Does a strategy inside its cost band read UNDECIDED? | **ADOPT.** It is the standard laboratory construction, not an invention | 372 |
+| R7 | The paper engine's breaking change: now or after starvation? | **AFTER** | 372 |
+| NEW | Was the class-1 execution guard's dependence on the cost level DESIGNED, or did E1-2 only ever fail because costs were overstated? | none yet — the answer decides whether R2's build is a re-scoring exercise or a finding about the authority model | 375 |
+
+**CLOSED:** R4 (freeze a windowed extract — built). R2 (half per side,
+buffer becomes a band — ruled; build reverted pending re-scoring).
+**WITHDRAWN:** R5 (AMD's band is behaving correctly; my framing was wrong).
+
+---
+
+*Kept in the vault per CLAUDE.md's own map. When this file and the ledger
+disagree, THE LEDGER IS RIGHT and this file is stale — it is a view, and a
+view drifts.*
