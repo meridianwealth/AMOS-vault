@@ -126,6 +126,23 @@ challenged, and 11 was not in this file at all.
 
 ---
 
+## ▣ REGISTER — new schema (started 2026-09-24)
+
+**Rows below this heading use item 37c's eleven fields, one line each.** The
+narrative lives in the addendum named in `Source` and is NOT copied here —
+that copying is what took the legacy rows to a median 8,391 characters and is
+why this file's own header drifted to half its true count.
+
+**The 58 legacy rows are UNTOUCHED below.** They need a governance-owned
+audit, not a tidy-up: compressing an 8KB governance row is re-adjudicating it,
+and several are explicitly *"not the developer's to resolve"*.
+
+| id | Item | Owner | Status | Blocked on | Readiness | Workstream | Milestone | Pinned by | Verified by | Source |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 38 | Environment authority ceiling is a mapping with no enforcement: `authority.py` treats environment as membership, so Stage 1 in LOCAL grants A2 where the oracle caps A1 | Architecture — Hussain | BLOCKED | ruling: adopt the suite's nine-environment ENV_MAX table (build route) or rule FIX3 correct and amend the suite (§51 route) | BLOCKED | m14-stage-1 | M14 / Stage-1 exit (§41) | Stage-1-in-LOCAL resolves A1 not A2; RECOVERY's override still wins; Stage-0/LOCAL still A1 so F1-3's pass does not move | — | 392, 397 |
+
+---
+
 ## Item 1 is the one to start today
 
 It has the longest lead time in the programme and it cannot be worked around:

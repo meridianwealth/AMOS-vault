@@ -2,7 +2,19 @@
 tags: [build, m14, stage-1]
 ---
 
-# M14 / Stage-1 items
+# ~~M14 / Stage-1 items~~ — SUPERSEDED
+
+> **⚠ SUPERSEDED ON THE DAY IT WAS CREATED, 2026-09-24.**
+> This file should not exist. Two turns before creating it I had concluded —
+> and Hussain had chosen — that there is **ONE register with a WORKSTREAM
+> column** (item 37's reversal), and that the register is `open-items.md`.
+> **Creating a fourth file to fix a misfiling was the very error the reversal
+> named**, committed within minutes of writing it down.
+>
+> **Item 38 now lives as a row in `open-items.md`'s new-schema register**,
+> carrying `Workstream = m14-stage-1`. That column is what makes this file
+> unnecessary. Kept on disk, struck, because the mistake is the evidence.
+
 
 **Opened 2026-09-24.** Items that gate **Stage-1 exit** (§41) and the M14 gate
 run — *"Full Stage-1 gate run and ground-truth pack"* per
