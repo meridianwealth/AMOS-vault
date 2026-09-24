@@ -143,6 +143,57 @@ and several are explicitly *"not the developer's to resolve"*.
 
 ---
 
+### SESSION 2026-09-24 — every item raised, nothing dropped
+
+**Ids are NAMESPACED** because item numbers collide across three build orders
+(the ledger's "item 11" is evidence sizing, already built; the cost order has
+no item 11 — addendum 392). `CP-` cost-and-paper, `HC-` health checker,
+`GOV-` governance, `M14-` milestone/Stage-1, `REG-` the register itself.
+
+| id | Item | Owner | Status | Blocked on | Tier | Workstream | Milestone | Pinned by | Verified by | Source |
+|---|---|---|---|---|---|---|---|---|---|---|
+| REG-35a | The routing: what to read before claiming anything is broken (7 steps; 5 of 6 false alarms caught) | engineering | OPEN | CLAUDE.md append is a governance act | 1 | multiplier | all | a defect claim names the owner and quotes it | — | 390 |
+| REG-35b | Three false-negative clauses: a declared gap bounds no value; two owners contradicting IS the finding; silence is not an explanation | engineering | OPEN | as 35a | 1 | multiplier | all | the fx 5x case would not pass as "interim" | — | 390 |
+| REG-35c | Provenance does not back-propagate: 3 of 7 registered figures came from a since-refuted estimator | engineering | OPEN | none | 1 | multiplier | all | a figure citing a refuted estimator goes RED | — | 390 |
+| REG-35d | A defect claim is MALFORMED without its file and quote (R1 extended from figures to defect claims) | Hussain | OPEN | governance: Standing rules append | 1 | multiplier | all | static test over addenda; zero citations is a fail | — | 391 |
+| REG-35e | Four guardrails that fire with Hussain absent: suite, pre-commit hook, nightly backstop, entry gate | engineering | OPEN | none | 1 | multiplier | all | QUOTE-verified citations, never keyword detection (0 of 6) | — | 391 |
+| REG-36a | The DONE list is GENERATED from git; a BUILT claim with no matching commit reads CLAIMED-NOT-VERIFIED | engineering | OPEN | none | 1 | multiplier | all | a planted claim with no commit fails; 32a verifies against 9b0f0a2 | — | 392 |
+| REG-36b | Only 25% of addenda carry RULINGS and 17% carry FILES, so 36a works forward not backward | engineering | OPEN | none | 1 | multiplier | all | RULINGS and FILES mandatory on every new addendum | — | 392 |
+| REG-37 | ONE register with owner/tier/workstream as COLUMNS — today three views and zero registers | Hussain | OPEN | governance: do the three files become renders or stop existing | 1 | multiplier | all | one pointer per question; the :33/:606 collision cannot recur | — | 392 |
+| REG-37c | The eleven-field schema; legacy rows are median 8,391 chars, which is why the header drifted to half its count | engineering | OPEN | none | 1 | multiplier | all | every new row is one line and names its Source | — | 392 |
+| REG-40 | Item ids collide across three build orders — namespacing required or "item 11" stays ambiguous | engineering | OPEN | none | 1 | multiplier | all | no two registers may issue the same id | — | 392 |
+| HC-39a | The finding id carries the RUN DATE, so nothing persists, nothing ages, and 1 of 635 has ever CLOSED | engineering | OPEN | none | 1 | multiplier | all | the same defect on two run days is ONE id, persistence 2 | — | 392 |
+| HC-39b | Escalation reads the persistence count that already exists but is discarded after filing; severity static at 2.0 for 672 of 683 | engineering | OPEN | HC-39a | 1 | multiplier | all | rungs are VISIBILITY only; checker stays orchestrate-only (H38a/H38b) | — | 392 |
+| HC-39c | A deferral is a dated row carrying Hussain's words VERBATIM; silence must escalate | engineering | OPEN | HC-39a | 1 | multiplier | all | a deferral without verbatim text is REFUSED | — | 392 |
+| HC-39d | Findings append into THIS register, owner derived from fix class, never a parallel store | engineering | OPEN | HC-39a, REG-37c | 1 | multiplier | all | one row per finding, owner never hand-set | — | 392 |
+| HC-39e | RULED: a finding on the current milestone's path boils on the NEXT check; relevance DERIVED from the store it touches | engineering | OPEN | HC-39a | 1 | multiplier | all | no code path lets a caller set milestone-relevance | — | 392 |
+| HC-39f | The struck list is a TWO-WAY ratchet: findings file annotated, recurrence attacks the REFUTATION, re-measurement is the third bearing | engineering | OPEN | HC-39a | 1 | multiplier | all | reasoned-only entries reopen on lighter recurrence than measured; nothing silently withheld | — | 392 |
+| HC-41 | Nothing in the health code reads the struck list, and no machine-readable struck list exists | engineering | OPEN | HC-39f | 1 | multiplier | all | the do-not-re-propose table becomes machine-readable | — | 392 |
+| M14-22opp | 22 ruled opportunities lost at DETECTION (absent from the targeting table), open 15 nights — candidate generation IS M14's bottleneck | engineering | OPEN | none | 2 | m14-stage-1 | M14 | the 22 are targeted or ruled out BY NAME | — | 392 |
+| M14-32b | READ the 18,047 intraday refusals by HTTP status — THE GATE on the probe; 404 permanent vs 429 transient | engineering | OPEN | none | 2 | cost-and-paper | M14 | a transient status never yields a permanent verdict | — | 383 |
+| M14-32c | Carry the bar count and date range through the synced universe file | engineering | OPEN | none | 2 | cost-and-paper | M14 | a synced row without a data profile is REFUSED, not defaulted | — | 383 |
+| M14-38 | Environment authority ceiling is a mapping with no enforcement: Stage 1 in LOCAL grants A2 where the oracle caps A1 | Hussain | BLOCKED | ruling: adopt the ENV_MAX table (build) or amend the suite (S51) | 2 | m14-stage-1 | Stage-1 exit | Stage-1-in-LOCAL resolves A1; RECOVERY still overrides; Stage-0 unchanged | — | 392, 397 |
+| M14-EVID | Evidence sizing is BUILT and reports 5 NO_EVIDENCE, 5 UNSIZED_BELOW_FLOOR — not one strategy has the observations to be sized | engineering | OPEN | observations, not code | 2 | m14-stage-1 | M14 | a sized row appears once the floor is met | built, 13 importers | 322 |
+| CP-G1 | CLOSED: cost feasibility is evaluated ACROSS the fabric's viable size BAND — never a global placeholder, never a single point | Hussain | CLOSED | — | 2 | cost-and-paper | M14 | the 1000.0 placeholder is wrong by its own comment's stated test | — | 393, 394 |
+| CP-G2 | CLOSED: Kraken Tier 3 is a DATED VERSION of the existing schedule, not a second account_class | Hussain | CLOSED | — | 2 | cost-and-paper | M14 | resolution stays date-carrying; the M4 default survives | — | 394 |
+| CP-Q3 | CLOSED with conditions: a DERIVED estimate is allowed if MEASURED with a validated estimator; ISUS's spread and ETH are NOT covered | Hussain | CLOSED | — | 2 | cost-and-paper | M14 | 7 of 9 instruments measured; the other two stay blocked | — | 395 |
+| CP-Q4 | CLOSED: IBKR config recorded ahead of the purchase; the "no config exists" row was STALE since 2026-09-17 | Hussain | CLOSED | — | 2 | cost-and-paper | M14 | the gateway INSTALL PATH is still recorded nowhere — one line | — | 396 |
+| CP-LOGIN | The broker gateway login, filed as a fix-class-I work order so it renders in the task list every emit until closed | Hussain | OPEN | Hussain's login plus the market-data subscription | 2 | cost-and-paper | M14 | class I is 1 of 567 closure rows, so it cannot drown | — | 395 |
+| CP-J13 | J1-3 LOST its pass under a cost REDUCTION and is unexplained — the half-spread build does not ship until it is | engineering | BLOCKED | the explanation | 2 | cost-and-paper | M14 | J1-3's pin explains why a cost cut removed a pass | — | 389 |
+| GOV-37b | Is cost-and-paper part of M14's DoD or a PREDECESSOR milestone? "Parallel track" is eliminated — it feeds M14's bottleneck | Hussain | OPEN | governance ruling | 2 | governance | M14 | — | — | 397 |
+| GOV-Q1 | Is the effective-N floor reachable at all? Four rows say no — it swings 3.3x at constant coverage, in the wrong direction | Hussain | OPEN | architecture ruling (S51 route) | 3 | m14-stage-1 | M14 | — | — | legacy 28, 50, 55, 58 |
+| GOV-Q2 | Four scenarios cannot score because Apex places no orders; one needs a real fill | Hussain | OPEN | architecture ruling plus the login | 3 | m14-stage-1 | M14 | — | — | legacy 54, 56, 57 |
+| GOV-Q5 | Which authority model governs, and which architecture rows get ratified | Hussain | OPEN | architecture ruling | 3 | governance | — | — | — | legacy 11, 15, 16, 35, 42 |
+| GOV-Q6 | ETH screening — the owner is the Sharia authority, neither Hussain's nor engineering's to decide | External | OPEN | Hussain to commission | 3 | governance | — | — | — | legacy 21 |
+| GOV-Q7 | Four singletons: scenario code collision; 80bps is a measured FLOOR; kill-switch built but unwired; coverage 7 of 136; 3 of 5 signatures | Hussain | OPEN | per row | 3 | governance | — | — | — | legacy 6, 7, 13, 19, 24 |
+| GOV-G3 | A4 conferred by G6 alone with no earlier gate — implemented, unratified | Hussain | OPEN | ratification | 3 | governance | — | — | — | governance table |
+| GOV-G4 | RECOVERY modelled as an environment triggering an A0/Observe override — unratified | Hussain | OPEN | ratification | 3 | governance | — | — | — | governance table |
+| GOV-G5 | Which universe scenarios are not-applicable at single-instrument scope — unratified | Hussain | OPEN | ratification | 3 | governance | — | — | — | governance table |
+| GOV-AUDIT | The 58 legacy rows need a governance-owned audit; about 19 need Hussain, and compressing an 8KB governance row is re-adjudicating it | Hussain | OPEN | Hussain's audit | 3 | governance | — | — | — | 392 |
+| REG-42 | FIXED this session: the build order was UNTRACKED with no history and open-items uncommitted since 2026-09-01; both now tracked | engineering | CLOSED | — | 1 | multiplier | all | both tracked in the vault repo | 16bb5d6, bdebaef | 392 |
+
+---
+
 ## Item 1 is the one to start today
 
 It has the longest lead time in the programme and it cannot be worked around:
