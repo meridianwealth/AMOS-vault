@@ -1016,6 +1016,87 @@ depends on, so it is stated as a declaration rather than inferred.
 
 ---
 
+### 39f. THE STRUCK LIST IS A TWO-WAY RATCHET WITH A TIEBREAKER — Hussain, 2026-09-24
+
+*Asked:* **"does the health order check it before it would add things to the
+open items"** -> **no, and it cannot**: nothing in `adaptive_apex/health/`
+reads the struck list, and there is no machine-readable struck list to read —
+the *"do not re-propose"* table is vault prose. **So today the checker would
+re-file a finding for something deliberately killed, and under 39e escalate it
+to boiling.**
+
+*Then:* **"whats the better way because it could be so we were wrongy refuting
+as well."** -> **correct, and it kills the obvious design.** A struck list used
+as a suppression FILTER is a one-way ratchet: a wrong refutation becomes
+permanent AND invisible. *(The same hazard already caught twice: the relook's
+one-way look, addendum 380 arm 2; and the intraday probe's permanent verdict,
+addendum 383.)*
+
+*Then:* **"it becomes a two way ratchet and we triangulate, yes?"** -> **yes,
+and triangulation needs a THIRD bearing or it is two claims arguing.**
+
+### THE DESIGN
+
+  **1. NOTHING IS SUPPRESSED.** A finding matching a struck entry still FILES,
+  annotated with the entry that struck it and the addendum. **Silence is what
+  made the one-way ratchet dangerous; annotation costs nothing and hides
+  nothing.**
+
+  **2. IT DOES NOT ESCALATE AS A FINDING.** We do not re-litigate a killed
+  item at boiling point. Its rung is held.
+
+  **3. ITS RECURRENCES ACCRUE AGAINST THE REFUTATION.** Past a threshold the
+  **REFUTATION** escalates for re-examination, not the finding. **This is the
+  reverse direction of the ratchet, and it is what makes a wrong refutation
+  self-correcting — caught by the very thing it was suppressing.**
+
+  **4. THE THIRD BEARING BREAKS THE TIE: RE-RUN THE REFUTATION'S OWN TEST ON
+  TODAY'S DATA.** Recurrence versus refutation is a standoff; a
+  re-measurement is a verdict.
+
+      refutation's ORIGINAL measurement   bearing 1
+      the finding's RECURRENCE            bearing 2
+      a RE-MEASUREMENT now                bearing 3  <- the tiebreaker
+
+  **Why bearing 3 is not optional: A REFUTATION CAN EXPIRE WITHOUT EVER
+  HAVING BEEN WRONG.** Demonstrated the same day —
+  `config/system.yaml`'s `placeholder_notional_usd` was correct when written
+  and its own comment named the condition under which it would stop being
+  (*"the moment a schedule with a flat fee or an impact term is
+  registered"*), which then happened (addendum 393). **Without bearing 3 an
+  expired refutation is indistinguishable from a wrong one, and they need
+  opposite responses.**
+
+  **5. THE BAR SCALES WITH HOW THE ENTRY WAS STRUCK**, because the six
+  existing entries are not equally strong:
+
+      MEASURED    depth estimator     median error 4.56x, 23.78x at the
+                                      tail, across 469 live books
+      MEASURED    broker-paper twin   1,114x fewer observations; ten years
+                                      per instrument
+      MEASURED    square-root law     wrong SHAPE — Y varies 12.3x; the
+                                      piecewise rule measured 0.000 bps
+      MEASURED    crypto at MAKER     61.5% of rescued cells are TREND
+      SUPERSEDED  items 1, 2, 3       "three views of one build"
+      REASONED    Y from crypto       **"refuted before it was attempted"**
+
+  **A REASONED-ONLY refutation reopens on light recurrence** — the Y entry
+  says in its own text it was never attempted, which is precisely the class
+  Hussain's objection targets. **A MEASURED one needs recurrence that
+  contradicts its own measurement**, tested by bearing 3.
+
+  **And SUPERSEDED is not refutation at all.** If findings keep hitting items
+  1–3, the cost surface did not cover the case they were about — **a
+  different and more useful finding than either "re-propose" or "suppress".**
+
+  **PINNED BY:** a struck-matching finding is filed and annotated, never
+  withheld; its recurrence raises the REFUTATION's rung and not its own; a
+  reasoned-only entry reopens at a lower count than a measured one; and a
+  re-measurement that still refutes HARDENS the entry rather than leaving it
+  neutral.
+
+---
+
 ### WHAT THIS DOES NOT DO, STATED
 
 **It does not let the checker fix anything.** v8's H38a/H38b are
