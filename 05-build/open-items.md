@@ -4,11 +4,47 @@ tags: [build, blockers]
 
 # Open items — what gates work
 
-Twenty-nine items — but **one, #15, is provisionally numbered pending
+> **⚠ DATED STALENESS NOTICE, 2026-09-24 — MEASURED, NOT ESTIMATED.**
+> Hussain asked whether this file is stale, the same day the cost build order
+> was found stale on four rulings at once. **It is, and it is stale against
+> its OWN CONTENTS**, which needs no cross-reference to establish:
+>
+> | Claim in this file | Measured 2026-09-24 |
+> |---|---|
+> | header: *"Twenty-nine items"* | **58 item rows** in the body |
+> | header: *"One (#17) is now CLOSED and marked so"* | **16 rows** marked CLOSED or RESOLVED — items 1, 2, 5, 10, 17, 18, 37, 39, 45, 46, 47, 48, 49, 51, 52, 53 |
+> | highest item number implied by the header | **53** appears in the body |
+> | #20: *"the registry holds exactly one schedule"* | **11 schedules across 9 instruments** — AIQUY.US, AMD.US, ATEYY.US, BTC-USD, CHFSGD.FOREX, CHFZAR.FOREX, CHRW.US, ISUS, MXNZAR.FOREX |
+> | #22: *"`data/` contains BTC series only"* | **6,160 non-BTC series** in the cache; **16 ETH files** exist |
+>
+> **#20's CONCLUSION STILL STANDS even though its evidence is stale** —
+> `ETH-USD` still raises `CostScheduleAbsent`, verified by call, so ETH
+> genuinely cannot produce a net-of-cost number. **Stale evidence does not
+> make a conclusion wrong, and treating it as though it did would be the same
+> over-generalisation this estate keeps paying for.** Each row needs its own
+> check.
+>
+> **Last internal date: 2026-09-10. Uncommitted since 2026-09-01.** In that
+> window the ledger ran to addendum 392 — roughly 148 addenda unreflected
+> here.
+>
+> **SCOPE OF THIS NOTICE, STATED HONESTLY: I checked the header's arithmetic
+> and the mechanically testable claims only.** The remaining rows are not
+> adjudicated, and several are explicitly **not the developer's to resolve** —
+> re-adjudicating those in code would be the governance breach this file's own
+> header warns about. **A proper pass is a governance-owned audit, not a
+> tidy-up.**
+>
+> **Per this estate's rule, nothing below is rewritten** — the wrong text
+> stays so it can be compared against. See `MILESTONE_LEDGER.md` addendum 392
+> and its dated notes.
+
+
+~~Twenty-nine items~~ **(STRUCK 2026-09-24: 58 item rows, see the notice above)** — but **one, #15, is provisionally numbered pending
 architecture ratification and is not yet an established tracked item; see its
 row.** The count is qualified here deliberately: "twenty-nine items" full stop
 would assert that all twenty-nine are equally tracked, which is the question
-#15 exists to leave open. One (#17) is now CLOSED and marked so.
+#15 exists to leave open. ~~One (#17) is now CLOSED and marked so.~~ **(STRUCK 2026-09-24: 16 rows are marked CLOSED or RESOLVED, not one.)**
 
 The first six are from the programme's own register; 7 and 8
 were surfaced by M4 and logged here rather than left implicit in its ledger
@@ -149,3 +185,18 @@ refused by the toll arithmetic; revisit trigger recorded), 162
 (timeframe-agnostic hunt + toll gate). Sharia sign-off now covers
 spot_equity, spot_crypto, physical_metal; currency-pair forex has NO
 dossier (gap recorded in authority_signoff.json).
+
+---
+
+*Dated sync note, 2026-09-10 (repo ledger addenda 163-244 have landed
+since this file's last sync at 162):* the health checker is at v9
+(addendum 237: rulings H35a + H46-H65, build steps 23-30, all built);
+the LAYER MAP is ratified (239); Level-1 autonomy ratified CONFIRM
+(240); the claimed "Master" governing standards were found NOT HELD
+anywhere and the v9 rulings re-grounded on their ledger ratifications
+(241, 243, 244); the July architecture packages in Downloads were
+formally retired (244); a PROVISIONAL governance register now maps
+packages to ARCH-06 sections (repo config/governance_register.yaml);
+two DRAFT §51 amendments await ruling (derived-computation layer;
+R-TB fold-back). The ledger remains the record; read it bottom-up from
+addendum 237 for the current open asks.
