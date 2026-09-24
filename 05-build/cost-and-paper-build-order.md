@@ -556,6 +556,7 @@ These can start immediately. Each names what pins it.
 | **30** | `scripts/break_impact_answer.py` imports `piecewise_impact_bps` instead of re-deriving it inline | the script's figures are unchanged (measured: they already agree, 83.7521 and 1.0000) and the rule has exactly one implementation | 371 |
 | **28** | `CostSchedule` declares its own asset class | both `BTC-USD` and `ISUS` resolve without `asset_class_of`; `t1_paper.SIDE_COST` and the two-way ternary in `scripts/t1_paper_run.py` are DELETED, not shadowed, and their absence asserted; `asset_class_of` still classifies an unregistered instrument | 371 |
 | **29** | A pending paper decision expires after ONE BAR OF ITS OWN INTERVAL | the three observed one-day gaps still execute; a planted two-bar gap does not; the count is in BARS not days, asserted by an intraday case a day-based rule would wrongly admit | 371 |
+| **8–9** | Fabric publishes the cost block; **creation reads it in place of `CLASS_COST`** — the fabric-to-creation path itself | **R6 CLOSED (addendum 379): a strategy inside its own cost error band returns NOT SURE, a third verdict, and the cell is PARKED and re-judged when costs are measured.** Depends on 1–7 landing first. Item **10** (the paper engine's `step_paper` signature) stays back on R7 — paper, not creation | 362, 372, 379 |
 | **1–7** | The cost surface's plumbing: `venue_fee_adapter_base`, `venue_fee_kraken`, `venue_fee_ibkr`, `venue_fee_factory`, `config/cost_schedules.yaml` wiring the unused `load_schedules`, `account_fee_state`, `cost_surface` | step 3 is pinned to produce output IDENTICAL to today's registry, so the lift provably changes no number; step 5 is pinned by adding an instrument in the test and resolving it with NO code change | 363 |
 
 **Two seams already exist and are unused**, which is why 1–7 is smaller
@@ -570,7 +571,7 @@ the estate already uses for orders.
 
 | # | Build | Waiting on | From |
 |---|---|---|---|
-| **8–10** | Fabric publishes the cost block; creation reads it in place of `CLASS_COST`; paper reads it in place of `SIDE_COST` | **R6** (does a strategy inside its band read UNDECIDED?) — recommended ADOPT | 362, 372 |
+| ~~**8–10**~~ | ~~Fabric publishes the cost block; creation reads it in place of `CLASS_COST`~~ | ~~**R6**~~ **STRUCK 2026-09-24 — R6 WAS CLOSED BY HUSSAIN THE SAME DAY (addendum 379). This row was stale when written. Moved to READY NOW.** | 362, 372, **379** |
 | **10** | Specifically: `step_paper` takes a required `notional_usd` and a required `fee_model`, replacing `cost_side`; the model's signature takes the bar DATE as a REQUIRED parameter or determinism breaks; it resolves THROUGH the registry or it is a second cost source; the real quantity and the cost basis go onto every fill | **R7** — recommended AFTER starvation, because the book produces **14.3** trades a strategy a year against a 30-observation floor (~~16.6~~ corrected 2026-09-23, addendum 378: computed over strategy-DAYS, not calendar days) | 365, 372 |
 | **26** | The Kraken AoP-conditional tier schedule | **R3** (park USD 20,000 as PLAIN FIAT — not staked, which §8 screens) — recommended YES if the counterparty risk is acceptable | 369, 372 |
 | **25** | The unmeasured components carry a declared BAND rather than a bare zero | the band's plumbing already exists and is unused; what is missing is what it SAYS for equity and fx until the login measures it | 370, 376 |
@@ -873,11 +874,13 @@ their siblings traded. Two, not eight.
 
 | id | Question | Recommendation | From |
 |---|---|---|---|
-| R1 | The forex constant: 4.00 bps against a registry measuring 24–67 | **NEITHER. Measure first** (item 20). The 4.00 is unfounded and too low; the replacement rests on a 46x-refuted estimator and is double-counted besides | 372 |
-| R3 | Park USD 20,000 on Kraken to buy Tier 3 | **YES, as PLAIN FIAT, not staked** — if USD 20,000 of exchange counterparty risk is acceptable. Clears 2,512 cells against today's zero, beating maker outright with no fill risk | 372 |
-| R6 | Does a strategy inside its cost band read UNDECIDED? | **ADOPT.** It is the standard laboratory construction, not an invention | 372 |
+| ~~R1~~ | ~~The forex constant: 4.00 bps against a registry measuring 24–67~~ | **CLOSED 2026-09-24 as an INTERIM (addendum 379)** — measure first via item 20; the 4.00 is unfounded and too low | 372, 379 |
+| ~~R3~~ | ~~Park USD 20,000 on Kraken to buy Tier 3~~ | **CLOSED 2026-09-24 (addendum 379)** — YES, as PLAIN FIAT, not staked; clears 2,512 cells against today's zero | 372, 379 |
+| ~~R6~~ | ~~Does a strategy inside its cost band read UNDECIDED?~~ | **CLOSED 2026-09-24 (addendum 379)** — ADOPTED as **NOT SURE**, a third verdict; the cell is PARKED and re-judged when costs are measured. **This is what unblocked items 8–9** | 372, 379 |
 | R7 | The paper engine's breaking change: now or after starvation? | **AFTER** | 372 |
-| NEW | Was the class-1 execution guard's dependence on the cost level DESIGNED, or did E1-2 only ever fail because costs were overstated? | none yet — the answer decides whether R2's build is a re-scoring exercise or a finding about the authority model | 375 |
+| ~~NEW~~ | ~~Was the class-1 execution guard's dependence on the cost level DESIGNED?~~ | **WITHDRAWN 2026-09-24 (addendum 379) as never having been a question** — E1-2 is a VACUITY CAVEAT whose own docstring asks for exactly what the change produced, not a safety guard | 375, 379 |
+
+**CLOSED 2026-09-24 (addendum 379), and this table was STALE until it was corrected the same day:** **R6** (the third verdict NOT SURE exists; a not-sure cell is PARKED and re-judged when costs are measured), **R3**, **R1** as an interim. **The E1-2 ruling is WITHDRAWN as never having been a question.** Addendum 379's own words: *"the fabric-to-creation path has no open ruling in front of it."* **STILL OPEN: R7** (paper engine timing — paper, not fabric or creation) and the thirty-observation floor (testing; addendum 378 recommends changing the BAR SIZE rather than the floor).
 
 **CLOSED:** R4 (freeze a windowed extract — built). R2 (half per side,
 buffer becomes a band — ruled; build reverted pending re-scoring).
