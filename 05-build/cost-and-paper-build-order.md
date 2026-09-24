@@ -72,7 +72,7 @@ ledger is right and this file is stale.
 ---
 
 
-## 🥇 FIRST — item 35 goes above everything, and here is the argument
+## 🥇 FIRST — items 35 AND 36 go above everything, and here is the argument
 
 *Moved to the head of the order 2026-09-24 on Hussain's instruction:*
 **"can we do it so the session routing goes to the top of the list so the
@@ -88,6 +88,15 @@ at 35's entry gate rather than after the work. **Items 1-34 worked without
 35 is the same failure available 34 more times.** That is the whole case for
 sequencing it first, and it is an argument about WASTED WORK, not about
 correctness.
+
+**ITEM 36 IS THE OTHER HALF, AND FOR A BATCHED WORKFLOW IT FIRES EARLIER.**
+*Added 2026-09-24 on Hussain's question — "should that be on top of the list
+as well".* **35 stops a false alarm becoming work; 36 stops finished work
+being done twice.** In a fresh session the DONE list is read BEFORE any
+claim is made, so 36 is upstream in time. **And it had already failed:** 32a
+was built 2026-09-24 and marked only inside the intraday section, while the
+`✅ DONE` list carried one row. **Corrected by hand the same day and the row
+now names its commit** — but by hand is exactly what 36a removes.
 
 **WHAT CAN START NOW, WITH NO RULING:**
 
@@ -792,6 +801,7 @@ From addenda 380, 381.
 
 | Build | State | From |
 |---|---|---|
+| **32a** — `loop_background.py`'s generic handler records the exception MESSAGE, not just the class name | **BUILT-AND-VERIFIED** against commit `9b0f0a2`; the code is present. 18,047 refusals previously read `no data: HTTPError` and carried no diagnosable reason. **This row was MISSING until 2026-09-24 though the build landed the same day** — the defect item 36 exists to stop | 383 |
 | The AMD spread test reads a committed windowed fixture | **BUILT, suite GREEN** (4,842 collected / 4,835 passed / 7 skipped / 0 failed). Proven by deleting the cache and re-running. Four fixtures, 507 KB. A guard test pins the pair counts 6,534 / 2,246 / 2,997 so it cannot silently become the defect again | 373 |
 
 ---
