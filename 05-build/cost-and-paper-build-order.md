@@ -453,6 +453,90 @@ judgement in it:
 ---
 
 
+## 🏁 DONE-STATE — item 36, because the section titled DONE is not the list of what is done
+
+Hussain, 2026-09-24: *"do we have proper mechanisms in place to make sure
+when a task is done its cleanly stated so we dont repeat the same job again
+in a fresh session?"* **Partly. Code is well covered; done-state is not.
+Measured below.**
+
+### WHAT ALREADY WORKS — do not rebuild these
+
+  **`tools/capability_inventory.py` is GENERATED and honest by design.** Asked
+  for something absent it answers *"That is NOT proof it does not exist — try
+  a synonym, and read `adaptive_apex/` before concluding."* CLAUDE.md states
+  the reason it is generated: *"unlike a written list it cannot go stale and
+  tell you the opposite."* Plus the suite, and git. **For CODE, the question
+  "does this exist?" is answered.**
+
+### THE GAP, WITH TODAY'S OWN EVIDENCE
+
+  **1. DONE-STATE IS SCATTERED, SO THE "DONE" LIST IS NOT AUTHORITATIVE.**
+  Measured 2026-09-24: item 32a was built today (commit `9b0f0a2`, the code is
+  present), and it is marked **`✅ BUILT 2026-09-24` at line 609 inside the
+  INTRADAY section** — **not** in this file's `## ✅ DONE` section, which
+  carries one row. **A fresh session reading the section titled DONE would
+  conclude 32a is unbuilt and rebuild it.** That is the 2026-08-25 failure
+  shape — four things rebuilt because nobody knew they were there — with the
+  marking present but in the wrong place.
+
+  **2. A HAND-MAINTAINED DONE LIST IS THE THING THAT DRIFTS**, which is
+  exactly why the inventory is generated. This file's DONE section is
+  hand-maintained. It drifted within one day of the build it omits.
+
+  **3. NON-CODE WORK IS INVISIBLE TO EVERY MECHANISM WE HAVE.** Today produced
+  six defect dispositions, a research verdict and item 35 — **none of it is
+  code, so `capability_inventory.py` cannot see any of it.** R2 is the rule
+  that covers this (*"Check the record for an existing disposition before
+  raising a ruling; if one exists, do not re-ask"*) **and it FAILED today**:
+  E1-2's disposition sat 30 lines above the assertion I read. **The rule
+  exists; the index behind it does not.**
+
+### 36a. A GENERATED DONE INDEX, AND IT MUST VERIFY THE CLAIM
+
+**Same principle as item 35, pointed at done-claims instead of defect
+claims:** 35 verifies a defect claim against the code; **36 verifies a done
+claim against git.**
+
+      for each item id in the build order:
+        does an addendum claim it BUILT?           (the claim)
+        does a commit touch the file it names?     (the verification)
+        -> BUILT-AND-VERIFIED / CLAIMED-NOT-VERIFIED / NOT CLAIMED
+
+  **A BUILT claim with no commit touching the named file is a FALSE DONE**,
+  and it is the one state that causes the damage in both directions: rebuilt
+  work, or work believed done that never happened. Pinned by: a planted
+  addendum claiming a build with no matching commit reads
+  CLAIMED-NOT-VERIFIED; the 32a row reads BUILT-AND-VERIFIED against
+  `9b0f0a2`.
+
+  **GENERATED, NEVER HAND-MAINTAINED** — on CLAUDE.md's own stated reason for
+  the inventory. The `## ✅ DONE` section is then **emitted, not written**, and
+  this file stops being able to drift about what is done.
+
+### 36b. THE HONEST FLOOR — IT WORKS FORWARD, NOT BACKWARD
+
+**Measured: of 328 addenda, only 84 (25%) carry a `RULINGS` line and 59 (17%)
+carry a `FILES` line.** Those are the structured seams a generated index would
+read, and **three quarters of the record does not carry them** — the
+convention is recent, not retrofitted.
+
+  **So 36 covers work from here on, and the historical record stays
+  grep-only.** No mechanism is proposed to retrofit 244 addenda; claiming one
+  would be the bigger error. **What the item does say about the historical
+  half:** grep the ledger for the SUBJECT, never for your own phrasing —
+  twice today an over-literal grep nearly produced a false absence (the
+  routing steps, which were in prose; `health/ledger.py`, which only mentions
+  the ledger it does not read).
+
+  **AND THE CHEAP HALF THAT NEEDS NO BUILD: make the two lines mandatory.**
+  Every addendum carries `RULINGS:` and `FILES:` from here. It is already the
+  habit in today's addenda; making it a rule is what gives 36a something to
+  read.
+
+---
+
+
 ## ▶ READY NOW — no ruling, no login, nothing upstream
 
 These can start immediately. Each names what pins it.
