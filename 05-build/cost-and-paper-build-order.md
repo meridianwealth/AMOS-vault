@@ -546,6 +546,94 @@ convention is recent, not retrofitted.
 ---
 
 
+## 🧱 THE THREE 05-build FILES — item 37, and the answer is KEEP THEM SEPARATE
+
+Hussain, 2026-09-24: *"can you read the vault's governance and the routing
+for claude code and see if its best we dont use build order and open items
+separately?"*
+
+**MEASURED ANSWER: keep them separate. They are not duplicates.** But the
+ROUTING that points at them has a real collision, and one GOVERNANCE question
+falls out that is not mine.
+
+### WHAT EACH FILE ACTUALLY IS — CLAUDE.md names THREE, not two
+
+      CLAUDE.md:32   milestone-plan.md      "What to build, in what order,
+                                             to what Definition of Done"
+      CLAUDE.md:33   open-items.md          "What is blocking, and what is
+                                             NOT MINE TO DECIDE"
+      CLAUDE.md:606  cost-and-paper-        "What is READY to build right
+                     build-order.md          now, what is blocked, and on
+                                             WHAT?"
+
+### WHY NOT TO MERGE — THE OVERLAP IS NEAR-ZERO, MEASURED
+
+Term counts across the two files Hussain named:
+
+      term              open-items   build-order
+      Sharia                    50             0
+      Kraken                    57             4
+      ISUS                      22             2
+      CostScheduleAbsent         5             0
+      ETH-USD                    3             0
+      R6 / R7                    0             9
+      CLASS_COST                 0             2
+      SIDE_COST                  0             2
+
+  **They share almost no content and they answer different questions.**
+  open-items is programme-level governance, eligibility and data integrity —
+  much of it explicitly not the developer's to resolve. The build order is
+  engineering readiness for one workstream. **Merging would put 50 Sharia
+  rows beside `CLASS_COST` wiring and make both harder to use.**
+
+  **AND MILESTONE-PLAN IS NOT STALE — IT IS A SPEC.** Its `Milestone 14` is
+  *"Full Stage-1 gate run and ground-truth pack"*: the §46 gate verdict, 176
+  scenarios, 88,000 base runs, the ground-truth set, the gate scorer. **Last
+  committed 2026-08-05 because a spec does not change**, not because it
+  drifted. *(Correction on record: I first reported it had no M14 section at
+  all. It does, at line 951, spelled "Milestone 14" — my grep was for "M14".
+  Fourth over-literal grep of the day, and the claim would have been false.)*
+
+### 37a. THE ROUTING COLLISION — REAL, AND IT COST TIME TODAY
+
+**Two pointers claim "what is blocking": CLAUDE.md:33 and CLAUDE.md:606.**
+That is duplication of a source of truth, which CLAUDE.md's own standing rule
+calls *"the exact defect (R-002) this programme exists to fix."*
+
+  **Make the two questions DISJOINT:**
+
+      open-items.md   blocked on a GOVERNANCE DECISION THAT IS NOT MINE
+                      — and nothing else
+      build order     blocked on WORK, or on a named ruling INSIDE this
+                      workstream
+
+  **PROPOSED, NOT WRITTEN** — the CLAUDE.md edit is a governance act.
+
+### 37b. THE QUESTION THAT IS NOT MINE — THE WORKSTREAM HAS NO MILESTONE HOME
+
+**Measured: `milestone-plan.md` contains ZERO mentions of** cost surface,
+`venue_fee`, `CLASS_COST`, `cost_schedules.yaml`, NOT SURE, relook, or
+intraday. **So items 1–36 are being built entirely outside the milestone
+programme**, while CLAUDE.md:32 routes *"what to build, in what order, to
+what Definition of Done"* to the file that does not contain them.
+
+  **THE RULING: is the cost-and-paper workstream part of M14's Definition of
+  Done, a NEW milestone, or a parallel track with its own DoD?** Each answer
+  changes what "done" means and what gates Stage-1 exit. **Governance
+  decisions are not mine** — the stated default, per the build order's own
+  header, is that it carries its own DoD, marked provisional until ruled.
+
+### WHAT MERGING WOULD NOT FIX, AND THIS IS THE MAIN POINT
+
+  **Today's drift was VIEW-versus-LEDGER, never view-versus-view.** R6 was
+  closed in the ledger; the build order disagreed with the LEDGER, not with
+  open-items. **Merging two views yields one view that still drifts.** File
+  consolidation is cosmetic here; **item 36 — generate the view from the
+  ledger — is the actual fix**, and it is already entered above.
+
+---
+
+
 ## ▶ READY NOW — no ruling, no login, nothing upstream
 
 These can start immediately. Each names what pins it.
