@@ -150,16 +150,33 @@ and several are explicitly *"not the developer's to resolve"*.
 no item 11 — addendum 392). `CP-` cost-and-paper, `HC-` health checker,
 `GOV-` governance, `M14-` milestone/Stage-1, `REG-` the register itself.
 
+**NOTHING IN THIS REGISTER BLOCKS THE BUILD — corrected 2026-09-24 the same
+day it was written.** Hussain: *"we just did the rulings bit and we
+established everything is ruled on."* **He is right and the first version of
+this table overstated what waits on him** — it recorded M14-38 as BLOCKED
+two hours after he had ruled *"leave the gap open"*, and marked three
+governance formalities as blockers when the work proceeds regardless
+(standing ruling, 2026-09-19: *build, wire, prove with a planted sample
+pass; only a ruling blocks*).
+
+**That is the false-block failure this whole session was spent fixing,
+committed in the act of summarising the fix.** Struck rather than rewritten,
+per the append discipline.
+
+**What genuinely waits on Hussain: nothing that gates work.** `CP-LOGIN` is
+his login, which he deferred to the end of the order by choice. The nine
+TIER-3 governance rows are a backlog that blocks no tier-1 or tier-2 item.
+
 | id | Item | Owner | Status | Blocked on | Tier | Workstream | Milestone | Pinned by | Verified by | Source |
 |---|---|---|---|---|---|---|---|---|---|---|
 | REG-35a | The routing: what to read before claiming anything is broken (7 steps; 5 of 6 false alarms caught) | engineering | OPEN | CLAUDE.md append is a governance act | 1 | multiplier | all | a defect claim names the owner and quotes it | — | 390 |
 | REG-35b | Three false-negative clauses: a declared gap bounds no value; two owners contradicting IS the finding; silence is not an explanation | engineering | OPEN | as 35a | 1 | multiplier | all | the fx 5x case would not pass as "interim" | — | 390 |
 | REG-35c | Provenance does not back-propagate: 3 of 7 registered figures came from a since-refuted estimator | engineering | OPEN | none | 1 | multiplier | all | a figure citing a refuted estimator goes RED | — | 390 |
-| REG-35d | A defect claim is MALFORMED without its file and quote (R1 extended from figures to defect claims) | Hussain | OPEN | governance: Standing rules append | 1 | multiplier | all | static test over addenda; zero citations is a fail | — | 391 |
+| REG-35d | A defect claim is MALFORMED without its file and quote (R1 extended from figures to defect claims) | Hussain | OPEN-NOT-BLOCKING | the CLAUDE.md append is a formality; the inline form is applied to every claim from 2026-09-24 regardless of ratification | 1 | multiplier | all | static test over addenda; zero citations is a fail | — | 391 |
 | REG-35e | Four guardrails that fire with Hussain absent: suite, pre-commit hook, nightly backstop, entry gate | engineering | OPEN | none | 1 | multiplier | all | QUOTE-verified citations, never keyword detection (0 of 6) | — | 391 |
 | REG-36a | The DONE list is GENERATED from git; a BUILT claim with no matching commit reads CLAIMED-NOT-VERIFIED | engineering | OPEN | none | 1 | multiplier | all | a planted claim with no commit fails; 32a verifies against 9b0f0a2 | — | 392 |
 | REG-36b | Only 25% of addenda carry RULINGS and 17% carry FILES, so 36a works forward not backward | engineering | OPEN | none | 1 | multiplier | all | RULINGS and FILES mandatory on every new addendum | — | 392 |
-| REG-37 | ONE register with owner/tier/workstream as COLUMNS — today three views and zero registers | Hussain | OPEN | governance: do the three files become renders or stop existing | 1 | multiplier | all | one pointer per question; the :33/:606 collision cannot recur | — | 392 |
+| REG-37 | ONE register with owner/tier/workstream as COLUMNS — today three views and zero registers | Hussain | OPEN-NOT-BLOCKING | migration STARTED 2026-09-24 (39 rows written); only whether the other two files become renders or are retired is open | 1 | multiplier | all | one pointer per question; the :33/:606 collision cannot recur | — | 392 |
 | REG-37c | The eleven-field schema; legacy rows are median 8,391 chars, which is why the header drifted to half its count | engineering | OPEN | none | 1 | multiplier | all | every new row is one line and names its Source | — | 392 |
 | REG-40 | Item ids collide across three build orders — namespacing required or "item 11" stays ambiguous | engineering | OPEN | none | 1 | multiplier | all | no two registers may issue the same id | — | 392 |
 | HC-39a | The finding id carries the RUN DATE, so nothing persists, nothing ages, and 1 of 635 has ever CLOSED | engineering | OPEN | none | 1 | multiplier | all | the same defect on two run days is ONE id, persistence 2 | — | 392 |
@@ -172,7 +189,7 @@ no item 11 — addendum 392). `CP-` cost-and-paper, `HC-` health checker,
 | M14-22opp | 22 ruled opportunities lost at DETECTION (absent from the targeting table), open 15 nights — candidate generation IS M14's bottleneck | engineering | OPEN | none | 2 | m14-stage-1 | M14 | the 22 are targeted or ruled out BY NAME | — | 392 |
 | M14-32b | READ the 18,047 intraday refusals by HTTP status — THE GATE on the probe; 404 permanent vs 429 transient | engineering | OPEN | none | 2 | cost-and-paper | M14 | a transient status never yields a permanent verdict | — | 383 |
 | M14-32c | Carry the bar count and date range through the synced universe file | engineering | OPEN | none | 2 | cost-and-paper | M14 | a synced row without a data profile is REFUSED, not defaulted | — | 383 |
-| M14-38 | Environment authority ceiling is a mapping with no enforcement: Stage 1 in LOCAL grants A2 where the oracle caps A1 | Hussain | BLOCKED | ruling: adopt the ENV_MAX table (build) or amend the suite (S51) | 2 | m14-stage-1 | Stage-1 exit | Stage-1-in-LOCAL resolves A1; RECOVERY still overrides; Stage-0 unchanged | — | 392, 397 |
+| M14-38 | Environment authority ceiling is a mapping with no enforcement: Stage 1 in LOCAL grants A2 where the oracle caps A1 | Hussain | DEFERRED | nothing — RULED 2026-09-24 "leave the gap open"; latent until Stage 1 and blocks no cost work. The table-vs-S51 choice is taken before Stage-1 exit, not now | 2 | m14-stage-1 | Stage-1 exit | Stage-1-in-LOCAL resolves A1; RECOVERY still overrides; Stage-0 unchanged | — | 392, 397 |
 | M14-EVID | Evidence sizing is BUILT and reports 5 NO_EVIDENCE, 5 UNSIZED_BELOW_FLOOR — not one strategy has the observations to be sized | engineering | OPEN | observations, not code | 2 | m14-stage-1 | M14 | a sized row appears once the floor is met | built, 13 importers | 322 |
 | CP-G1 | CLOSED: cost feasibility is evaluated ACROSS the fabric's viable size BAND — never a global placeholder, never a single point | Hussain | CLOSED | — | 2 | cost-and-paper | M14 | the 1000.0 placeholder is wrong by its own comment's stated test | — | 393, 394 |
 | CP-G2 | CLOSED: Kraken Tier 3 is a DATED VERSION of the existing schedule, not a second account_class | Hussain | CLOSED | — | 2 | cost-and-paper | M14 | resolution stays date-carrying; the M4 default survives | — | 394 |
@@ -180,7 +197,7 @@ no item 11 — addendum 392). `CP-` cost-and-paper, `HC-` health checker,
 | CP-Q4 | CLOSED: IBKR config recorded ahead of the purchase; the "no config exists" row was STALE since 2026-09-17 | Hussain | CLOSED | — | 2 | cost-and-paper | M14 | the gateway INSTALL PATH is still recorded nowhere — one line | — | 396 |
 | CP-LOGIN | The broker gateway login, filed as a fix-class-I work order so it renders in the task list every emit until closed | Hussain | OPEN | Hussain's login plus the market-data subscription | 2 | cost-and-paper | M14 | class I is 1 of 567 closure rows, so it cannot drown | — | 395 |
 | CP-J13 | J1-3 LOST its pass under a cost REDUCTION and is unexplained — the half-spread build does not ship until it is | engineering | BLOCKED | the explanation | 2 | cost-and-paper | M14 | J1-3's pin explains why a cost cut removed a pass | — | 389 |
-| GOV-37b | Is cost-and-paper part of M14's DoD or a PREDECESSOR milestone? "Parallel track" is eliminated — it feeds M14's bottleneck | Hussain | OPEN | governance ruling | 2 | governance | M14 | — | — | 397 |
+| GOV-37b | Is cost-and-paper part of M14's DoD or a PREDECESSOR milestone? "Parallel track" is eliminated — it feeds M14's bottleneck | Hussain | OPEN-NOT-BLOCKING | either answer produces the SAME work; it changes what "done" means for M14, not what gets built | 2 | governance | M14 | — | — | 397 |
 | GOV-Q1 | Is the effective-N floor reachable at all? Four rows say no — it swings 3.3x at constant coverage, in the wrong direction | Hussain | OPEN | architecture ruling (S51 route) | 3 | m14-stage-1 | M14 | — | — | legacy 28, 50, 55, 58 |
 | GOV-Q2 | Four scenarios cannot score because Apex places no orders; one needs a real fill | Hussain | OPEN | architecture ruling plus the login | 3 | m14-stage-1 | M14 | — | — | legacy 54, 56, 57 |
 | GOV-Q5 | Which authority model governs, and which architecture rows get ratified | Hussain | OPEN | architecture ruling | 3 | governance | — | — | — | legacy 11, 15, 16, 35, 42 |
