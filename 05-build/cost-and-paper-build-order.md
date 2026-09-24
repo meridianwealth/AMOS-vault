@@ -877,6 +877,71 @@ operator, I -> Hussain), **Status** and **Verified by** from item 36a,
 **Source** the finding id, **Workstream** from the lens. **This is what makes
 "multiple roles" unnecessary** — one row, one owner column.
 
+### 39e. THE BOILING POINT IS TIERED TO THE MILESTONE — RULED BY HUSSAIN
+
+Hussain, 2026-09-24: *"we need to pass milestones aggressively at this stage
+so the boiling point has to be tiered to the milestone if something is
+directly affecting it goes to the boiling point on the next check as it
+shouldve been settled."*
+
+  **THE RULING, VERBATIM IN EFFECT:** *"A finding that directly affects the
+  CURRENT milestone reaches the boiling point on the NEXT check — no grace
+  period, no persistence threshold — because it should already have been
+  settled. Findings that do not affect the current milestone climb on
+  persistence as in 39b."*
+
+  **Two tiers, and the tier is the milestone's, not the defect's severity.**
+  This inverts the usual instinct: a low-severity finding on the milestone's
+  path outranks a high-severity finding off it.
+
+### THE IMMEDIATE CONSEQUENCE, MEASURED — 22 FINDINGS BOIL AT ONCE
+
+The largest finding class in the estate qualifies **today**:
+
+      323 rows = 22 distinct opportunities x 15 nights
+      symptom: "OPP-... first lost at detection (NOT in the current
+                targeting table)"
+
+  **The chain to the milestone, each link already on record:** the targeting
+  table feeds prospecting, prospecting feeds creation, creation generates
+  candidates — and `milestone-plan.md` line 1018 names the bottleneck as
+  *"how quickly Milestone 13's strategy generates candidate positives"*
+  (addendum 397). **A ruled opportunity the pipeline never saw is a candidate
+  not generated.** So these are on the milestone's path by the plan's own
+  definition of its bottleneck, and under 39e they boil at the next check.
+
+  **They have persisted FIFTEEN NIGHTS.** Under the old scheme they were 323
+  rows of noise at severity 2.0. Under 39e they are one boiling item on the
+  critical path. **That is the rule earning its place on the first case it
+  meets.**
+
+### THE INTEGRITY REQUIREMENT — RELEVANCE MUST BE DERIVED, NEVER DECLARED
+
+  **If the session tags which findings affect the milestone, the session can
+  dodge the rule by under-tagging.** That is not a hypothetical: this session
+  spent a day on cost modelling while its own build order said intraday cells
+  were the highest-value work, and did not notice.
+
+  **So the milestone declares its BOTTLENECK, and findings are matched to it
+  by the STORE they touch** — derived from the finding's own lens and
+  component, never from a judgement call at filing time. **The tagging is
+  mechanical or the rule is decorative.**
+
+  **Pinned by:** a finding whose store lies on the declared bottleneck chain
+  boils on its second appearance regardless of severity; one off the chain
+  climbs on persistence; and **no code path lets a caller set
+  milestone-relevance directly.**
+
+### WHAT THIS LEAVES OPEN — ONE INPUT, AND IT IS NOT A THRESHOLD
+
+Hussain has now ruled the thresholds. **What the mechanism still needs is the
+CURRENT MILESTONE'S BOTTLENECK, declared** — today it is candidate generation
+(M14 / Stage-1 exit, §41). **That is one line of configuration, dated, and it
+changes when the milestone changes.** It is the single input the whole tier
+depends on, so it is stated as a declaration rather than inferred.
+
+---
+
 ### WHAT THIS DOES NOT DO, STATED
 
 **It does not let the checker fix anything.** v8's H38a/H38b are
