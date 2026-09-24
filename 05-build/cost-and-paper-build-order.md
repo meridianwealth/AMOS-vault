@@ -697,6 +697,92 @@ property: singularity.
   is well-measured.*
 
 
+### 37c. IF open-items IS THE REGISTER — THE INSTRUMENTS IT IS MISSING
+
+Hussain, 2026-09-24: *"can we make sure if we are using open items it has all
+the instruments in place to capture information about our build order items
+properly"*
+
+**It can be the register. It cannot be, as it stands.** Two problems, both
+measured.
+
+### PROBLEM 1 — ITS SCHEMA IS MISSING FIVE FIELDS
+
+Today's schema (line 64): **`# | Item | Owner | Blocks / target | Status`.**
+Counted in the file: **Workstream 0, "Definition of Done" 0, "READY NOW" 0**;
+*"Pinned by"* appears 4 times **in prose, never as a column.**
+
+  **A build-order item cannot be expressed in those five columns.** It carries
+  what proves it done, what it is blocked ON (not what it blocks), which track
+  it belongs to, and which commit verified it — none of which has a home.
+
+### PROBLEM 2 — AND THIS IS THE ONE THAT MADE IT GO STALE
+
+      item rows                       58
+      median row length            8,391 chars
+      longest row                 10,255 chars
+      rows over 500 chars          58 of 58
+      longest single Item cell     4,787 chars
+
+  **Every row is roughly 8KB of narrative inside a markdown table cell.**
+  That is an essay collection with pipes in it, not a register. **Nobody can
+  hand-maintain 58 x 8KB rows, which is exactly why its header says 29 items
+  and 1 closed against a body of 58 rows and 16 closed.**
+
+  **AND IT IS R-002 AGAIN:** the narrative already lives in the ledger
+  addendum that raised the item; the row RESTATES it. CLAUDE.md's own rule for
+  itself is the fix — *"pointers naming the question, not the answer"* — and it
+  applies here verbatim.
+
+### THE PROPOSED SCHEMA — ELEVEN FIELDS, EVERY ROW ONE LINE
+
+      field          holds                                    comes from
+      ------------   --------------------------------------   ------------
+      id             identity, never reused                   assigned
+      Item           ONE LINE, <=120 chars. No narrative.     —
+      Owner          Hussain / engineering / governance       the ONLY thing
+                                                              that made these
+                                                              separate files
+      Status         OPEN | BLOCKED | BUILT-AND-VERIFIED |
+                     CLAIMED-NOT-VERIFIED | CLOSED            item 36a
+      Blocked on     the NAMED ruling, login or item — or
+                     blank. **Blocked ON, not what it
+                     blocks: today's column is the wrong
+                     direction for a build item**             build order
+      Readiness      READY NOW | BLOCKED | DONE               build order
+      Workstream     cost-and-paper | gate-run | health | …   NEW
+      Milestone      M14 | — . **Required, so item 37b's
+                     gap cannot sit blank silently**          37b
+      Pinned by      the test or artefact that proves it
+                     done — the Definition of Done            build order
+      Verified by    the COMMIT. Empty + Status BUILT
+                     = CLAIMED-NOT-VERIFIED                   item 36a
+      Source         the addendum id(s). **The narrative
+                     lives THERE and is not copied here**     item 35d
+
+  **Every filter Hussain needs falls out of it:** outstanding = the register;
+  not-mine = filter Owner; startable = filter Readiness; this track = filter
+  Workstream; what does done mean = Pinned by + Milestone.
+
+### WHAT IS MINE TO DO AND WHAT IS NOT
+
+  **MINE:** the schema above, and the generated rows for build-order items —
+  Status, Verified by and Source are all derivable from the ledger and git,
+  which is item 36a. **That part needs no ruling.**
+
+  **NOT MINE:** migrating the 58 legacy rows. Each one must be re-read to
+  extract a one-line Item and an owner, **and several are explicitly "not the
+  developer's to resolve"** by that file's own header. **Compressing a
+  governance row is re-adjudicating it.** That is the governance-owned audit
+  already recommended — standalone, vault-only, no code.
+
+  **THE HONEST SEQUENCING:** the register can start carrying build-order items
+  under the new schema IMMEDIATELY, with the 58 legacy rows left untouched
+  below a divider until the audit. **A half-migrated register still answers
+  "what is outstanding" for everything added after the line**, which is more
+  than three drifting views manage today.
+
+
 ## ▶ READY NOW — no ruling, no login, nothing upstream
 
 These can start immediately. Each names what pins it.
