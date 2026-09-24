@@ -546,7 +546,7 @@ convention is recent, not retrofitted.
 ---
 
 
-## 🧱 THE THREE 05-build FILES — item 37, and the answer is KEEP THEM SEPARATE
+## 🧱 THE THREE 05-build FILES — item 37: ~~keep them separate~~ **ONE REGISTER, GENERATED (reversed same day — see the reversal below)**
 
 Hussain, 2026-09-24: *"can you read the vault's governance and the routing
 for claude code and see if its best we dont use build order and open items
@@ -632,6 +632,69 @@ what Definition of Done"* to the file that does not contain them.
   ledger — is the actual fix**, and it is already entered above.
 
 ---
+
+
+#### DATED REVERSAL, 2026-09-24, same day — item 37's RECOMMENDATION IS WRONG AND IS STRUCK
+
+Hussain: *"the point is not what questions they are answering now but what
+the job of the register is."*
+
+  **He is right and item 37 above answers the wrong question.** I measured
+  whether the two files DUPLICATE — a question about their contents. **The
+  question is what a register is FOR.**
+
+  ~~**MEASURED ANSWER: keep them separate. They are not duplicates.**~~
+  **STRUCK.** The term-count table stands as a fact and is irrelevant as an
+  argument.
+
+**A REGISTER'S JOB IS TO BE THE SINGLE PLACE THAT ANSWERS "WHAT IS
+OUTSTANDING, AND WHO OWNS IT."** That is its only job, and it has one
+property: singularity.
+
+  **A SECOND REGISTER DESTROYS THAT PROPERTY WHATEVER IS IN IT.** Two
+  registers with ZERO content overlap are still two registers — *"what is
+  outstanding?"* then requires reading both and reconciling them. **A register
+  that must be reconciled against another register has already failed at the
+  only thing it is for.** Content overlap is not the test; **cardinality is.**
+
+  **SO WE DO NOT HAVE TWO REGISTERS. WE HAVE THREE VIEWS AND ZERO
+  REGISTERS**, because `MILESTONE_LEDGER.md` overrides all three — which it
+  did today, on four rulings at once, while every view disagreed with it.
+
+  **AND THE CONTENT DIFFERENCE I CITED IS A PARTITION, NOT A
+  JUSTIFICATION.** Sharia rows and `CLASS_COST` rows are different ROWS WITH
+  DIFFERENT OWNERS. **`open-items.md` says so in its own header:** *"Every
+  item carries an owner and a target milestone."* **Owner is a COLUMN, and I
+  used it as a reason for a FILE.** That is R-002's shape once more — the same
+  structure instantiated twice — committed in the act of analysing R-002.
+
+### 37 RESTATED — ONE REGISTER, GENERATED, WITH COLUMNS
+
+      what is outstanding?            the register
+      what is not mine to decide?     filter OWNER
+      what can I start right now?     filter READINESS
+      what belongs to this track?     filter WORKSTREAM
+      to what Definition of Done?     filter MILESTONE
+
+  **This is item 36 doing the real work**: generated from the ledger, which
+  is the only thing that was right today. **The three files become RENDERS of
+  one register, or they stop existing** — that is Hussain's call, not mine,
+  because CLAUDE.md's routing rows change with it.
+
+  **AND IT ABSORBS 37a.** The collision between CLAUDE.md:33 and :606 both
+  claiming *"what is blocking"* is not a routing bug to be split into two
+  disjoint questions — **it is the symptom of there being two registers at
+  all.** One register, one pointer, and the collision cannot recur.
+
+  **37b STANDS UNCHANGED** — the cost-and-paper workstream still has no
+  milestone home, and that is still a ruling for Hussain. Under one register
+  it becomes a required COLUMN VALUE rather than a missing document, which
+  makes the gap impossible to leave blank.
+
+  *Recorded in full rather than quietly rewritten: the reversal is the
+  evidence that measuring the wrong property produces a confident wrong
+  answer, and the term-count table is what a wrong frame looks like when it
+  is well-measured.*
 
 
 ## ▶ READY NOW — no ruling, no login, nothing upstream
