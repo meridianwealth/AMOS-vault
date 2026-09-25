@@ -40,13 +40,22 @@ and the break-test of adjacent swaps — is in `MILESTONE_LEDGER.md` addendum
                96% of the findings ledger in one measurement**
       D01-D05   data quality
       E01-E04   vendor routing, as declare -> extend -> enforce
-      F01-F04   measurement
-      G01-G05   tier-2 engineering, unblocked by the above
-      H01-H02   tier-3 engineering
-      X01-X15   **NOT ENGINEERING'S TO START** - his ratifications, signatures,
-               login and grades. Nothing in A-H waits on an X row, though
-               X05 additionally waits on B03.
-               X01 is first by EXTERNAL LEAD TIME, not by priority
+      F01-F05   measurement
+      G01-G04   tier-2 engineering, unblocked by the above
+      H01       tier-3 engineering that needs nothing
+      X01-X16   **NOT ENGINEERING'S TO START** - his ratifications,
+               signatures, login and grades. **X02 IS HARD-DATED:
+               2026-11-30.** ~~Nothing in A-H waits on an X row~~
+               **(STRUCK 2026-09-25: FALSE. CP-ORDSTATUS sat at H02, two
+               positions BEFORE the login that unblocks it, and
+               M14-E23's real prerequisite is an authenticated quote run.
+               Both moved to Y. Found by break-testing this file against
+               a reader with no context, not by reading it.)** X06
+               additionally waits on B03.
+               **X01 is first by EXTERNAL LEAD TIME, not by priority.**
+      Y01-Y03   **AFTER THE LOGIN (X03).** Engineering work that cannot
+               start until the gateway is authenticated. Sorts after X
+               deliberately, because that is when it can be done
       Z01-Z02  NOT builds - they need observations, fills or elapsed time
                and cannot be compressed by working harder. Sorts LAST
 
