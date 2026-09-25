@@ -70,6 +70,37 @@ clear direction?" was NO until it was written down):*
      COMPOUNDING, which is what Hussain asked for. If the goal becomes
      "ship one visible improvement fastest", `CP-SESSION` and
      `CP-QUOTE-COV` are the answer and this order is wrong for it.
+
+  6. **ALL THREE TIERS AND THE HEALTH SET: `MILESTONE_LEDGER.md` ADDENDUM
+     410.** Supersedes step 5's tier-1-only scope. It carries the global
+     sequence as **eight engineering phases plus a parallel Hussain track**,
+     three cross-tier dependencies no row declares, and one finding that
+     changes what "order the health checker's items" even means:
+
+       * **THE HEALTH LEDGER IS NOT ORDERABLE TODAY.** 730 findings collapse
+         to **41** distinct defects on one defensible key and **50** on
+         another — `finding_id` carries the RUN DATE
+         (`F-2026-09-10-CAP-...`), so there is no canonical identity and the
+         count moves with the observer. Ordering it before `HC-39a` is
+         ordering duplicates.
+       * **96% OF IT IS ONE THING.** 700 of 730 are the CAPABILITY lens on
+         component 50 filing "vindication unmeasured — new lens" once per
+         gap class per night for twenty-one nights. **One measurement
+         removes it.** Entered as `HC-CAP` — the highest-leverage row in the
+         register and it was not in the register until today. **ZERO
+         distinct defects touch the money path.**
+       * **EXTERNAL LEAD TIME OVERRIDES PRIORITY:** `GOV-Q6` (ETH screening,
+         owner External) is tier 3 and goes **FIRST** on Hussain's track,
+         because commissioning an outside body has the longest lead time of
+         anything here.
+       * **`CP-LOGIN` is worth four rows, not one** — `CP-INSTALL`,
+         `CP-ORDSTATUS`, part of `GOV-Q2`, plus the login-deferred items.
+       * **The eighteen legacy rows are deliberately NOT ordered** —
+         `GOV-AUDIT` records that compressing an 8KB governance row is
+         re-adjudicating it, so ordering them would be that act.
+       * **A WARNING FOR ANY SESSION EXTRACTING THE GRAPH MECHANICALLY:**
+         `CP-VENDOR-4` and `HC-DQ-5` name their SUCCESSORS in their
+         blocked-on text, so a naive regex inverts both edges.
   4. `tools/capability_inventory.py --check <term>` before building
      anything, every time.
 
