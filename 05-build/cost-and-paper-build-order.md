@@ -30,6 +30,46 @@ section is the answer.
      with Hussain before writing code.
   3. **This file, top-down.** It is grouped by READINESS; the first section
      below is what to do first and why.
+
+*Dated addition, 2026-09-25 (append, not an edit to the four steps — this is
+a FIFTH step, and it exists because the answer to "would a successor have
+clear direction?" was NO until it was written down):*
+
+  5. **THE TIER-1 SEQUENCE IS IN `MILESTONE_LEDGER.md` ADDENDUM 409.** The
+     register (`05-build/open-items.md`) holds WHAT is open and its declared
+     blockers; **it does not hold the ORDER.** Addendum 409 carries all 31
+     tier-1 rows in four waves, the argument for each position, the
+     break-test of adjacent swaps, and — the part the register cannot give
+     you — **TWO DEPENDENCIES NO ROW DECLARED**, both found by reading code:
+
+       * `CP-VENDOR-4` PRECEDES `CP-VENDOR-2`. The refusal key at
+         `scripts/loop_background.py:964` is `sym@interval` with **no
+         vendor in it**, and a Binance -> Kraken fallback cannot be built on
+         a vendorless key.
+       * `REG-35c` FOLLOWS the registry's frequency correction. Addendum 405
+         measured the estimator grades as frequency-conditional; built
+         against the current note the check would **false-flag
+         Abdi-Ranaldo at 15-minute frequency**, which is sound there.
+
+     **The shape of the order, in one line each:** wave 0 is the process
+     rows (routing, guardrails, git-derived DONE list, schema) because
+     `REG-36a` can only verify rows built AFTER it and `REG-35e` cannot hook
+     a rule that does not exist yet; wave 1 is the two keystones `HC-39a`
+     (unblocks six rows) and `HC-DQ-0` (opens the DQ chain and gates
+     `CP-VENDOR-2`), plus `CP-SESSION` placed by SEVERITY not by dependency;
+     wave 2 is the two chains those open; wave 3 is vendor routing as
+     **declare -> extend -> enforce**, with `CP-VENDOR-1`'s chokepoint LAST;
+     wave 4 is measurement.
+
+     **ONE WALL-CLOCK DEPENDENCY, which cannot be compressed:** `HC-DQ-5b`
+     needs a FORTNIGHT of counted buckets after `HC-DQ-5` is running, so
+     `HC-DQ-5` should not be left late.
+
+     **AND THE CRITERION IS STATED, because a different one gives a
+     different order legitimately:** this sequence optimises for
+     COMPOUNDING, which is what Hussain asked for. If the goal becomes
+     "ship one visible improvement fastest", `CP-SESSION` and
+     `CP-QUOTE-COV` are the answer and this order is wrong for it.
   4. `tools/capability_inventory.py --check <term>` before building
      anything, every time.
 
