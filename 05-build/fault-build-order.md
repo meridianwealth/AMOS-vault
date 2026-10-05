@@ -1,0 +1,98 @@
+---
+tags: [build, fault-log, view]
+---
+
+THIS FILE IS A VIEW. THE LEDGER IS THE RECORD. The Seq table in open-items.md is the only register.
+
+# Fault build order — how a fault becomes a register row
+
+*Opened 2026-10-05 by the first fold session, from the plan section "2026-10-05
+— FOLDING THE FAULT LOG INTO THE REGISTER" and its break tests. This file holds
+the METHOD and the CLUSTER WORKSHEET. It issues no ids and carries no build
+order of its own: a fault is logged in the CL table at the end of
+`open-items.md`; work is registered in the Seq table at its top; the ledger
+addendum named in each worksheet row is the record of what was measured and
+decided. When this file and the ledger disagree, the ledger is right and this
+file is stale.*
+
+**Workstream value declared here:** fold rows carry `creation-loop` in the
+Seq table's Workstream column (free text; `tests/test_one_register.py` asks
+only that more than three distinct values exist). Fold ids are `CR-<NAME>`
+(the CR namespace, declared in `adaptive_apex/governance/id_registry.py`);
+Seq ordinals are `L01`, `L02`, …
+
+## The method — one mechanism cluster per session, seven stations, each with its own refusal
+
+1. **RE-VERIFY** every row of the candidate cluster — R4 steps 1–6 run today,
+   never from memory. Reproduce the figure the Evidence cell quotes from the
+   same inputs; where no harness reproduces it, BUILD the measurement as
+   `scripts/measure_<cluster>.py` over the named inputs. Outcome, written as a
+   dated note at the END of the row's Evidence cell: LIVE (today's figure
+   beside the old), CLOSED-BY <commit or addendum> (and Status → `CLOSED
+   <date> (addendum N)`), or RESTATED (the fault moved; say to what).
+   Control: CL-89 must come out CLOSED-BY from the outbox's first delivered
+   digest row. Refusal: a row with no re-runnable measurement is RESTATED
+   first, never folded on its 2026-09 words.
+2. **CLUSTER by mechanism** — the Where cell's owner module + the gap the row
+   names (R3). Cross-references and topic words are evidence, never the rule
+   (measured and refuted below). Rows naming two owner modules are two
+   clusters. Where a row's Register-row cell names a live Seq row, the cluster
+   ATTACHES to that row — amend its Item and Blocked on; create nothing new.
+3. **RANK** — the constraint first (what blocks the first live-ready
+   strategy), then what the cluster FREES (`tools/register_order.py --freed`),
+   then DETECTION (a fault the health estate cannot see outranks one it alarms
+   on), then size. Tier, a priori and stated: 1 = on the money path or the
+   constraint; 2 = frees at least one register row, or undetectable by the
+   health estate; 3 = everything else. Write Blocked on cells; never an Order
+   value (`--write` derives it).
+4. **RULINGS FIRST** — a row with YES in Needs-a-ruling and no dated
+   disposition in its cells or the ledger (R2: search both) is already in the
+   bot's rulings queue; the ticket's verbatim formulation is the research
+   premise. A one-way door (architecture amendment, §51, Sharia, the Seq
+   structure) is decided in session. Refusal: no cluster is researched around
+   an un-ruled premise.
+5. **RESEARCH**, graded, two legs minimum: leg 1 the estate's own cached data
+   and records (R4 step 1); leg 2 the literature, A/B graded with quotes and
+   at least one source arguing the other way; a third leg where two
+   independent measurements exist. Inventory first
+   (`tools/capability_inventory.py --check`), the gap named, the design.
+   Decide on A, let B shape, never lean on C. Checked before adopting: reused
+   holdout, hindsight labels, small N per cell, uncounted trials, cost
+   differences, a settled ruling it re-opens, an existing module it duplicates.
+6. **BREAK TEST BEFORE THE ROW** — `scripts/mc_<cluster>.py` with planted
+   controls that must go RED and a known-good that must pass; artifact under
+   `artifacts/`. A parameter gets the two-way ratchet (addendum 495's shape)
+   or, where the quantity is Gaussian-measured, the precision-weighted
+   combination (addendum 513). A GREEN plant is a design, not yet a row.
+7. **FOLD** (pen in hand) — the Seq row; `CL_DISPOSITION` in
+   `id_registry.py` mapping every fault id in the cluster to its `CR-` row,
+   DONE or STRUCK; a dated "folded as" note at the end of each fault row's
+   Evidence cell; `register_order.py --write`; one addendum per session with
+   RULINGS and FILES lines. Refusal: a fault id with no disposition fails
+   `tests/test_one_register.py`.
+
+## Measured first (read-only, 2026-10-05) — what the log's shape says about how to fold it
+
+| measurement | result | what it decides |
+|---|---|---|
+| status cell | 89 of 89 read OPEN | status is NOT a liveness signal; every row is re-verified before it is folded |
+| notes saying BUILT/CLOSED/RESOLVED on an OPEN row | 1 — CL-89, the alerts row, whose first digest was delivered 2026-10-03 | the known-closed CONTROL for re-verification |
+| cross-reference graph (rows naming other CL ids) | ONE component of 77 rows + 12 singletons | cross-references cannot cluster the log |
+| station-keyword clustering (nine topic words) | 67 of 89 rows match more than one | keyword clustering REFUTED; clusters come from the row's own Where module + the gap it names |
+| most-cited module in Where | `scripts/loop_background.py` 25 rows; edge_screen, aligned_series_replay, market_data 4 each | module alone is too coarse; module + named gap is the unit |
+| `tools/id_namespace.py --check CL-22` | "NOTHING ISSUES IT" | the fold must declare CL as an issuance site (the CPB precedent) |
+| Register row cell | 18 distinct rows named; I50 by 5 faults, X07 by 2 | some clusters already have a row: the fold ATTACHES, never duplicates |
+| who edits the Seq table | sessions, under Hussain's name; the file is modified by the concurrent session | two sessions must not edit open-items.md at once; the pen is handed over explicitly |
+| ordering | `tools/register_order.py` derives the Order column; a hand-set order is refused by test | the fold writes rows and blockers, never positions |
+
+## Cluster worksheet
+
+One row per mechanism cluster. `state` is one of: candidate · re-verified ·
+researched · break-tested · FOLDED (addendum N) · attached to <Seq>. A row
+here is never the record; the addendum it names is.
+
+| cluster | mechanism (module + gap) | CL rows | register row (existing or new) | ruling tickets | state |
+|---|---|---|---|---|---|
+| L01 | `adaptive_apex/research/pilot_test.py` — the pilot sizes its window in position FLIPS and verifies it in ROUND TRIPS, and its counter reads trips off the net-return stream instead of the position sequence; the two unit errors set the pilot's verdict | CL-37, CL-38 | new: `CR-PILOT-TRADE-UNIT` | none needed (a unit correction; no threshold moves) | re-verified 2026-10-05 (`scripts/measure_pilot_trade_unit.py`: 11–23 trips in the window, never 30; pool 23,360 kills vs 5,808); researched (`research/R-CL37-38-pilot-trade-unit.md`, three legs); break-tested (`scripts/mc_pilot_trade_unit.py`, 6 invariants, 4 plants RED); mechanism BUILT in the owner module; the row's fold waits on the pen and on the one-open-site ruling (station 7(b)) — see the addendum named in the ledger |
+| — | control: the estate-wide alerts layer (`adaptive_apex/alerts/`) | CL-89 | FOLDED_DONE — built, addenda 550, 564, 568, 569; first delivered digest 2026-10-03 (`data/alerts/outbox.jsonl`, message_id 5) | all five ruled 2026-10-03 | CLOSED-BY addendum 550 (station-1 control) |
+| L02 (next) | the point-in-time replay path and its two double-checks — the constraint: the chain to the first live-ready strategy | CL-57, CL-58, CL-59 | F04/F05 named in prose only; to be decided at station 2 | CL-59 needs a ruling — through the sitting | candidate |
