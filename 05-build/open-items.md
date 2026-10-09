@@ -7,8 +7,9 @@ tags: [build, blockers]
 > **⛔ TAKING A ROW? READ `FIX_DRILL.md` (repo root) FIRST.** Every row is built by
 > that drill and no other way — ratified by Hussain 2026-10-05 (ledger addendum 587).
 > Your inbox is `scripts/fix_loop.py queue` (exposure order, one row at a time).
-> **You never close a row:** the nightly checker closes it when its own detector
-> reads GREEN for three run days and scores the fix contract you wrote first.
+> ~~**You never close a row:** the nightly checker closes it when its own detector~~
+> ~~reads GREEN for three run days and scores the fix contract you wrote first.~~
+> *(Struck 2026-10-09 — Hussain's ruling 2 in the "two register conventions" note under repo ledger addendum 665, verbatim "2 is ratified": **the building session marks its row finished with its evidence; the nightly checker verifies afterwards and reopens anything that does not hold**, and still scores the fix contract you wrote first. `FIX_DRILL.md` steps 20 and 22 carry the same correction.)*
 > The tool refuses a proof without the diagnosis, the contract, the note and the blind read.
 
 > **▶ BUILDING? THE ONLY THING YOU NEED IS THE `Seq` TABLE DIRECTLY BELOW.**
