@@ -390,3 +390,25 @@ governance state enumeration.
 | 5 | Market history span and ρ̄ | Research — decides whether Stage 3 is reachable |
 | 6 | Is the 32 a profit tax or a per-trade cost | Engineering |
 | 7 | G6-2 window and G6-4 proposal count | Deferred until earlier numbers exist |
+
+## 21. Creation terms — how a strategy is born **[new, 2026-10-17]**
+
+*Added by the F05 fold (fault CL-47: "mechanism" meant two things, F17
+mislabelled a citation as one, and this glossary defined none of the creation
+terms). Each entry names the code that OWNS it; the owner's docstring is the
+definition and this table is the pointer. The chain, in order: effect →
+mechanism (causal) → shape → family (carrying a structural mechanism) →
+strategy, born by a route.*
+
+| Term | Meaning | Owner |
+|---|---|---|
+| **Effect** | A PUBLISHED, replicated return predictor with a primary citation and a grade (A/B) — the known-knowns queue's unit. An effect is what a known-known spawn CITES | `adaptive_apex/research/known_knowns.py` (`PublishedEffect`) |
+| **Mechanism (causal)** | The economic story that explains WHY a pattern should pay — the `hypothesis` a known-unknown writes BEFORE its test (20+ characters); a known-known's causal story is carried by its effect's citation | `adaptive_apex/research/edge_screen.py` (`ScreenRecord.hypothesis`) |
+| **Mechanism (structural)** | The CLASS of a family's rule — `time_series` (one instrument's own history), `cross_sectional` (ranking or selection within a set) or `event` — ruled once per family, versioned (`mech-v1..v3`); R-CL-27's multi-instrument permission reads this flag and nothing else. Not the causal story above | `adaptive_apex/research/family_mechanism.py` (`FAMILY_MECHANISM`) |
+| **Shape** | The FORM of a rule — trend, breakout, threshold, oscillator extreme, ... — the closed vocabulary the screen records and the shape→family map binds | `adaptive_apex/research/shape_family_map.py` (`MAP_VERSION`) |
+| **Family** | The RULE being spawned (`macd`, `ts_momentum`, `cs_momentum`), filed under the map's version with its declared shape; since `shape-family-map-2` a strategy is filed under its RULE's family, never its shape's canonical one. A family carries one structural mechanism | `adaptive_apex/research/shape_family_map.py` (`bind_rule`); `scripts/loop_background.py` (`EFFECTS`, `E_FIELDS`) |
+| **Convention** | The pre-cutoff parameter choices a family is run with (E15a), cited at spawn and frozen with it; a change is a new spawn (R-CL-22) | `shape_family_map.FamilyBinding.convention_cutoff`; `config/theme_variants.yaml` |
+| **Strategy** | ONE frozen spawn — family convention, instrument, bar size, origin, derived tier, w-form, F20 values, route and timestamp set in one act and never changed; one KC4 trial. A retired strategy returns only as a new spawn citing the old row (R-CL-20) | `adaptive_apex/research/spawn.py` (`SpawnedStrategy`) |
+| **Origin (F17)** | The spec's two literals, `mechanism-cited` or `lab-found`. In `mechanism-cited` the word "mechanism" is the spec's and means *cites a published effect* — not the structural class and not the causal hypothesis. The tier is DERIVED from origin and a stated mechanism, never supplied (R-CL-05) | `adaptive_apex/research/spawn.py` (`ORIGINS`) |
+| **Route** | HOW a strategy was born — a closed, versioned vocabulary (`route-v1`) where every entry carries the ruling that opened (`sweep`, `uu-lead`, `hold-premium`, `bucket-verdict`, `cross-sectional`, `harness`) or shut it (`regime-conditioned`, `re-entry`) or left it unruled (`pooled-fit`, `ensemble`, `risk-reward-variant`). The spawn door admits OPEN routes only; the route is frozen on the strategy and is a field of its KC4 row | `adaptive_apex/research/creation_route.py` (`ROUTES`) |
+| **Theme** | The closed vocabulary of return SOURCES a family is filed under (addendum 533 R1: seven reachable), two variants per theme on a first pass (R3) | `config/theme_variants.yaml`; `adaptive_apex/research/theme_variants.py` |
