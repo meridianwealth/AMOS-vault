@@ -11,6 +11,49 @@ ledger.
 Grouped by READINESS, not by number, because the numbers are historical
 and the readiness is what decides what to do next.
 
+## 🏷 THE IDS IN THIS FILE ARE `CPB-`, AND THE LOCAL PART IS UNCHANGED
+
+*Added 2026-09-26 (addendum 429's recipe, carried out in one pass after that
+addendum recorded the reverted half-attempt).* Every build id here is written
+`CPB-<n>` — `CPB-33` is the same item it has always been. **A prefix
+QUALIFIES an id; it never reassigns one** (RFC 8141 §5), so every historical
+citation of "item 33" still resolves, and now resolves to only one thing.
+
+**WHY IT WAS NEEDED, MEASURED.** `1`, `2`, `3`, `10`, `14`, `16`, `28`, `31`,
+`33`, `34`, `36`, `37`, `39` all collide with rows in `open-items.md` or
+`retired-items.md`. Before this pass, `tools/id_namespace.py --check 10`
+returned **only** `RET-10`, `--check 16` only `LEG-16` and `--check 28` only
+`LEG-28` — a reader resolving "item 28" got a confident answer from a
+different register. That is the defect that made `REG-35c` read as having no
+blocker at all (ledger addendum 412 §2(iii)).
+
+**TWO TABLES BELOW HOLD LOCAL ORDINALS AND ARE DELIBERATELY NOT PREFIXED**,
+because their numbers are not build ids: the item `CPB-31` pin table
+(`# | Pin | Why`, ordinals 1-8) and the dispositions table
+(`# | Defect | Disposition | From`, ordinals 1-14). Defect 1 in the second of
+those cites *"build item 10"*, so this file carries two live numbering spaces
+at once. That is why the annotation is not optional.
+
+**THE `R1`–`R7` TOKENS IN THIS FILE ARE LOCAL TO IT AND ARE NOT ESTATE RULING
+IDS.** The estate's rulings are `R-XX-N` in
+`adaptive_apex/governance/ruling_register.py` — 101 of them, and measured
+2026-09-26 **not one is in a `CP` space**, so `by_id("R2")` and `by_id("R7")`
+both return `None`. They are deliberately NOT registered there by this pass:
+five are closed and need no handle, and **`R7` is OPEN, so registering it
+would be inventing a ruling that was never made.** `R7` instead becomes a
+Hussain-owned row in the one register, which is where an open question
+belongs. Nothing in the register cites a bare `R<n>`.
+
+**AND THE SPACE HOLDS TWO HISTORICAL MINTINGS, RECORDED RATHER THAN SPLIT.**
+Addendum 363 heads its own 1–9 *"BUILD STEPS, in order"*, while `CPB-10` and
+`CPB-16`–`CPB-30` are the original queue's items; the STRUCK list also carries
+*"Items 1, 2, 3 of the original queue"*, superseded by the cost surface that
+re-uses 1–3 as step numbers. **This file already conflates them** —
+disposition 3 reads *"Closed by items 8–10"*, a range spanning both. Deciding
+which addendum owns each token would be re-adjudication, not parsing, so they
+are qualified under the one prefix this file has and the conflation is written
+down here.
+
 ---
 
 ## 🧷 IF YOU HAVE NO CONTEXT, START HERE
@@ -217,7 +260,7 @@ governance audit.
 ---
 
 
-## 🥇 FIRST — items 35 AND 36 go above everything, and here is the argument
+## 🥇 FIRST — items CPB-35 AND CPB-36 go above everything, and here is the argument
 
 *Moved to the head of the order 2026-09-24 on Hussain's instruction:*
 **"can we do it so the session routing goes to the top of the list so the
@@ -265,7 +308,7 @@ now names its commit** — but by hand is exactly what 36a removes.
 
 ---
 
-## 🧭 ROUTING — item 35, so a session stops "fixing" what was never broken
+## 🧭 ROUTING — item CPB-35, so a session stops "fixing" what was never broken
 
 Hussain, 2026-09-24: *"add item 35 which is proper routing for
 documentations and references so the session doesn't make these mistakes
@@ -300,7 +343,7 @@ claim, and **none covers the claim I made six times today:**
   today's six false alarms were defect claims, and the rules were silent
   on all four.
 
-### 35a. THE ROUTING, IN ORDER — VALIDATED ON TODAY'S SIX FALSE ALARMS
+### CPB-35a. THE ROUTING, IN ORDER — VALIDATED ON TODAY'S SIX FALSE ALARMS
 
 Each step is the one that would have caught the alarm beside it. **Six of
 six, no step redundant:**
@@ -339,7 +382,7 @@ six, no step redundant:**
 
       6  ONLY THEN external research.
 
-### 35b. THE THREE FALSE-NEGATIVE CLAUSES — found by break-testing 35a
+### CPB-35b. THE THREE FALSE-NEGATIVE CLAUSES — found by break-testing 35a
 
 A routing rule that always finds an explanation becomes a rule that
 explains away real bugs. **35a was run against today's REAL defects. It
@@ -364,7 +407,7 @@ would have kept two and lost one, so these three clauses are load-bearing:**
   Steps 1 and 2 return nothing. **An unexplained literal in a decision
   path is a defect claim that stands.**
 
-### 35c. THE BUILDABLE PART — PROVENANCE DOES NOT BACK-PROPAGATE
+### CPB-35c. THE BUILDABLE PART — PROVENANCE DOES NOT BACK-PROPAGATE
 
 **One file holds both the refuted method and a live figure derived by it,
 ninety lines apart, and nothing connects them:**
@@ -394,7 +437,7 @@ ninety lines apart, and nothing connects them:**
   one.** Pinned by: a planted figure citing a refuted estimator goes RED;
   a figure citing the validated one does not.
 
-### 35d. ENFORCEMENT — because an unobservable rule is not governance
+### CPB-35d. ENFORCEMENT — because an unobservable rule is not governance
 
 Hussain, 2026-09-24: *"but what if you forget and you dont read the estate?
 bec mid sessions, i wont know if you are reading and ill assume while you
@@ -453,7 +496,7 @@ weaker mechanism.** Recorded so nobody rebuilds it.
   is conspicuous — not that the gap is closed.
 
 
-### 35e. GUARDRAILS THAT FIRE WITH HUSSAIN ABSENT — four, in order of independence
+### CPB-35e. GUARDRAILS THAT FIRE WITH HUSSAIN ABSENT — four, in order of independence
 
 Hussain, 2026-09-24: *"any other guardrails that helps us walk an extra
 mile to make sure you read the estate even if i miss anything?"*
@@ -607,7 +650,7 @@ judgement in it:
 ---
 
 
-## 🏁 DONE-STATE — item 36, because the section titled DONE is not the list of what is done
+## 🏁 DONE-STATE — item CPB-36, because the section titled DONE is not the list of what is done
 
 Hussain, 2026-09-24: *"do we have proper mechanisms in place to make sure
 when a task is done its cleanly stated so we dont repeat the same job again
@@ -646,7 +689,7 @@ Measured below.**
   E1-2's disposition sat 30 lines above the assertion I read. **The rule
   exists; the index behind it does not.**
 
-### 36a. A GENERATED DONE INDEX, AND IT MUST VERIFY THE CLAIM
+### CPB-36a. A GENERATED DONE INDEX, AND IT MUST VERIFY THE CLAIM
 
 **Same principle as item 35, pointed at done-claims instead of defect
 claims:** 35 verifies a defect claim against the code; **36 verifies a done
@@ -668,7 +711,7 @@ claim against git.**
   the inventory. The `## ✅ DONE` section is then **emitted, not written**, and
   this file stops being able to drift about what is done.
 
-### 36b. THE HONEST FLOOR — IT WORKS FORWARD, NOT BACKWARD
+### CPB-36b. THE HONEST FLOOR — IT WORKS FORWARD, NOT BACKWARD
 
 **Measured: of 328 addenda, only 84 (25%) carry a `RULINGS` line and 59 (17%)
 carry a `FILES` line.** Those are the structured seams a generated index would
@@ -691,7 +734,7 @@ convention is recent, not retrofitted.
 ---
 
 
-## 🧱 THE THREE 05-build FILES — item 37: ~~keep them separate~~ **ONE REGISTER, GENERATED (reversed same day — see the reversal below)**
+## 🧱 THE THREE 05-build FILES — item CPB-37: ~~keep them separate~~ **ONE REGISTER, GENERATED (reversed same day — see the reversal below)**
 
 Hussain, 2026-09-24: *"can you read the vault's governance and the routing
 for claude code and see if its best we dont use build order and open items
@@ -739,7 +782,7 @@ Term counts across the two files Hussain named:
   all. It does, at line 951, spelled "Milestone 14" — my grep was for "M14".
   Fourth over-literal grep of the day, and the claim would have been false.)*
 
-### 37a. THE ROUTING COLLISION — REAL, AND IT COST TIME TODAY
+### CPB-37a. THE ROUTING COLLISION — REAL, AND IT COST TIME TODAY
 
 **Two pointers claim "what is blocking": CLAUDE.md:33 and CLAUDE.md:606.**
 That is duplication of a source of truth, which CLAUDE.md's own standing rule
@@ -754,7 +797,7 @@ calls *"the exact defect (R-002) this programme exists to fix."*
 
   **PROPOSED, NOT WRITTEN** — the CLAUDE.md edit is a governance act.
 
-### 37b. THE QUESTION THAT IS NOT MINE — THE WORKSTREAM HAS NO MILESTONE HOME
+### CPB-37b. THE QUESTION THAT IS NOT MINE — THE WORKSTREAM HAS NO MILESTONE HOME
 
 **Measured: `milestone-plan.md` contains ZERO mentions of** cost surface,
 `venue_fee`, `CLASS_COST`, `cost_schedules.yaml`, NOT SURE, relook, or
@@ -842,7 +885,7 @@ property: singularity.
   is well-measured.*
 
 
-### 37c. IF open-items IS THE REGISTER — THE INSTRUMENTS IT IS MISSING
+### CPB-37c. IF open-items IS THE REGISTER — THE INSTRUMENTS IT IS MISSING
 
 Hussain, 2026-09-24: *"can we make sure if we are using open items it has all
 the instruments in place to capture information about our build order items
@@ -928,7 +971,7 @@ Counted in the file: **Workstream 0, "Definition of Done" 0, "READY NOW" 0**;
   than three drifting views manage today.
 
 
-## 🚧 ~~ENVIRONMENT AUTHORITY CEILING — item 38~~ **MOVED OUT 2026-09-24 — WRONG REGISTER**
+## 🚧 ~~ENVIRONMENT AUTHORITY CEILING — item CPB-38~~ **MOVED OUT 2026-09-24 — WRONG REGISTER**
 
 *Entered here 2026-09-24 and moved out the same day on Hussain's check:*
 **"earlier you said milestone 14 and the cost modelling are not related."**
@@ -950,7 +993,7 @@ in this file implying that it does.**
 
 ---
 
-## 🔔 ONE REGISTER, ESCALATING — item 39, and 39a is a PREREQUISITE not a step
+## 🔔 ONE REGISTER, ESCALATING — item CPB-39, and 39a is a PREREQUISITE not a step
 
 Hussain, 2026-09-24: *"can we also streamline the procedure of reporting so
 everything gets appended into open items and if the health checker checks
@@ -961,7 +1004,7 @@ us to fix it unless i say explicitly not to do it or rule it as deferred"*
 **Yes. And it is impossible until 39a, which is the defect found the same
 hour.**
 
-### 39a. THE FINDING ID MUST STOP CARRYING THE DATE — PREREQUISITE
+### CPB-39a. THE FINDING ID MUST STOP CARRYING THE DATE — PREREQUISITE
 
       today:  F-2026-09-10-CAP-adaptive_apex_health_diagnostics.py
                 ^^^^^^^^^^ the RUN DATE is inside the identity
@@ -982,7 +1025,7 @@ hour.**
   and ONE work order whose persistence count is 2; and a genuinely new defect
   still gets a new id.
 
-### 39b. ESCALATION — EXTENDS A COUNT THAT ALREADY EXISTS
+### CPB-39b. ESCALATION — EXTENDS A COUNT THAT ALREADY EXISTS
 
 **`receipt_findings.py` already computes persistence** — *"AMBER persisted N
 run day(s)"* — but uses it ONCE, to decide whether to file, and never again.
@@ -999,7 +1042,7 @@ no ladder to extend; there IS a count to read.
                              it is open, and it is named in `tasks`
       -> the exact thresholds are a RULING, not an engineering choice
 
-### 39c. THE DEFERRAL RECORD — THE ONLY THING THAT STOPS THE CLIMB
+### CPB-39c. THE DEFERRAL RECORD — THE ONLY THING THAT STOPS THE CLIMB
 
 **Nothing records "Hussain deferred this" today.** `quarantine_note` is for
 checker suites and `deferred_to_weekly` is a search scope; neither is a
@@ -1014,7 +1057,7 @@ finding deferral.
   **Pinned by:** an undeferred finding's rung rises with persistence; a
   deferred one holds; a deferral with no verbatim text is REFUSED.
 
-### 39d. APPENDED INTO THE ONE REGISTER, NOT A PARALLEL STORE
+### CPB-39d. APPENDED INTO THE ONE REGISTER, NOT A PARALLEL STORE
 
 Findings land as rows in `open-items.md`'s new-schema register (item 37c),
 generated not typed: **Owner** from fix class (C/G -> engineering, D/R ->
@@ -1022,7 +1065,7 @@ operator, I -> Hussain), **Status** and **Verified by** from item 36a,
 **Source** the finding id, **Workstream** from the lens. **This is what makes
 "multiple roles" unnecessary** — one row, one owner column.
 
-### 39e. THE BOILING POINT IS TIERED TO THE MILESTONE — RULED BY HUSSAIN
+### CPB-39e. THE BOILING POINT IS TIERED TO THE MILESTONE — RULED BY HUSSAIN
 
 Hussain, 2026-09-24: *"we need to pass milestones aggressively at this stage
 so the boiling point has to be tiered to the milestone if something is
@@ -1087,7 +1130,7 @@ depends on, so it is stated as a declaration rather than inferred.
 
 ---
 
-### 39f. THE STRUCK LIST IS A TWO-WAY RATCHET WITH A TIEBREAKER — Hussain, 2026-09-24
+### CPB-39f. THE STRUCK LIST IS A TWO-WAY RATCHET WITH A TIEBREAKER — Hussain, 2026-09-24
 
 *Asked:* **"does the health order check it before it would add things to the
 open items"** -> **no, and it cannot**: nothing in `adaptive_apex/health/`
@@ -1189,12 +1232,12 @@ These can start immediately. Each names what pins it.
 
 | # | Build | Pinned by | From |
 |---|---|---|---|
-| **16** | `scripts/venue_fee_measure.py` loads `.env` before reading the process environment | the daily fee arm produces a FEE row, not just a public-quote row, and the nightly `COST DRIFT` line stops reading SKIPPED | 360 |
-| **30** | `scripts/break_impact_answer.py` imports `piecewise_impact_bps` instead of re-deriving it inline | the script's figures are unchanged (measured: they already agree, 83.7521 and 1.0000) and the rule has exactly one implementation | 371 |
-| **28** | `CostSchedule` declares its own asset class | both `BTC-USD` and `ISUS` resolve without `asset_class_of`; `t1_paper.SIDE_COST` and the two-way ternary in `scripts/t1_paper_run.py` are DELETED, not shadowed, and their absence asserted; `asset_class_of` still classifies an unregistered instrument | 371 |
-| **29** | A pending paper decision expires after ONE BAR OF ITS OWN INTERVAL | the three observed one-day gaps still execute; a planted two-bar gap does not; the count is in BARS not days, asserted by an intraday case a day-based rule would wrongly admit | 371 |
-| **8–9** | Fabric publishes the cost block; **creation reads it in place of `CLASS_COST`** — the fabric-to-creation path itself | **R6 CLOSED (addendum 379): a strategy inside its own cost error band returns NOT SURE, a third verdict, and the cell is PARKED and re-judged when costs are measured.** Depends on 1–7 landing first. Item **10** (the paper engine's `step_paper` signature) stays back on R7 — paper, not creation | 362, 372, 379 |
-| **1–7** | The cost surface's plumbing: `venue_fee_adapter_base`, `venue_fee_kraken`, `venue_fee_ibkr`, `venue_fee_factory`, `config/cost_schedules.yaml` wiring the unused `load_schedules`, `account_fee_state`, `cost_surface` | step 3 is pinned to produce output IDENTICAL to today's registry, so the lift provably changes no number; step 5 is pinned by adding an instrument in the test and resolving it with NO code change | 363 |
+| **CPB-16** | `scripts/venue_fee_measure.py` loads `.env` before reading the process environment | the daily fee arm produces a FEE row, not just a public-quote row, and the nightly `COST DRIFT` line stops reading SKIPPED | 360 |
+| **CPB-30** | `scripts/break_impact_answer.py` imports `piecewise_impact_bps` instead of re-deriving it inline | the script's figures are unchanged (measured: they already agree, 83.7521 and 1.0000) and the rule has exactly one implementation | 371 |
+| **CPB-28** | `CostSchedule` declares its own asset class | both `BTC-USD` and `ISUS` resolve without `asset_class_of`; `t1_paper.SIDE_COST` and the two-way ternary in `scripts/t1_paper_run.py` are DELETED, not shadowed, and their absence asserted; `asset_class_of` still classifies an unregistered instrument | 371 |
+| **CPB-29** | A pending paper decision expires after ONE BAR OF ITS OWN INTERVAL | the three observed one-day gaps still execute; a planted two-bar gap does not; the count is in BARS not days, asserted by an intraday case a day-based rule would wrongly admit | 371 |
+| **CPB-8–9** | Fabric publishes the cost block; **creation reads it in place of `CLASS_COST`** — the fabric-to-creation path itself | **R6 CLOSED (addendum 379): a strategy inside its own cost error band returns NOT SURE, a third verdict, and the cell is PARKED and re-judged when costs are measured.** Depends on 1–7 landing first. Item **10** (the paper engine's `step_paper` signature) stays back on R7 — paper, not creation | 362, 372, 379 |
+| **CPB-1–7** | The cost surface's plumbing: `venue_fee_adapter_base`, `venue_fee_kraken`, `venue_fee_ibkr`, `venue_fee_factory`, `config/cost_schedules.yaml` wiring the unused `load_schedules`, `account_fee_state`, `cost_surface` | step 3 is pinned to produce output IDENTICAL to today's registry, so the lift provably changes no number; step 5 is pinned by adding an instrument in the test and resolving it with NO code change | 363 |
 
 **Two seams already exist and are unused**, which is why 1–7 is smaller
 than it looks: `cost_registry.load_schedules(config)` has zero callers and
@@ -1208,10 +1251,10 @@ the estate already uses for orders.
 
 | # | Build | Waiting on | From |
 |---|---|---|---|
-| ~~**8–10**~~ | ~~Fabric publishes the cost block; creation reads it in place of `CLASS_COST`~~ | ~~**R6**~~ **STRUCK 2026-09-24 — R6 WAS CLOSED BY HUSSAIN THE SAME DAY (addendum 379). This row was stale when written. Moved to READY NOW.** | 362, 372, **379** |
-| **10** | Specifically: `step_paper` takes a required `notional_usd` and a required `fee_model`, replacing `cost_side`; the model's signature takes the bar DATE as a REQUIRED parameter or determinism breaks; it resolves THROUGH the registry or it is a second cost source; the real quantity and the cost basis go onto every fill | **R7** — recommended AFTER starvation, because the book produces **14.3** trades a strategy a year against a 30-observation floor (~~16.6~~ corrected 2026-09-23, addendum 378: computed over strategy-DAYS, not calendar days) | 365, 372 |
-| **26** | The Kraken AoP-conditional tier schedule | **R3** (park USD 20,000 as PLAIN FIAT — not staked, which §8 screens) — recommended YES if the counterparty risk is acceptable | 369, 372 |
-| **25** | The unmeasured components carry a declared BAND rather than a bare zero | the band's plumbing already exists and is unused; what is missing is what it SAYS for equity and fx until the login measures it | 370, 376 |
+| ~~**CPB-8–10**~~ | ~~Fabric publishes the cost block; creation reads it in place of `CLASS_COST`~~ | ~~**R6**~~ **STRUCK 2026-09-24 — R6 WAS CLOSED BY HUSSAIN THE SAME DAY (addendum 379). This row was stale when written. Moved to READY NOW.** | 362, 372, **379** |
+| **CPB-10** | Specifically: `step_paper` takes a required `notional_usd` and a required `fee_model`, replacing `cost_side`; the model's signature takes the bar DATE as a REQUIRED parameter or determinism breaks; it resolves THROUGH the registry or it is a second cost source; the real quantity and the cost basis go onto every fill | **R7** — recommended AFTER starvation, because the book produces **14.3** trades a strategy a year against a 30-observation floor (~~16.6~~ corrected 2026-09-23, addendum 378: computed over strategy-DAYS, not calendar days) | 365, 372 |
+| **CPB-26** | The Kraken AoP-conditional tier schedule | **R3** (park USD 20,000 as PLAIN FIAT — not staked, which §8 screens) — recommended YES if the counterparty risk is acceptable | 369, 372 |
+| **CPB-25** | The unmeasured components carry a declared BAND rather than a bare zero | the band's plumbing already exists and is unused; what is missing is what it SAYS for equity and fx until the login measures it | 370, 376 |
 
 ---
 
@@ -1222,11 +1265,11 @@ otherwise built or trivial.
 
 | # | Build | What the login unlocks | From |
 |---|---|---|---|
-| **20** | Forex spreads re-derived from quotes | the sampler EXISTS (`scripts/ibkr_quote_spread.py`, fields 31/84/86). **This is the measurement that made ruling R1 a deferral rather than a decision** — the registered fx spreads rest on daily-bar Corwin-Schultz, which this estate measured reading a planted 2-bps spread as 93 bps and refused to use for equities | 372, 376 |
-| **21** | Bid and ask SIZE on the snapshot, fields 85 and 88 | two fields the sampler does not yet request, on a call that already works. Gives the quantity AT THE TOUCH — the one input the piecewise impact rule needs, and the only reason equity impact is unmeasurable. Risen on six independent grounds | 376 |
-| **24** | The impact slot carries the measured beyond-touch figure — **`impact_beyond_touch_bps`, NOT `piecewise_impact_bps`**, which is measured against the mid and would TRIPLE-count the spread | lands crypto-first from the live book; the EQUITY half waits on item 21 and reads ABSENT until then, which is honest and not the same as zero | 366, 370 |
-| **20b** | **NEW 2026-09-24:** is CHF.ZAR's 15-minute series OBSERVED or DERIVED, and are MXN.ZAR and CHF.SGD tradeable instruments at all? | one `ibkr_quote_spread.py` sample on CHF.ZAR (conid 208558349) settles BOTH: a quoted spread near our Roll-15m 3.58 means observed, near the 6.69 leg sum means derived. **Four of fourteen paper strategies sit on these three crosses with no `trade_via` route.** Deferred to the end of the order with the login (Hussain, 2026-09-24) | 387, 388 |
-| **27** | The post-only fill measurement — post at the touch on BTC-USD at our own cadence, logging fill/cancel/timeout, time-to-fill and markout at our holding period | the only thing that can settle maker pricing. Every published crypto figure is at 100ms–5s on perpetuals at minimum size; **nobody has published the fill rate for a retail-size resting order over a 4-hour bar on Kraken spot** | 369 |
+| **CPB-20** | Forex spreads re-derived from quotes | the sampler EXISTS (`scripts/ibkr_quote_spread.py`, fields 31/84/86). **This is the measurement that made ruling R1 a deferral rather than a decision** — the registered fx spreads rest on daily-bar Corwin-Schultz, which this estate measured reading a planted 2-bps spread as 93 bps and refused to use for equities | 372, 376 |
+| **CPB-21** | Bid and ask SIZE on the snapshot, fields 85 and 88 | two fields the sampler does not yet request, on a call that already works. Gives the quantity AT THE TOUCH — the one input the piecewise impact rule needs, and the only reason equity impact is unmeasurable. Risen on six independent grounds | 376 |
+| **CPB-24** | The impact slot carries the measured beyond-touch figure — **`impact_beyond_touch_bps`, NOT `piecewise_impact_bps`**, which is measured against the mid and would TRIPLE-count the spread | lands crypto-first from the live book; the EQUITY half waits on item 21 and reads ABSENT until then, which is honest and not the same as zero | 366, 370 |
+| **CPB-20b** | **NEW 2026-09-24:** is CHF.ZAR's 15-minute series OBSERVED or DERIVED, and are MXN.ZAR and CHF.SGD tradeable instruments at all? | one `ibkr_quote_spread.py` sample on CHF.ZAR (conid 208558349) settles BOTH: a quoted spread near our Roll-15m 3.58 means observed, near the 6.69 leg sum means derived. **Four of fourteen paper strategies sit on these three crosses with no `trade_via` route.** Deferred to the end of the order with the login (Hussain, 2026-09-24) | 387, 388 |
+| **CPB-27** | The post-only fill measurement — post at the touch on BTC-USD at our own cadence, logging fill/cancel/timeout, time-to-fill and markout at our holding period | the only thing that can settle maker pricing. Every published crypto figure is at 100ms–5s on perpetuals at minimum size; **nobody has published the fill rate for a retail-size resting order over a 4-hour bar on Kraken spot** | 369 |
 
 ---
 
@@ -1234,7 +1277,7 @@ otherwise built or trivial.
 
 | # | Build | Why it is blocked | From |
 |---|---|---|---|
-| **R2's build** | `CostSchedule.price()` charges the HALF spread per side | **ATTEMPTED AND REVERTED.** The one-line change broke 16 tests across 9 files where the blast-radius map predicted 7 assertions across 4. One of them is a SAFETY GUARD: halving the cost moved scenario **E1-2** from never reaching execution to **PLACING AN ORDER**. Under R3, re-scoring gates the STAGE — the 15 behavioural checks must each be re-scored on their own evidence, and E1-2's authority question answered, before anything ships | **375** |
+| **CP-HALFSPREAD** | `CostSchedule.price()` charges the HALF spread per side | **ATTEMPTED AND REVERTED.** The one-line change broke 16 tests across 9 files where the blast-radius map predicted 7 assertions across 4. One of them is a SAFETY GUARD: halving the cost moved scenario **E1-2** from never reaching execution to **PLACING AN ORDER**. Under R3, re-scoring gates the STAGE — the 15 behavioural checks must each be re-scored on their own evidence, and E1-2's authority question answered, before anything ships | **375** |
 
 **The finding worth carrying forward:** cost is a GATE. A more accurate,
 lower cost lets runs past gates that cost was previously closing. The
@@ -1243,7 +1286,7 @@ holding scenarios short of execution.
 
 ---
 
-## 💱 CURRENCY SPREADS — item 33, MEASURED on our own data, one cross per step
+## 💱 CURRENCY SPREADS — item CPB-33, MEASURED on our own data, one cross per step
 
 The registered figures came from Corwin-Schultz on DAILY bars, the exact
 combination this estate refuted (a planted 2-bps spread read as 93). We hold
@@ -1257,6 +1300,11 @@ suite after each.**
 
 | Step | Cross | From | To | Grade | Why this order |
 |---|---|---|---|---|---|
+| **CPB-33a** | MXNZAR.FOREX | 29.25 | **6.00** | **A** | swings 1.03x across five one-year windows; leg ratio firm at 0.75–0.87. The only figure to register without hesitation, so it goes first and its blast radius is measured alone |
+| **CPB-33b** | CHFZAR.FOREX | 20.37 | **3.58** ± 0.8 | **A−** | swings 1.22x; leg ratio always below 1.0 but drifting toward it |
+| **CPB-33c** | CHFSGD.FOREX | 11.51 | **1.76** ± 1.5 | **B** | swings 1.82x and its leg USDCHF swings **5.97x**, bottoming at an implausible 0.32 bps. Roll reads near-zero when the bounce is too small for 15-minute closes — the CHRW failure mode — so **the true figure is probably HIGHER than 1.76 and the band must say so** |
+| **CPB-33d** | `asset_access.SIDE_COST_BY_CLASS` fx | 29.45 | the widest registered cross | — | it is defined as the widest cross, so it follows 33a–c mechanically |
+| **CPB-33e** | the judge's flat 4.00 bps | removed | per-cross resolution | — | **the only step that needs the re-scoring stage** |
 
 **CORROBORATED EXTERNALLY (addendum 388).** Our measured cross/leg ratios —
 0.537, 0.535, 0.748 — land inside the 0.47–0.82x range from **five
@@ -1283,11 +1331,6 @@ the hand universe uses for exactly this case (`XAUUSD.FOREX` carries
 trade them and never established WHERE. Needs the authenticated gateway;
 the public negative is weaker than a positive.
 
-| **33a** | MXNZAR.FOREX | 29.25 | **6.00** | **A** | swings 1.03x across five one-year windows; leg ratio firm at 0.75–0.87. The only figure to register without hesitation, so it goes first and its blast radius is measured alone |
-| **33b** | CHFZAR.FOREX | 20.37 | **3.58** ± 0.8 | **A−** | swings 1.22x; leg ratio always below 1.0 but drifting toward it |
-| **33c** | CHFSGD.FOREX | 11.51 | **1.76** ± 1.5 | **B** | swings 1.82x and its leg USDCHF swings **5.97x**, bottoming at an implausible 0.32 bps. Roll reads near-zero when the bounce is too small for 15-minute closes — the CHRW failure mode — so **the true figure is probably HIGHER than 1.76 and the band must say so** |
-| **33d** | `asset_access.SIDE_COST_BY_CLASS` fx | 29.45 | the widest registered cross | — | it is defined as the widest cross, so it follows 33a–c mechanically |
-| **33e** | the judge's flat 4.00 bps | removed | per-cross resolution | — | **the only step that needs the re-scoring stage** |
 
 ### THE RE-SCORING GATE — 33e ONLY
 
@@ -1325,7 +1368,7 @@ From addenda 384, 385.
 
 ---
 
-## ⚡ INTRADAY — item 32, RE-ORDERED so its risky part is gated
+## ⚡ INTRADAY — item CPB-32, RE-ORDERED so its risky part is gated
 
 Creation already produces 23,058 intraday cells a cycle, 17.4% of output.
 **98.1% die on data and ZERO have ever reached a gate.** The crypto majors
@@ -1337,10 +1380,10 @@ defect, not a data defect.
 
 | # | Step | State | Why this order |
 |---|---|---|---|
-| **32a** | Stop discarding the exception message in `loop_background.py`'s generic handler | ✅ **BUILT 2026-09-24** | one line, no risk. The status code was being thrown away one line below a handler that keeps it, so 18,047 refusals read "no data: HTTPError" and carried nothing actionable |
-| **32b** | READ them — count the 18,047 by HTTP status | measurement, not a build | **THE GATE.** 404 means no data at that interval and a probe is justified. 429 means we asked too fast, and a probe would have deleted 287 good instruments permanently. We cannot currently tell which |
-| **32c** | Carry the bar count and date range through `instrument_universe_synced.yaml` | ready, independent of 32b | the hand file carries `bars: 3272` and `from: 2017-09-14`; the fabric-derived file carries a screening verdict and no data profile at all, so creation cannot know what history exists |
-| **32d** | The availability probe — **ONLY IF 32b JUSTIFIES IT** | gated | extends `prospecting/sentinel.py`, which already computes `bars_used` and already refuses short or stale series but **takes no interval parameter**. Pinned: a transient status never produces a permanent verdict; verdicts are re-openable; the majors are probed by name |
+| **CPB-32a** | Stop discarding the exception message in `loop_background.py`'s generic handler | ✅ **BUILT 2026-09-24** | one line, no risk. The status code was being thrown away one line below a handler that keeps it, so 18,047 refusals read "no data: HTTPError" and carried nothing actionable |
+| **CPB-32b** | READ them — count the 18,047 by HTTP status | measurement, not a build | **THE GATE.** 404 means no data at that interval and a probe is justified. 429 means we asked too fast, and a probe would have deleted 287 good instruments permanently. We cannot currently tell which |
+| **CPB-32c** | Carry the bar count and date range through `instrument_universe_synced.yaml` | ready, independent of 32b | the hand file carries `bars: 3272` and `from: 2017-09-14`; the fabric-derived file carries a screening verdict and no data profile at all, so creation cannot know what history exists |
+| **CPB-32d** | The availability probe — **ONLY IF 32b JUSTIFIES IT** | gated | extends `prospecting/sentinel.py`, which already computes `bars_used` and already refuses short or stale series but **takes no interval parameter**. Pinned: a transient status never produces a permanent verdict; verdicts are re-openable; the majors are probed by name |
 
 **Why the gate exists:** "never targeted again" is a permanent verdict, and
 a permanent verdict recorded from a transient failure is the same one-way
@@ -1351,7 +1394,7 @@ From addenda 382, 383.
 
 ---
 
-## 🧪 THE RE-SCORING STAGE — item 34, BY KIND not by count
+## 🧪 THE RE-SCORING STAGE — item CPB-34, BY KIND not by count
 
 The spread-convention change moves **15 checks across 9 files**. They are
 **not 15 judgements of equal weight** — they are four structurally
@@ -1410,7 +1453,7 @@ From addenda 375, 379, 382, 389.
 
 ---
 
-## 🔄 THE RELOOK — item 31, its shape MEASURED not chosen
+## 🔄 THE RELOOK — item CPB-31, its shape MEASURED not chosen
 
 A parked cell (edge fell INSIDE its own cost error band) is re-judged when
 that instrument's cost becomes **MEASURED**. Eight pins, six from the
