@@ -2,7 +2,9 @@
 tags: [architecture, index]
 ---
 
-# ARCH-06 v1.6 — Section Index
+# ARCH-06 ~~v1.6~~ v1.7 — Section Index
+
+*Dated note, 2026-10-28: v1.7 — §28 amended by Hussain (ledger addendum 932): "Integration and release flow", clauses 28.A–28.G, appended to [[S28-infrastructure-and-deployment]] as [AMENDED v1.7]; grounds in [[DRAFT-ARCH06-Amendment-S28-integration-and-release-flow]].*
 
 The governing architecture. 50 sections, split one note per section.
 
