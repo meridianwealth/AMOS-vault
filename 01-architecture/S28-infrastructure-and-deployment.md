@@ -87,6 +87,8 @@ Recovery returns to safe mode and never automatically restores any authority cla
       (iii) DETECTED, not prevented, while one account runs everything: a commit outside the route, an agent
             declaring another's name from that agent's own tree, a git act run against another agent's tree, and
             a bound tree removed by hand. Each is named by the nightly against the board.
+            *(Amended 2026-11-11, ledger addendum 1147, CL-656: an act while another live session runs under the
+            same name is REFUSED by the commit, claim and close routes; a declared other name stays DETECTED.)*
       (iv)  REMOVAL. A worktree is removed only through the estate's one tool, never by the plain git command,
             which deletes through any link it finds. The standing rule of 2026-10-12 is extended by that line.
       (v)   MIGRATION. Sessions handed before this amendment finish in the shared tree, each by name; after the
