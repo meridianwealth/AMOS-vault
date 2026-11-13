@@ -77,6 +77,50 @@ misbehaves. The refusal is structural, not procedural.
 This was verified by exhaustive enumeration: A3-and-above in PAPER or SHADOW is
 unreachable across all 12,022 reachable states.
 
+### 3.2 Non-deciding arms (amendment, RATIFIED 2026-10-19)
+
+*Added 2026-11-13 (session A8, F87), transcribing a ratified amendment; nothing
+above is changed.* **§51.10 record.** Ground: §51.1(e) EXTENSION. Evidence
+(§51.2): D7 §3 and §5; the measurement in `research/R-ADOPT-UNDER-COOLDOWN.md`
+§5 (`scripts/mc_adopt_under_cooldown.py`, `artifacts/mc_adopt_under_cooldown.json`).
+Ruling: **RATIFIED by Hussain, "ratified", `MILESTONE_LEDGER.md` addendum 796
+(2026-10-19)**, on addendum 769's research. §51.4 declaration: a RESTATEMENT
+of §3's scope, made before any adoption result existed. The text, verbatim
+from the research note's §8 as ratified:
+
+> **D7 §3.2.** A registered adaptive proposal may be RUN without
+> A4 in a NON-DECIDING ARM: an arm whose outputs reach no decision, no
+> released copy and no counted record. Running a proposal there is not
+> application under §3 or §5. **(1)** Where the proposal's effect is
+> computable from data that exist whatever value runs, the arm SHALL be
+> computed and nothing is adopted. Otherwise the arm runs in an environment
+> that refuses every write outside its own scratch, under a design
+> registered with it. **(2)** Before the arm starts, three numbers are
+> registered and never changed for that arm: the comparison WINDOW,
+> derived from the parameter's own measured noise at its declared material
+> effect with power at least 0.80; the KEEP CRITERION, that the deviation
+> the proposal predicted recurs, one-sided, on bars after the arm started
+> and on no others; and the COOLDOWN, equal to the window. **(3)** The
+> criterion is tested at the family alpha of §43's kill criterion, spent
+> as α·6/(π²k²) over every decision ever taken on that parameter, across
+> all instruments. **(4)** At the window's end the arm is KEPT or REVERTED
+> by the criterion alone, both arms on the record, without a human act. A
+> kept arm is a PROMOTION CANDIDATE. Promotion to the released copy is
+> application, and remains A4 behind G6, or a separate dated act where the
+> governance authority so rules. **(5)** An adoption environment carries a
+> harm rule registered with it, by which the arm is stopped and reverted
+> early. A computed arm needs none. **(6)** Nothing in this clause reaches a
+> gate threshold, a floor or an evidence parameter.
+
+**Where it is built (F87, `MILESTONE_LEDGER.md`, the F87 addendum of
+2026-11-13).** §4's first class, the regime threshold: a computed arm in
+`adaptive_apex/research/regime_proposals.py`, window 3,767 bars, the
+replication criterion, cooldown equal to the window, alpha spent across
+instruments; promotion of a KEPT arm is recorded by
+`scripts/proposal_decide.py --class regime`. §4's second class (universe
+responses) is NOT computable and no adoption environment exists, so its arm
+reads **PENDING AN ADOPTION ENVIRONMENT** (CL-48 link 3).
+
 ---
 
 ## 4. Grading — not all adaptation is shadow-testable
