@@ -88,6 +88,13 @@ history Apex actually has, so the evidence window hasn't been reached yet
 even in principle at lower assumed Sharpe. Solving
 `8.8 = (1.645 / Sharpe)^2` gives the breakeven at Sharpe ≈ 0.557.
 
+*Dated note, 2026-11-19 (F13 / CL-799, register row Z3 M14-BREADTH-RESTATED, session A10; ledger addendum 1327; research/R-CL799-breadth-restated.md in the repo):* **the table above is SUPERSEDED AS THE BOOK'S FIGURE.** It stays true of one stream, and is marked here rather than struck, because a strike would read as a retraction of a correct measurement (reading R-CL799-2, in force as built). Measured 2026-11-19 on the live stores:
+
+- The traded pair BTC-USD + XRP-USD gives effective breadth **1.37** (section 18's count). The years barely move: 49.6 / 22.0 / 7.9 / 3.1. This is the result Z3 predicted for this quantity.
+- The HELD BOOK (5 admitted strategies) gives a ruled representative rank of **3.97**, with a realised scaling of 3.57-3.77 and a co-active floor of 3.22. Its years-to-evidence at Sharpe 0.2 / 0.3 / 0.5 / 0.8 are **17.0 / 7.6 / 2.7 / 1.1** one-sided (this table's convention), and **24.2 / 10.8 / 3.9 / 1.5** two-sided (FIX4, the ruled convention).
+
+The book's replayed history is the window its members were admitted on, so it supplies no fresh evidence. The fresh horizon is the paper window. Read the ledger addendum for the figures' sources and limits.
+
 ### Full prequalified universe (placeholder): 8-instrument synthetic set
 
 Source: `adaptive_apex/data/markets/*.jsonl`, 25,920 aligned 5-minute bars,
