@@ -95,6 +95,8 @@ even in principle at lower assumed Sharpe. Solving
 
 The book's replayed history is the window its members were admitted on, so it supplies no fresh evidence. The fresh horizon is the paper window. Read the ledger addendum for the figures' sources and limits.
 
+*Dated note, 2026-12-03 (F13 / CL-799, session A10; R-CL799-1 RULED by Hussain, "r-b approved", ledger addendum 1589; research/R-CL799-1-measured-breadth-four-steps.md in the repo):* the 2026-11-19 note above gives the held book's breadth as the ruled representative rank, **3.97**. That names the WRONG statistic. A representative rank counts directions, not the breadth M0's formula consumes, and on today's 24-member book it reads 12.8. The breadth M0's years-to-evidence uses is **B_w = (Σu)²/(uᵀRu), u = weight × volatility, on the held book as weighted: 4.043** on 2026-12-03 (window range 3.63-5.69). At B_w the years are **16.7 / 7.4 / 2.7 / 1.0** one-sided and **23.8 / 10.6 / 3.8 / 1.5** two-sided at Sharpe 0.2 / 0.3 / 0.5 / 0.8. The 11-19 figures came close only because the book then held 5 weakly correlated members. The table above stays true of one stream, as before.
+
 ### Full prequalified universe (placeholder): 8-instrument synthetic set
 
 Source: `adaptive_apex/data/markets/*.jsonl`, 25,920 aligned 5-minute bars,
