@@ -78,6 +78,14 @@ exact match**. A correlation-breadth measurement and a 244-strategy blind
 screen, sharing no inputs, reached the same conclusion. *"Two methods, one
 conclusion"* is real.
 
+*Dated note, 2026-12-28 (session A15, F1035 / CL-1642, R-CL799-2 D2, PROVISIONAL;
+`research/R-CL1642-cl799-2-3-four-steps.md` in the code repo): the breadth 1.00 and the
+years-to-evidence 67.7 / 30.1 / 10.8 / 4.2 above are M0's single-stream finding, still true of ONE
+strategy's own stream (whose breadth is 1 by definition), and SUPERSEDED AS THE BOOK'S FIGURE by
+ledger addendum 1327 and R-CL799-1's measured book breadth B_w (addendum 1589). Nothing above is
+struck: it is not withdrawn, only no longer the book's figure. The same mark stands beside M0's
+table in [[M00-notes]].*
+
 ## Decisions taken during the build
 
 - **No code written.** There is no candidate to implement. `alpha/`,
