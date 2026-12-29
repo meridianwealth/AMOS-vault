@@ -86,3 +86,8 @@ milestone plan:
 | §49 | [[S49-immediate-next-actions\|Immediate Next Actions]] |
 | §50 | [[S50-open-questions-and-board-decisions\|Open Questions And Board Decisions]] |
 | §51 | [[S51-amendment-of-this-architecture\|Amendment Of This Architecture]] |
+
+*Dated correction, 2026-09-10 (append, not an edit):* the header above
+says "50 sections"; the index table and the corpus itself hold **51**
+canonical sections (§1–§51), as sectiongraph confirms. The count in the
+prose was stale, the table was right.
